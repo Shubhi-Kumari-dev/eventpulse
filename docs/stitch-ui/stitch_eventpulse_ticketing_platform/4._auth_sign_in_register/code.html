@@ -1,0 +1,291 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In &amp; Register — EventPulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4338CA',
+        'on-primary-hover': '#FFFFFF',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#3730A3',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'on-surface-muted': '#475569',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'emerald-accent': '#10B981',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'amber-accent': '#F59E0B',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'red-accent': '#EF4444',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#991B1B',
+        'wrong-event': '#9333EA',
+        'on-wrong-event': '#FFFFFF',
+        'wrong-event-container': '#FAF5FF',
+        'on-wrong-event-container': '#6B21A8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=Fira+Code:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col items-center justify-center px-4 py-10 pb-24 md:pb-10" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <div class="w-full max-w-md flex flex-col gap-6">
+      <!-- Brand Header -->
+      <div class="flex flex-col items-center gap-2 text-center relative">
+        <button type="button" id="theme-toggle" aria-label="Toggle dark mode" class="absolute right-0 top-0 inline-flex items-center justify-center w-9 h-9 rounded border border-outline bg-surface-card text-on-surface-subtle hover:bg-surface-subtle transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+        </button>
+        <a href="#" class="flex items-center gap-2.5 text-on-surface">
+          <span class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">confirmation_number</span>
+          </span>
+          <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">EventPulse</span>
+        </a>
+        <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+          Ticketing &amp; QR verification for modern events
+        </p>
+      </div>
+
+      <!-- Auth Card -->
+      <main class="bg-surface-card border border-outline rounded-md shadow-md p-6 sm:p-8 flex flex-col gap-5">
+
+        <!-- Toggle: Sign In vs Create Account -->
+        <div role="tablist" aria-label="Authentication mode" class="grid grid-cols-2 p-1 rounded bg-surface-subtle border border-outline">
+          <button type="button" role="tab" aria-selected="false" id="mode-signin" class="py-2 rounded-sm text-on-surface-subtle hover:text-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Sign In</span>
+          </button>
+          <button type="button" role="tab" aria-selected="true" id="mode-register" class="py-2 rounded-sm bg-surface-card text-on-surface shadow-sm font-body text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Create Account</span>
+          </button>
+        </div>
+
+        <!-- Continue with Google OAuth -->
+        <button type="button" class="w-full inline-flex items-center justify-center gap-2.5 px-4 py-2.5 rounded bg-surface-card text-on-surface border border-outline hover:bg-surface-subtle transition-colors duration-state-change shadow-sm">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.52 12.27c0-.85-.08-1.68-.22-2.48H12v4.69h6.46c-.28 1.5-1.12 2.77-2.39 3.62v3.01h3.87c2.26-2.08 3.58-5.15 3.58-8.84z"></path>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.87-3.01c-1.07.72-2.45 1.15-4.07 1.15-3.13 0-5.78-2.11-6.73-4.96H1.28v3.11C3.25 21.3 7.31 24 12 24z"></path>
+            <path fill="#FBBC05" d="M5.27 14.27c-.24-.72-.38-1.49-.38-2.27s.14-1.55.38-2.27V6.62H1.28C.47 8.24 0 10.07 0 12s.47 3.76 1.28 5.38l3.99-3.11z"></path>
+            <path fill="#EA4335" d="M12 4.77c1.76 0 3.34.61 4.58 1.79l3.44-3.44C17.95 1.19 15.24 0 12 0 7.31 0 3.25 2.7 1.28 6.62l3.99 3.11c.95-2.85 3.6-4.96 6.73-4.96z"></path>
+          </svg>
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">Continue with Google</span>
+        </button>
+
+        <div class="relative flex items-center justify-center">
+          <div class="border-t border-outline w-full"></div>
+          <span class="bg-surface-card px-3 font-body text-body-sm text-on-surface-muted shrink-0" data-design-text-token="body-sm">or with email</span>
+          <div class="border-t border-outline w-full"></div>
+        </div>
+
+        <form id="auth-form" class="flex flex-col gap-4">
+          <!-- Full Name (on Register) -->
+          <div id="field-fullname">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Full Name</span>
+              <input id="input-fullname" type="text" placeholder="Aarav Sharma" class="w-full rounded border-outline bg-surface-card text-on-surface text-body-md placeholder:text-on-surface-muted focus:border-primary focus:ring-primary px-3.5 py-2.5">
+            </label>
+          </div>
+
+          <!-- Email Address -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+            <span class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Email Address</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-on-surface-muted absolute left-3 text-title-md pointer-events-none" aria-hidden="true">mail</span>
+              <input id="input-email" type="email" placeholder="you@example.com" inputmode="email" class="w-full rounded border-outline bg-surface-card text-on-surface text-body-md placeholder:text-on-surface-muted focus:border-primary focus:ring-primary pl-10 pr-3.5 py-2.5">
+            </div>
+          </label>
+
+          <!-- Password + Forgot Password -->
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label for="input-password" class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Password</label>
+              <a href="#" id="forgot-password-link" class="font-body text-label-md text-primary hover:underline" data-design-text-token="label-md">Forgot Password?</a>
+            </div>
+            <input id="input-password" type="password" placeholder="Minimum 8 characters" class="w-full rounded border-outline bg-surface-card text-on-surface text-body-md placeholder:text-on-surface-muted focus:border-primary focus:ring-primary px-3.5 py-2.5">
+          </div>
+
+          <!-- Role Selector Card Pair (on Registration) -->
+          <div id="field-role" class="flex flex-col gap-2 pt-1">
+            <span class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Choose Your Role</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button type="button" id="role-attendee" data-component-id="card-role-selected" data-component-type="card" data-component-variant="interactive" class="text-left bg-primary-container/40 border-2 border-primary rounded-md p-3.5 flex flex-col gap-1 transition-colors duration-state-change">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Attendee</span>
+                  <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">check_circle</span>
+                </div>
+                <span class="font-body text-body-sm text-on-surface-subtle" data-design-text-token="body-sm">Discover &amp; book tickets</span>
+              </button>
+
+              <button type="button" id="role-organizer" data-component-id="card-role-unselected" data-component-type="card" data-component-variant="interactive" class="text-left bg-surface-card border border-outline hover:border-outline-strong rounded-md p-3.5 flex flex-col gap-1 transition-colors duration-state-change">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Organizer</span>
+                  <span class="material-symbols-outlined text-on-surface-muted text-title-md" aria-hidden="true">radio_button_unchecked</span>
+                </div>
+                <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Publish events &amp; scan QR passes</span>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" id="auth-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full mt-2 inline-flex items-center justify-center px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change shadow-sm">
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Create EventPulse Account</span>
+          </button>
+        </form>
+
+        <!-- Quick Fill Demo Credentials Helper Pills -->
+        <div class="pt-4 border-t border-outline flex flex-col gap-2.5">
+          <p class="font-body text-label-md text-on-surface-muted text-center" data-design-text-token="label-md">Fill Demo Credentials</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="demo-attendee" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-surface-subtle border border-outline hover:border-primary text-on-surface text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">person</span>
+              <span data-design-text-token="label-md">Demo Attendee</span>
+            </button>
+            <button type="button" id="demo-organizer" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-full bg-surface-subtle border border-outline hover:border-primary text-on-surface text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">qr_code_scanner</span>
+              <span data-design-text-token="label-md">Demo Organizer</span>
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Compact Mobile Bottom Tab Bar -->
+    <nav aria-label="Mobile quick navigation" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-card border-t border-outline grid grid-cols-3 h-16">
+      <a href="#" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-muted">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">explore</span>
+        <span class="font-body text-label-sm" data-design-text-token="label-sm">Discover</span>
+      </a>
+      <a href="#" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-muted">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">confirmation_number</span>
+        <span class="font-body text-label-sm" data-design-text-token="label-sm">My Bookings</span>
+      </a>
+      <a href="#" class="flex flex-col items-center justify-center gap-0.5 text-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+        <span class="font-body text-label-sm" data-design-text-token="label-sm">Account</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var modeSignIn = document.getElementById('mode-signin');
+      var modeRegister = document.getElementById('mode-register');
+      var fieldFullName = document.getElementById('field-fullname');
+      var fieldRole = document.getElementById('field-role');
+      var submitSpan = document.querySelector('#auth-submit-btn span');
+      var emailInput = document.getElementById('input-email');
+      var passInput = document.getElementById('input-password');
+
+      function setMode(isRegister) {
+        if (isRegister) {
+          fieldFullName.classList.remove('hidden');
+          fieldRole.classList.remove('hidden');
+          submitSpan.textContent = 'Create EventPulse Account';
+          modeRegister.classList.add('bg-surface-card', 'text-on-surface', 'shadow-sm');
+          modeSignIn.classList.remove('bg-surface-card', 'text-on-surface', 'shadow-sm');
+        } else {
+          fieldFullName.classList.add('hidden');
+          fieldRole.classList.add('hidden');
+          submitSpan.textContent = 'Sign In to EventPulse';
+          modeSignIn.classList.add('bg-surface-card', 'text-on-surface', 'shadow-sm');
+          modeRegister.classList.remove('bg-surface-card', 'text-on-surface', 'shadow-sm');
+        }
+      }
+
+      modeSignIn.addEventListener('click', function () { setMode(false); });
+      modeRegister.addEventListener('click', function () { setMode(true); });
+
+      document.getElementById('demo-attendee').addEventListener('click', function () {
+        setMode(false);
+        emailInput.value = 'aarav.sharma@eventpulse.demo';
+        passInput.value = 'demo-attendee-2026';
+      });
+      document.getElementById('demo-organizer').addEventListener('click', function () {
+        setMode(false);
+        emailInput.value = 'organizer@pulselabs.demo';
+        passInput.value = 'demo-organizer-2026';
+      });
+    })();
+  </script>
+
+
+</body></html>

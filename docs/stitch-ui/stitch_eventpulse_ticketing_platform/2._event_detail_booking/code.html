@@ -1,0 +1,454 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Systems Summit 2026 — EventPulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4338CA',
+        'on-primary-hover': '#FFFFFF',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#3730A3',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'on-surface-muted': '#475569',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'emerald-accent': '#10B981',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'amber-accent': '#F59E0B',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'red-accent': '#EF4444',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#991B1B',
+        'wrong-event': '#9333EA',
+        'on-wrong-event': '#FFFFFF',
+        'wrong-event-container': '#FAF5FF',
+        'on-wrong-event-container': '#6B21A8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=Fira+Code:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col pb-24 md:pb-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Public Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-surface-card border-b border-outline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+        <div class="flex items-center gap-2.5 sm:gap-3 md:gap-8">
+          <button type="button" id="mobile-menu-open" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-outline bg-surface-card text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+          <a href="#" class="flex items-center gap-2 text-on-surface shrink-0">
+            <span class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shadow-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">confirmation_number</span>
+            </span>
+            <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">EventPulse</span>
+          </a>
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-6">
+            <a href="#" class="font-body text-label-lg text-primary border-b-2 border-primary py-5" data-design-text-token="label-lg">Discover Events</a>
+            <a href="#" class="font-body text-label-lg text-on-surface-subtle hover:text-on-surface py-5 transition-colors duration-state-change" data-design-text-token="label-lg">My Bookings</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <button type="button" id="theme-toggle" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-9 h-9 rounded border border-outline bg-surface-card text-on-surface-subtle hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+          </button>
+          <a href="#" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-surface-card text-on-surface border border-outline hover:bg-surface-subtle transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-on-surface-subtle" aria-hidden="true">dashboard</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Organizer Console</span>
+          </a>
+          <a href="#" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center whitespace-nowrap shrink-0 px-3 sm:px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change shadow-sm">
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Sign In / Register</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Slide-Over Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="hidden fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+      <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-on-surface/40"></div>
+      <div class="relative w-72 max-w-full min-h-[1024px] bg-surface-card border-r border-outline p-5 flex flex-col gap-6 shadow-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="flex items-center justify-between">
+          <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">EventPulse</span>
+          <button type="button" id="mobile-menu-close" aria-label="Close navigation menu" class="w-9 h-9 rounded border border-outline flex items-center justify-center text-on-surface">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <nav aria-label="Mobile drawer" class="flex flex-col gap-1.5">
+          <a href="#" class="px-3 py-2.5 rounded bg-primary-container text-on-primary-container font-body text-label-lg" data-design-text-token="label-lg">Discover Events</a>
+          <a href="#" class="px-3 py-2.5 rounded text-on-surface hover:bg-surface-subtle font-body text-label-lg" data-design-text-token="label-lg">My Bookings</a>
+          <a href="#" class="px-3 py-2.5 rounded text-on-surface hover:bg-surface-subtle font-body text-label-lg" data-design-text-token="label-lg">Organizer Console</a>
+          <a href="#" class="px-3 py-2.5 rounded text-on-surface hover:bg-surface-subtle font-body text-label-lg" data-design-text-token="label-lg">Sign In / Register</a>
+        </nav>
+      </div>
+    </div>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 flex flex-col gap-6">
+      <!-- Top Breadcrumb -->
+      <div>
+        <a href="#" class="inline-flex items-center gap-1.5 font-body text-label-lg text-on-surface-subtle hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Back to Events</span>
+        </a>
+      </div>
+
+      <!-- Large 16:9 Event Banner -->
+      <div class="aspect-video max-h-[440px] w-full rounded-md overflow-hidden border border-outline bg-surface-subtle shadow-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAdl7BChTF2bLWYxVX1PgHPni_W9SC_TeUE_WFXGpj26RPuHuJz6r9XePg7tUPB7hXB8jF4-6me0Lh-TVBQ5PI2OhfVNijtTNG4GZusrfXydvIWm8xQXKabnnkjzgkh3BjuVbVlejxIKvu4pWR6hUmWcwdc6UORMuZs-cklZVf8uiSdSyvI7v9tuVfXMYL_28WEOapIZwdf23exWYp5MhZay8NZLEfkTnKg7iUnIjThwYyyjrKoXWHyUA" alt="AI Systems Summit 2026 keynote stage" class="w-full h-full object-cover">
+      </div>
+
+      <!-- Two-Column Detail & Booking Layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+        <!-- Left Column (~65% / 8 cols) -->
+        <div class="lg:col-span-8 flex flex-col gap-6">
+          <div class="bg-surface-card border border-outline rounded-md p-6 sm:p-8 flex flex-col gap-5 shadow-sm">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md" data-design-text-token="label-md">Conference</span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-accent"></span>
+                Published
+              </span>
+            </div>
+
+            <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+              AI Systems Summit 2026
+            </h1>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-outline">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_today</span>
+                </div>
+                <div>
+                  <p class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Date &amp; Time</p>
+                  <p class="font-body text-body-md text-on-surface font-medium tabular-nums" data-design-text-token="body-md">Sat, Dec 19, 2026 · 6:00 PM – 10:00 PM</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
+                </div>
+                <div>
+                  <p class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Venue &amp; City</p>
+                  <p class="font-body text-body-md text-on-surface font-medium" data-design-text-token="body-md">KTPO Convention Center · Bengaluru</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 pt-2 border-t border-outline">
+              <div class="w-9 h-9 rounded-full bg-surface-subtle border border-outline flex items-center justify-center font-headline text-label-lg text-primary">
+                PL
+              </div>
+              <div>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Organized by</p>
+                <p class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">PulseLabs Events</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- About This Event -->
+          <section class="bg-surface-card border border-outline rounded-md p-6 sm:p-8 flex flex-col gap-4 shadow-sm">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">About This Event</h2>
+            <div class="flex flex-col gap-4 text-body-lg text-on-surface-subtle max-w-prose text-pretty">
+              <p data-design-text-token="body-lg">
+                Join 100+ systems engineers, ML infrastructure leads, and product architects in Bengaluru for an evening of deep-dive technical sessions on production inference, low-latency retrieval, and reliable agentic workflows.
+              </p>
+              <p data-design-text-token="body-lg">
+                Every ticket includes full access to both keynote tracks, hands-on architecture clinics, dinner refreshments, and an instant HMAC-signed QR pass for express door check-in at KTPO.
+              </p>
+            </div>
+          </section>
+
+          <!-- Booking Confirmed Success State Preview -->
+          <section id="booking-confirmed-panel" class="bg-success-container border border-emerald-accent rounded-md p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6 shadow-sm">
+            <div class="bg-surface-card p-3 rounded border border-outline shadow-sm shrink-0">
+              <svg viewBox="0 0 21 21" width="120" height="120" shape-rendering="crispEdges" role="img" aria-label="Confirmed booking QR preview">
+                <rect width="21" height="21" fill="#FFFFFF"></rect>
+                <path d="M0 0h7v7H0V0zm1 1v5h5V1H1zm1 1h3v3H2V2z" fill="#0F172A"></path>
+                <path d="M14 0h7v7h-7V0zm1 1v5h5V1h-5zm1 1h3v3h-3V2z" fill="#0F172A"></path>
+                <path d="M0 14h7v7H0v-7zm1 1v5h5v-5H1zm1 1h3v3H2v-3z" fill="#0F172A"></path>
+                <path d="M8 0h1v2H8V0zm2 1h2v1h-2V1zm1 2h2v1h-2V3zM8 4h1v2H8V4zm2 1h1v2h-1V5zm2 1h1v1h-1V6zM0 8h2v1H0V8zm3 0h2v1H3V8zm3 0h2v2H6V8zm3 1h2v1H9V9zm3-1h2v2h-2V8zm3 1h2v1h-2V9zm3-1h3v1h-3V8zM1 10h2v2H1v-2zm3 1h2v1H4v-1zm3 0h2v2H7v-2zm3-1h2v2h-2v-2zm4 1h2v2h-2v-2zm3-1h2v1h-2v-1zm1 2h2v2h-2v-2zM8 14h2v1H8v-1zm3 0h1v2h-1v-2zm2 1h2v2h-2v-2zm3-1h2v2h-2v-2zm3 1h2v1h-2v-1zM8 17h2v2H8v-2zm3 1h2v2h-2v-2zm3-1h1v2h-1v-2zm2 1h2v2h-2v-2zm3-1h2v3h-2v-3z" fill="#0F172A"></path>
+              </svg>
+            </div>
+            <div class="flex-1 flex flex-col gap-3">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-success text-headline-md" aria-hidden="true">check_circle</span>
+                <h2 class="font-headline text-headline-sm text-on-success-container" data-design-text-token="headline-sm">Booking Confirmed</h2>
+              </div>
+              <p class="font-body text-body-md text-on-success-container tabular-nums" data-design-text-token="body-md">
+                Ticket ID: <span class="font-mono font-semibold">EVT-8F3A-92C1</span> · 2 × Early Bird (₹998)
+              </p>
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-surface-card text-on-surface border border-outline hover:bg-surface-subtle font-body text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">calendar_add_on</span>
+                  <span data-design-text-token="label-md">Add to Calendar (.ics)</span>
+                </button>
+                <a href="#" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-success text-on-success hover:opacity-90 font-body text-label-md transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">View in My Bookings</span>
+                </a>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column (~35% / 4 cols): Sticky Ticket Booking Card -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-24">
+          <div data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline rounded-md shadow-md p-6 flex flex-col gap-5">
+            <div class="flex items-baseline justify-between gap-2 pb-4 border-b border-outline">
+              <div>
+                <span id="unit-price" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">₹499</span>
+                <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm"> / ticket</span>
+              </div>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">Available</span>
+            </div>
+
+            <!-- Remaining Capacity Progress -->
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between text-body-sm tabular-nums">
+                <span class="text-on-surface-subtle font-medium" data-design-text-token="body-sm">24 of 100 seats remaining</span>
+                <span class="text-on-surface-muted" data-design-text-token="body-sm">76% claimed</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-surface-subtle overflow-hidden">
+                <div class="h-full w-3/4 rounded-full bg-primary"></div>
+              </div>
+            </div>
+
+            <!-- Ticket Tier Selector -->
+            <div class="flex flex-col gap-2">
+              <span class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Select Ticket Tier</span>
+              <div class="flex flex-col gap-2" role="radiogroup" aria-label="Ticket tier">
+                <label class="tier-option flex items-center justify-between p-3 rounded border-2 border-primary bg-primary-container/30 cursor-pointer">
+                  <div class="flex items-center gap-2.5">
+                    <input type="radio" name="ticket-tier" value="499" checked class="text-primary focus:ring-primary">
+                    <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Early Bird</span>
+                  </div>
+                  <span class="font-body text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">₹499</span>
+                </label>
+
+                <label class="tier-option flex items-center justify-between p-3 rounded border border-outline bg-surface-card hover:border-outline-strong cursor-pointer">
+                  <div class="flex items-center gap-2.5">
+                    <input type="radio" name="ticket-tier" value="799" class="text-primary focus:ring-primary">
+                    <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">General Admission</span>
+                  </div>
+                  <span class="font-body text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">₹799</span>
+                </label>
+
+                <label class="tier-option flex items-center justify-between p-3 rounded border border-outline bg-surface-card hover:border-outline-strong cursor-pointer">
+                  <div class="flex items-center gap-2.5">
+                    <input type="radio" name="ticket-tier" value="1999" class="text-primary focus:ring-primary">
+                    <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">VIP Pass</span>
+                  </div>
+                  <span class="font-body text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">₹1,999</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Quantity Stepper -->
+            <div class="flex items-center justify-between gap-4 py-1">
+              <span class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Quantity</span>
+              <div class="inline-flex items-center border border-outline rounded bg-surface-card">
+                <button type="button" id="qty-dec" aria-label="Decrease ticket quantity" class="w-9 h-9 flex items-center justify-center text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+                </button>
+                <span id="qty-value" class="w-10 text-center font-body text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">2</span>
+                <button type="button" id="qty-inc" aria-label="Increase ticket quantity" class="w-9 h-9 flex items-center justify-center text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Payment Method Selector -->
+            <div class="flex flex-col gap-2">
+              <label for="payment-method" class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Payment Method</label>
+              <select id="payment-method" class="w-full rounded border-outline bg-surface-card text-on-surface text-body-md focus:border-primary focus:ring-primary py-2.5 px-3">
+                <option selected>Instant Test Pay - Simulated (UPI / Card)</option>
+                <option>Corporate Invoice (Test)</option>
+              </select>
+            </div>
+
+            <!-- Live Total -->
+            <div class="bg-surface border border-outline rounded p-3.5 flex items-center justify-between">
+              <span class="font-body text-body-md text-on-surface-subtle" data-design-text-token="body-md">Total Amount</span>
+              <span id="total-amount" class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">₹998</span>
+            </div>
+
+            <!-- Primary CTA -->
+            <button type="button" id="confirm-booking-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change shadow-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_2</span>
+              <span class="font-body text-label-lg" data-design-text-token="label-lg">Confirm &amp; Get QR Ticket</span>
+            </button>
+
+            <p class="flex items-center justify-center gap-1.5 font-body text-body-sm text-on-surface-muted text-center" data-design-text-token="body-sm">
+              <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">verified_user</span>
+              <span>Concurrency-safe booking &amp; tamper-proof QR pass</span>
+            </p>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- Public Footer -->
+    <footer class="bg-surface-card border-t border-outline py-6 mt-12 pb-24 md:pb-6">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">© 2026 EventPulse · Concurrency-safe ticketing &amp; QR verification</p>
+        <div class="flex items-center gap-6">
+          <a href="#" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface" data-design-text-token="body-sm">About</a>
+          <a href="#" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface" data-design-text-token="body-sm">Help</a>
+          <a href="#" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface" data-design-text-token="body-sm">Terms</a>
+          <a href="#" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface" data-design-text-token="body-sm">Privacy</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Compact Mobile Bottom Tab Bar -->
+    <nav aria-label="Mobile quick navigation" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-card border-t border-outline grid grid-cols-3 h-16">
+      <a href="#" class="flex flex-col items-center justify-center gap-0.5 text-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">explore</span>
+        <span class="font-body text-label-sm" data-design-text-token="label-sm">Discover</span>
+      </a>
+      <a href="#" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-muted">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">confirmation_number</span>
+        <span class="font-body text-label-sm" data-design-text-token="label-sm">My Bookings</span>
+      </a>
+      <a href="#" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-muted">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+        <span class="font-body text-label-sm" data-design-text-token="label-sm">Account</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      var drawer = document.getElementById('mobile-nav-drawer');
+      var openBtn = document.getElementById('mobile-menu-open');
+      var closeBtn = document.getElementById('mobile-menu-close');
+      var backdrop = document.getElementById('mobile-drawer-backdrop');
+      function toggleDrawer(show) {
+        drawer.classList.toggle('hidden', !show);
+        openBtn.setAttribute('aria-expanded', String(show));
+      }
+      openBtn.addEventListener('click', function () { toggleDrawer(true); });
+      closeBtn.addEventListener('click', function () { toggleDrawer(false); });
+      backdrop.addEventListener('click', function () { toggleDrawer(false); });
+
+      var qty = 2;
+      var price = 499;
+      var qtyEl = document.getElementById('qty-value');
+      var unitEl = document.getElementById('unit-price');
+      var totalEl = document.getElementById('total-amount');
+      var decBtn = document.getElementById('qty-dec');
+      var incBtn = document.getElementById('qty-inc');
+      function formatINR(num) {
+        return '₹' + num.toLocaleString('en-IN');
+      }
+      function update() {
+        qtyEl.textContent = String(qty);
+        unitEl.textContent = formatINR(price);
+        totalEl.textContent = formatINR(qty * price);
+      }
+      document.querySelectorAll('input[name="ticket-tier"]').forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          price = parseInt(radio.value, 10);
+          document.querySelectorAll('.tier-option').forEach(function (lbl) {
+            lbl.classList.remove('border-2', 'border-primary', 'bg-primary-container/30');
+            lbl.classList.add('border', 'border-outline', 'bg-surface-card');
+          });
+          radio.closest('.tier-option').classList.add('border-2', 'border-primary', 'bg-primary-container/30');
+          radio.closest('.tier-option').classList.remove('border', 'border-outline', 'bg-surface-card');
+          update();
+        });
+      });
+      decBtn.addEventListener('click', function () {
+        if (qty > 1) { qty -= 1; update(); }
+      });
+      incBtn.addEventListener('click', function () {
+        if (qty < 10) { qty += 1; update(); }
+      });
+    })();
+  </script>
+
+
+</body></html>

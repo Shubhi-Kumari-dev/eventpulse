@@ -1,0 +1,433 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Analytics &amp; Attendee List — EventPulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4338CA',
+        'on-primary-hover': '#FFFFFF',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#3730A3',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'on-surface-muted': '#475569',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'emerald-accent': '#10B981',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'amber-accent': '#F59E0B',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'red-accent': '#EF4444',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#991B1B',
+        'wrong-event': '#9333EA',
+        'on-wrong-event': '#FFFFFF',
+        'wrong-event-container': '#FAF5FF',
+        'on-wrong-event-container': '#6B21A8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=Fira+Code:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Top Header (Shell Parity) -->
+    <header class="lg:hidden sticky top-0 z-30 bg-surface-card border-b border-outline px-4 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <button type="button" id="mobile-menu-open" aria-label="Open organizer menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="inline-flex items-center justify-center w-9 h-9 rounded border border-outline bg-surface-card text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+        <a href="#" class="flex items-center gap-2 text-on-surface">
+          <span class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">confirmation_number</span>
+          </span>
+          <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">EventPulse</span>
+        </a>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="theme-toggle-mobile" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-9 h-9 rounded border border-outline bg-surface-card text-on-surface-subtle hover:bg-surface-subtle transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+        </button>
+        <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md" data-design-text-token="label-md">Organizer</span>
+      </div>
+    </header>
+
+    <!-- Slide-Over Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="hidden fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Organizer navigation">
+      <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-on-surface/40"></div>
+      <div class="relative w-72 max-w-full min-h-[1024px] bg-surface-card border-r border-outline p-5 flex flex-col justify-between shadow-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="flex flex-col gap-6">
+          <div class="flex items-center justify-between">
+            <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">EventPulse</span>
+            <button type="button" id="mobile-menu-close" aria-label="Close organizer menu" class="w-9 h-9 rounded border border-outline flex items-center justify-center text-on-surface">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <nav aria-label="Mobile organizer drawer" class="flex flex-col gap-1.5">
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface hover:bg-surface-subtle font-body text-label-lg" data-design-text-token="label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+              <span>Dashboard</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface hover:bg-surface-subtle font-body text-label-lg" data-design-text-token="label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">event</span>
+              <span>My Events</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface hover:bg-surface-subtle font-body text-label-lg" data-design-text-token="label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+              <span>Create Event</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-container text-on-primary-container font-body text-label-lg" data-design-text-token="label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
+              <span>Attendees &amp; Analytics</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface hover:bg-surface-subtle font-body text-label-lg" data-design-text-token="label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_scanner</span>
+              <span>QR Check-in</span>
+            </a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface hover:bg-surface-subtle font-body text-label-lg" data-design-text-token="label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">public</span>
+              <span>Public Site</span>
+            </a>
+          </nav>
+        </div>
+        <div class="flex items-center gap-3 pt-4 border-t border-outline">
+          <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-label-md">PL</div>
+          <div class="min-w-0">
+            <p class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">PulseLabs Events</p>
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">organizer@pulselabs.in</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Desktop Organizer Sidebar Navigation (Verbatim Shell Parity) -->
+    <aside class="hidden lg:flex lg:w-60 shrink-0 bg-surface-card border-r border-outline flex-col justify-between lg:min-h-[1024px]" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="p-4 flex flex-col gap-6">
+        <div class="flex items-center justify-between gap-2 px-2">
+          <a href="#" class="flex items-center gap-2.5 text-on-surface">
+            <span class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shadow-sm">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">confirmation_number</span>
+            </span>
+            <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">EventPulse</span>
+          </a>
+          <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md" data-design-text-token="label-md">Organizer</span>
+        </div>
+
+        <nav aria-label="Organizer" class="flex flex-col gap-1">
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">event</span>
+            <span data-design-text-token="label-lg">My Events</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg">Create Event</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded bg-primary-container text-on-primary-container font-body text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
+            <span data-design-text-token="label-lg">Attendees &amp; Analytics</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_scanner</span>
+            <span data-design-text-token="label-lg">QR Check-in</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-on-surface-subtle hover:bg-surface-subtle hover:text-on-surface font-body text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">public</span>
+            <span data-design-text-token="label-lg">Public Site</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 p-4 border-t border-outline">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline text-label-md shrink-0">PL</div>
+          <div class="min-w-0">
+            <p class="font-body text-label-lg text-on-surface truncate" data-design-text-token="label-lg">PulseLabs Events</p>
+            <p class="font-body text-body-sm text-on-surface-muted truncate" data-design-text-token="body-sm">organizer@pulselabs.in</p>
+          </div>
+        </div>
+        <button type="button" id="theme-toggle" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-8 h-8 rounded border border-outline bg-surface-card text-on-surface-subtle hover:bg-surface-subtle shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dark_mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Analytics & Attendee Workspace -->
+    <main class="flex-1 min-w-0 p-4 sm:p-8 flex flex-col gap-6">
+      <div class="flex flex-col gap-2">
+        <a href="#" class="inline-flex items-center gap-1.5 font-body text-label-lg text-on-surface-muted hover:text-on-surface self-start">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Back to Dashboard</span>
+        </a>
+
+        <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">AI Systems Summit 2026</h1>
+            <p class="font-body text-body-md text-on-surface-muted mt-1 tabular-nums" data-design-text-token="body-md">Sat, Dec 19, 2026 · 6:00 PM · KTPO Convention Center, Bengaluru</p>
+          </div>
+          <button type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change shadow-sm self-start">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Export Attendee CSV</span>
+          </button>
+        </header>
+      </div>
+
+      <!-- Per-Event KPI Cards -->
+      <section aria-label="Event KPIs" class="grid grid-cols-1 sm:grid-cols-3 gap-5 items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline rounded-md shadow-sm p-5 flex flex-col gap-3 h-full">
+          <header class="flex items-center justify-between gap-2">
+            <h2 class="font-body text-label-lg text-on-surface-muted" data-design-text-token="label-lg">Event Revenue</h2>
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">payments</span>
+          </header>
+          <div>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">₹14,28,400</p>
+            <p class="font-body text-body-sm text-on-surface-muted mt-1" data-design-text-token="body-sm">Early Bird, General &amp; VIP tiers</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline rounded-md shadow-sm p-5 flex flex-col gap-3 h-full">
+          <header class="flex items-center justify-between gap-2">
+            <h2 class="font-body text-label-lg text-on-surface-muted" data-design-text-token="label-lg">Tickets Sold</h2>
+            <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">confirmation_number</span>
+          </header>
+          <div>
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">76 / 100</p>
+            <p class="font-body text-body-sm text-on-success-container mt-1 tabular-nums" data-design-text-token="body-sm">76% capacity claimed</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline rounded-md shadow-sm p-5 flex flex-col gap-3 h-full">
+          <header class="flex items-center justify-between gap-2">
+            <h2 class="font-body text-label-lg text-on-surface-muted" data-design-text-token="label-lg">Check-in Rate</h2>
+            <span class="material-symbols-outlined text-success text-title-md" aria-hidden="true">qr_code_scanner</span>
+          </header>
+          <div class="flex flex-col gap-2">
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">55.3%</p>
+            <div class="w-full h-2 rounded-full bg-surface-subtle overflow-hidden">
+              <div class="h-full w-1/2 rounded-full bg-emerald-accent"></div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Searchable & Filterable Attendee Table -->
+      <section class="flex flex-col gap-4">
+        <div class="bg-surface-card border border-outline rounded-md p-4 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+          <label class="md:col-span-6 flex flex-col gap-1">
+            <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Search Attendees</span>
+            <div class="relative">
+              <span class="material-symbols-outlined text-on-surface-muted text-title-md absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="attendee-filter-search" type="search" placeholder="Search by attendee name or email..." class="w-full pl-10 pr-3 py-2 rounded border-outline bg-surface-card text-on-surface text-body-md placeholder:text-on-surface-muted focus:border-primary focus:ring-primary">
+            </div>
+          </label>
+
+          <label class="md:col-span-3 flex flex-col gap-1">
+            <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Ticket Tier</span>
+            <select id="attendee-filter-tier" class="w-full rounded border-outline bg-surface-card text-on-surface text-body-md focus:border-primary focus:ring-primary py-2 px-3">
+              <option value="all">All Tiers</option>
+              <option value="Early Bird">Early Bird</option>
+              <option value="General Admission">General Admission</option>
+              <option value="VIP Pass">VIP Pass</option>
+            </select>
+          </label>
+
+          <label class="md:col-span-3 flex flex-col gap-1">
+            <span class="font-body text-label-md text-on-surface-muted" data-design-text-token="label-md">Check-in Status</span>
+            <select id="attendee-filter-status" class="w-full rounded border-outline bg-surface-card text-on-surface text-body-md focus:border-primary focus:ring-primary py-2 px-3">
+              <option value="all">All Statuses</option>
+              <option value="Checked In">Checked In</option>
+              <option value="Ready">Ready</option>
+            </select>
+          </label>
+        </div>
+
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface-card border border-outline rounded-md shadow-sm overflow-x-auto">
+          <table class="w-full min-w-[820px] text-left border-collapse">
+            <thead class="bg-surface-subtle border-b border-outline">
+              <tr>
+                <th scope="col" class="px-4 py-3 text-on-surface-subtle whitespace-nowrap"><span class="font-body text-label-md" data-design-text-token="label-md">Attendee Name</span></th>
+                <th scope="col" class="px-4 py-3 text-on-surface-subtle whitespace-nowrap"><span class="font-body text-label-md" data-design-text-token="label-md">Email</span></th>
+                <th scope="col" class="px-4 py-3 text-on-surface-subtle whitespace-nowrap"><span class="font-body text-label-md" data-design-text-token="label-md">Ticket Tier</span></th>
+                <th scope="col" class="px-4 py-3 text-on-surface-subtle whitespace-nowrap"><span class="font-body text-label-md" data-design-text-token="label-md">Payment Status</span></th>
+                <th scope="col" class="px-4 py-3 text-on-surface-subtle whitespace-nowrap"><span class="font-body text-label-md" data-design-text-token="label-md">Check-in Status</span></th>
+                <th scope="col" class="px-4 py-3 text-on-surface-subtle whitespace-nowrap"><span class="font-body text-label-md" data-design-text-token="label-md">Check-in Time</span></th>
+              </tr>
+            </thead>
+            <tbody id="attendee-rows" class="divide-y divide-outline">
+              <tr class="hover:bg-surface transition-colors duration-state-change" data-tier="Early Bird" data-status="Checked In">
+                <td class="px-4 py-3.5 font-body text-label-lg text-on-surface whitespace-nowrap" data-design-text-token="label-lg">Aarav Sharma</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-muted whitespace-nowrap" data-design-text-token="body-md">aarav.sharma@eventpulse.in</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface whitespace-nowrap" data-design-text-token="body-md">Early Bird (₹499)</td>
+                <td class="px-4 py-3.5 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">PAID</span></td>
+                <td class="px-4 py-3.5 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">Checked In</span></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-md">6:14 PM</td>
+              </tr>
+
+              <tr class="hover:bg-surface transition-colors duration-state-change" data-tier="VIP Pass" data-status="Checked In">
+                <td class="px-4 py-3.5 font-body text-label-lg text-on-surface whitespace-nowrap" data-design-text-token="label-lg">Priya Venkatesh</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-muted whitespace-nowrap" data-design-text-token="body-md">priya.v@cloudscale.in</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface whitespace-nowrap" data-design-text-token="body-md">VIP Pass (₹1,999)</td>
+                <td class="px-4 py-3.5 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">PAID</span></td>
+                <td class="px-4 py-3.5 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">Checked In</span></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-md">6:28 PM</td>
+              </tr>
+
+              <tr class="hover:bg-surface transition-colors duration-state-change" data-tier="General Admission" data-status="Ready">
+                <td class="px-4 py-3.5 font-body text-label-lg text-on-surface whitespace-nowrap" data-design-text-token="label-lg">Rohan Mehta</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-muted whitespace-nowrap" data-design-text-token="body-md">rohan.mehta@fintech.co.in</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface whitespace-nowrap" data-design-text-token="body-md">General Admission (₹799)</td>
+                <td class="px-4 py-3.5 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">PAID</span></td>
+                <td class="px-4 py-3.5 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md" data-design-text-token="label-md">Ready</span></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-muted tabular-nums whitespace-nowrap" data-design-text-token="body-md">—</td>
+              </tr>
+
+              <tr class="hover:bg-surface transition-colors duration-state-change" data-tier="Early Bird" data-status="Checked In">
+                <td class="px-4 py-3.5 font-body text-label-lg text-on-surface whitespace-nowrap" data-design-text-token="label-lg">Ananya Nair</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-muted whitespace-nowrap" data-design-text-token="body-md">ananya.nair@studio.in</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface whitespace-nowrap" data-design-text-token="body-md">Early Bird (₹499)</td>
+                <td class="px-4 py-3.5 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">PAID</span></td>
+                <td class="px-4 py-3.5 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">Checked In</span></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="body-md">6:42 PM</td>
+              </tr>
+
+              <tr class="hover:bg-surface transition-colors duration-state-change" data-tier="VIP Pass" data-status="Ready">
+                <td class="px-4 py-3.5 font-body text-label-lg text-on-surface whitespace-nowrap" data-design-text-token="label-lg">Vikramaditya Rao</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-muted whitespace-nowrap" data-design-text-token="body-md">vikram.rao@devtools.dev</td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface whitespace-nowrap" data-design-text-token="body-md">VIP Pass (₹1,999)</td>
+                <td class="px-4 py-3.5 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">PAID</span></td>
+                <td class="px-4 py-3.5 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md" data-design-text-token="label-md">Ready</span></td>
+                <td class="px-4 py-3.5 font-body text-body-md text-on-surface-muted tabular-nums whitespace-nowrap" data-design-text-token="body-md">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var drawer = document.getElementById('mobile-nav-drawer');
+      var openBtn = document.getElementById('mobile-menu-open');
+      var closeBtn = document.getElementById('mobile-menu-close');
+      var backdrop = document.getElementById('mobile-drawer-backdrop');
+      if (openBtn && drawer) {
+        openBtn.addEventListener('click', function () {
+          drawer.classList.remove('hidden');
+          openBtn.setAttribute('aria-expanded', 'true');
+        });
+      }
+      function closeDrawer() {
+        if (drawer) drawer.classList.add('hidden');
+        if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+      }
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+      var searchInput = document.getElementById('attendee-filter-search');
+      var tierSelect = document.getElementById('attendee-filter-tier');
+      var statusSelect = document.getElementById('attendee-filter-status');
+      var rows = document.querySelectorAll('#attendee-rows tr');
+
+      function filterRows() {
+        var q = (searchInput.value || '').toLowerCase();
+        var tier = tierSelect.value;
+        var status = statusSelect.value;
+        rows.forEach(function (row) {
+          var text = row.textContent.toLowerCase();
+          var matchesQ = !q || text.indexOf(q) !== -1;
+          var matchesTier = tier === 'all' || row.getAttribute('data-tier') === tier;
+          var matchesStatus = status === 'all' || row.getAttribute('data-status') === status;
+          row.classList.toggle('hidden', !(matchesQ && matchesTier && matchesStatus));
+        });
+      }
+      if (searchInput) searchInput.addEventListener('input', filterRows);
+      if (tierSelect) tierSelect.addEventListener('change', filterRows);
+      if (statusSelect) statusSelect.addEventListener('change', filterRows);
+    })();
+  </script>
+
+
+</body></html>

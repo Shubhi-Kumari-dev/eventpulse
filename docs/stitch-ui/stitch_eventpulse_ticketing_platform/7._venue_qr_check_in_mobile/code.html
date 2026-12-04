@@ -1,0 +1,283 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Venue QR Check-in — EventPulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4338CA',
+        'on-primary-hover': '#FFFFFF',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#3730A3',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'on-surface-muted': '#475569',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'emerald-accent': '#10B981',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'amber-accent': '#F59E0B',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'red-accent': '#EF4444',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#991B1B',
+        'wrong-event': '#9333EA',
+        'on-wrong-event': '#FFFFFF',
+        'wrong-event-container': '#FAF5FF',
+        'on-wrong-event-container': '#6B21A8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=Fira+Code:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile-First Door Check-in Header -->
+    <header class="sticky top-0 z-30 bg-surface-card border-b border-outline px-4 py-3">
+      <div class="max-w-3xl mx-auto flex flex-col gap-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shadow-sm shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_scanner</span>
+            </span>
+            <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Door Check-in</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="sound-toggle" aria-pressed="true" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded border border-outline bg-surface-card text-on-surface hover:bg-surface-subtle transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">volume_up</span>
+              <span class="font-body text-label-md" data-design-text-token="label-md">Sound &amp; Vibrate</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Check-in Progress Bar -->
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">Checked In: 42 / 100</span>
+            <span class="font-body text-label-md text-primary tabular-nums" data-design-text-token="label-md">42%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-surface-subtle overflow-hidden">
+            <div class="h-full w-2/5 rounded-full bg-primary"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-5 flex flex-col gap-5">
+
+      <!-- Select Event to Scan For -->
+      <section class="bg-surface-card border border-outline rounded-md p-4 shadow-sm flex flex-col gap-2">
+        <label for="scan-event-select" class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Select Event to Scan For</label>
+        <select id="scan-event-select" class="w-full rounded border-outline bg-surface-card text-on-surface text-body-md focus:border-primary focus:ring-primary py-2.5 px-3">
+          <option selected>AI Systems Summit 2026 (Dec 19)</option>
+          <option>Midnight Echoes: Indie Live (Dec 27)</option>
+          <option>Marine Drive Sunrise 10K Run (Jan 17)</option>
+        </select>
+      </section>
+
+      <!-- Scanner / Manual Entry / Attendee Search -->
+      <section class="bg-surface-card border border-outline rounded-md p-4 shadow-sm flex flex-col gap-4">
+        <div role="tablist" aria-label="Check-in input mode" class="grid grid-cols-2 p-1 rounded bg-surface-subtle border border-outline">
+          <button type="button" role="tab" aria-selected="true" id="tab-camera" class="py-2 rounded-sm bg-surface-card text-on-surface shadow-sm font-body text-label-lg">
+            <span data-design-text-token="label-lg">Camera Scanner</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" id="tab-manual" class="py-2 rounded-sm text-on-surface-subtle font-body text-label-lg">
+            <span data-design-text-token="label-lg">Paste Payload</span>
+          </button>
+        </div>
+
+        <!-- Panel 1: Live Camera QR Scanner Viewport -->
+        <div id="panel-camera" class="flex flex-col gap-3">
+          <div class="relative aspect-square max-h-56 w-full rounded-md bg-on-surface overflow-hidden flex flex-col items-center justify-center p-6">
+            <!-- Corner Scan Guides -->
+            <div class="relative w-40 h-40 flex items-center justify-center">
+              <span class="absolute top-0 left-0 w-7 h-7 border-t-4 border-l-4 border-primary rounded-tl"></span>
+              <span class="absolute top-0 right-0 w-7 h-7 border-t-4 border-r-4 border-primary rounded-tr"></span>
+              <span class="absolute bottom-0 left-0 w-7 h-7 border-b-4 border-l-4 border-primary rounded-bl"></span>
+              <span class="absolute bottom-0 right-0 w-7 h-7 border-b-4 border-r-4 border-primary rounded-br"></span>
+              <span class="material-symbols-outlined text-display-lg text-on-primary opacity-80" aria-hidden="true">qr_code_2</span>
+            </div>
+            <p class="font-body text-body-sm text-on-primary mt-3" data-design-text-token="body-sm">Align attendee QR pass inside frame</p>
+          </div>
+
+          <button type="button" id="toggle-camera-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change shadow-sm">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">videocam</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Stop Camera</span>
+          </button>
+        </div>
+
+        <!-- Panel 2: Paste QR Payload Fallback -->
+        <div id="panel-manual" class="flex flex-col gap-2 pt-3 border-t border-outline">
+          <label for="qr-payload-input" class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Paste QR Payload</label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="qr-payload-input" type="text" placeholder="EVT-8F3A-92C1.sig_hmac_9a2f..." class="flex-1 rounded border-outline bg-surface-card text-on-surface font-mono text-mono-md placeholder:text-on-surface-muted focus:border-primary focus:ring-primary px-3 py-2.5">
+            <button type="button" class="px-4 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-body text-label-lg transition-colors duration-state-change shrink-0">
+              <span data-design-text-token="label-lg">Verify Ticket</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel 3: Quick Search Attendee by Name / Email -->
+        <div class="flex flex-col gap-2 pt-3 border-t border-outline">
+          <label for="attendee-search-input" class="font-body text-label-md text-on-surface" data-design-text-token="label-md">Search Attendee by Name / Email</label>
+          <div class="flex gap-2">
+            <div class="relative flex-1">
+              <span class="material-symbols-outlined text-on-surface-muted text-title-md absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">person_search</span>
+              <input id="attendee-search-input" type="search" placeholder="Aarav Sharma or aarav@..." class="w-full pl-10 pr-3 py-2.5 rounded border-outline bg-surface-card text-on-surface text-body-md placeholder:text-on-surface-muted focus:border-primary focus:ring-primary">
+            </div>
+            <button type="button" class="px-3.5 py-2.5 rounded border border-outline bg-surface-card text-on-surface hover:bg-surface-subtle font-body text-label-lg shrink-0">
+              <span data-design-text-token="label-lg">Find</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Arm's-Length High-Contrast Validation Result Banners -->
+      <section aria-label="Validation result states" class="flex flex-col gap-3.5 pb-6">
+        <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Scan Validation Results</h2>
+
+        <!-- 1. Valid Ticket (Emerald) -->
+        <article class="w-full bg-success-container border-2 border-emerald-accent rounded-md p-5 flex items-start gap-4 shadow-sm">
+          <span class="material-symbols-outlined text-success text-display-lg-mobile shrink-0" aria-hidden="true">check_circle</span>
+          <div class="flex flex-col gap-1 min-w-0">
+            <p class="font-headline text-headline-md text-on-success-container" data-design-text-token="headline-md">VALID TICKET</p>
+            <p class="font-body text-label-lg text-on-success-container" data-design-text-token="label-lg">Aarav Sharma · Early Bird · Ticket 1 of 2</p>
+            <p class="font-body text-body-sm text-on-success-container tabular-nums" data-design-text-token="body-sm">Checked in just now at Gate A · ₹499</p>
+          </div>
+        </article>
+
+        <!-- 2. Already Used (Amber) -->
+        <article class="w-full bg-warning-container border-2 border-amber-accent rounded-md p-5 flex items-start gap-4 shadow-sm">
+          <span class="material-symbols-outlined text-warning text-display-lg-mobile shrink-0" aria-hidden="true">warning</span>
+          <div class="flex flex-col gap-1 min-w-0">
+            <p class="font-headline text-headline-md text-on-warning-container" data-design-text-token="headline-md">ALREADY USED</p>
+            <p class="font-body text-label-lg text-on-warning-container" data-design-text-token="label-lg">Rohan Mehta · General Admission</p>
+            <p class="font-body text-body-sm text-on-warning-container tabular-nums" data-design-text-token="body-sm">Duplicate scan · Previously checked in at 6:42 PM · Gate A</p>
+          </div>
+        </article>
+
+        <!-- 3. Invalid Ticket (Crimson Red) -->
+        <article class="w-full bg-error-container border-2 border-red-accent rounded-md p-5 flex items-start gap-4 shadow-sm">
+          <span class="material-symbols-outlined text-error text-display-lg-mobile shrink-0" aria-hidden="true">cancel</span>
+          <div class="flex flex-col gap-1 min-w-0">
+            <p class="font-headline text-headline-md text-on-error-container" data-design-text-token="headline-md">INVALID TICKET</p>
+            <p class="font-body text-label-lg text-on-error-container" data-design-text-token="label-lg">Unrecognized or tampered QR signature</p>
+            <p class="font-body text-body-sm text-on-error-container" data-design-text-token="body-sm">Do not admit · Ask attendee to verify booking in My Bookings</p>
+          </div>
+        </article>
+
+        <!-- 4. Wrong Event (Deep Purple) -->
+        <article class="w-full bg-wrong-event-container border-2 border-wrong-event rounded-md p-5 flex items-start gap-4 shadow-sm">
+          <span class="material-symbols-outlined text-wrong-event text-display-lg-mobile shrink-0" aria-hidden="true">event_busy</span>
+          <div class="flex flex-col gap-1 min-w-0">
+            <p class="font-headline text-headline-md text-on-wrong-event-container" data-design-text-token="headline-md">WRONG EVENT</p>
+            <p class="font-body text-label-lg text-on-wrong-event-container" data-design-text-token="label-lg">Ticket belongs to Midnight Echoes: Indie Live</p>
+            <p class="font-body text-body-sm text-on-wrong-event-container tabular-nums" data-design-text-token="body-sm">Scheduled for Sun, Dec 27, 2026 · Mumbai</p>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var camBtn = document.getElementById('toggle-camera-btn');
+      var camSpan = camBtn.querySelector('span:last-child');
+      var active = true;
+      camBtn.addEventListener('click', function () {
+        active = !active;
+        camSpan.textContent = active ? 'Stop Camera' : 'Start Camera';
+      });
+
+      var soundBtn = document.getElementById('sound-toggle');
+      var soundIcon = soundBtn.querySelector('.material-symbols-outlined');
+      var soundOn = true;
+      soundBtn.addEventListener('click', function () {
+        soundOn = !soundOn;
+        soundBtn.setAttribute('aria-pressed', String(soundOn));
+        soundIcon.textContent = soundOn ? 'volume_up' : 'volume_off';
+      });
+    })();
+  </script>
+
+
+</body></html>
