@@ -1,4 +1,4 @@
-# Event Management & Ticketing Platform
+# EventPulse — Event Management & Ticketing Platform
 
 > **Beram Pvt Ltd — Full-Stack Development Assignment (Round 2)**
 
