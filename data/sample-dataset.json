@@ -1,0 +1,342 @@
+{
+  "referenceNow": "2026-12-19T19:00:00+05:30",
+  "currency": "INR",
+  "organizers": [
+    {
+      "id": "org-pulselabs",
+      "name": "PulseLabs Events",
+      "email": "organizer@pulselabs.in",
+      "status": "APPROVED"
+    },
+    {
+      "id": "org-stagecraft",
+      "name": "StageCraft Live",
+      "email": "hello@stagecraft.in",
+      "status": "PENDING_APPROVAL"
+    }
+  ],
+  "users": [
+    { "id": "usr-admin", "name": "Kavita Nair", "email": "admin@eventpulse.in", "role": "ADMIN" },
+    { "id": "usr-aarav", "name": "Aarav Sharma", "email": "aarav.sharma@eventpulse.in", "role": "ATTENDEE" },
+    { "id": "usr-priya", "name": "Priya Venkatesh", "email": "priya.v@cloudscale.in", "role": "ATTENDEE" },
+    { "id": "usr-rohan", "name": "Rohan Mehta", "email": "rohan.mehta@fintech.co.in", "role": "ATTENDEE" },
+    { "id": "usr-ananya", "name": "Ananya Nair", "email": "ananya.nair@studio.in", "role": "ATTENDEE" },
+    { "id": "usr-vikram", "name": "Vikramaditya Rao", "email": "vikram.rao@devtools.dev", "role": "ATTENDEE" },
+    { "id": "usr-meera", "name": "Meera Kulkarni", "email": "meera.k@design.in", "role": "ATTENDEE" },
+    { "id": "usr-kabir", "name": "Kabir Joshi", "email": "kabir.joshi@webmail.in", "role": "ATTENDEE" },
+    { "id": "usr-sneha", "name": "Sneha Iyer", "email": "sneha.iyer@tech.in", "role": "ATTENDEE" }
+  ],
+  "doorStaff": [
+    {
+      "id": "staff-summit-gate1",
+      "name": "Arjun Verma",
+      "eventId": "evt-summit",
+      "accessCode": "GATE-SUMMIT-01"
+    }
+  ],
+  "events": [
+    {
+      "id": "evt-summit",
+      "organizerId": "org-pulselabs",
+      "title": "AI Systems Summit 2026",
+      "category": "Conference",
+      "city": "Bengaluru",
+      "venue": "KTPO Convention Center, Whitefield",
+      "mapUrl": "https://maps.google.com/?q=KTPO+Convention+Center+Bengaluru",
+      "bannerImage": "/images/events/ai-summit.jpg",
+      "status": "PUBLISHED",
+      "startAt": "2026-12-19T18:00:00+05:30",
+      "endAt": "2026-12-19T22:00:00+05:30",
+      "bookingOpenAt": "2026-11-15T09:00:00+05:30",
+      "bookingCloseAt": "2026-12-19T17:30:00+05:30",
+      "capacity": 100,
+      "maxTicketsPerUser": 5,
+      "refundPolicy": "100% refund up to 24 hours before event start.",
+      "fromPriceInr": 499,
+      "soldCount": 76,
+      "remainingSeats": 24,
+      "revenueInr": 68524,
+      "checkedInCount": 42,
+      "tiers": [
+        { "id": "tier-summit-eb", "name": "Early Bird", "priceInr": 499, "capacity": 30, "soldCount": 30, "revenueInr": 14970 },
+        { "id": "tier-summit-ga", "name": "General Admission", "priceInr": 799, "capacity": 50, "soldCount": 32, "revenueInr": 25568 },
+        { "id": "tier-summit-vip", "name": "VIP Pass", "priceInr": 1999, "capacity": 20, "soldCount": 14, "revenueInr": 27986 }
+      ]
+    },
+    {
+      "id": "evt-echoes",
+      "organizerId": "org-pulselabs",
+      "title": "Midnight Echoes: Indie Live",
+      "category": "Music",
+      "city": "Mumbai",
+      "venue": "AntiSocial, Lower Parel",
+      "mapUrl": "https://maps.google.com/?q=AntiSocial+Lower+Parel+Mumbai",
+      "bannerImage": "/images/events/midnight-echoes.jpg",
+      "status": "PUBLISHED",
+      "startAt": "2026-12-27T20:00:00+05:30",
+      "endAt": "2026-12-27T23:00:00+05:30",
+      "bookingOpenAt": "2026-11-20T10:00:00+05:30",
+      "bookingCloseAt": "2026-12-27T19:00:00+05:30",
+      "capacity": 150,
+      "maxTicketsPerUser": 5,
+      "refundPolicy": "100% refund up to 24 hours before event start.",
+      "fromPriceInr": 799,
+      "soldCount": 118,
+      "remainingSeats": 32,
+      "revenueInr": 112482,
+      "checkedInCount": 0,
+      "tiers": [
+        { "id": "tier-echoes-ga", "name": "General Entry", "priceInr": 799, "capacity": 110, "soldCount": 92, "revenueInr": 73508 },
+        { "id": "tier-echoes-vip", "name": "Backstage VIP", "priceInr": 1499, "capacity": 40, "soldCount": 26, "revenueInr": 38974 }
+      ]
+    },
+    {
+      "id": "evt-design",
+      "organizerId": "org-pulselabs",
+      "title": "Design Systems Intensive",
+      "category": "Workshop",
+      "city": "Bengaluru",
+      "venue": "Indiranagar Social Studio",
+      "mapUrl": "https://maps.google.com/?q=Indiranagar+Bengaluru",
+      "bannerImage": "/images/events/design-systems.jpg",
+      "status": "PUBLISHED",
+      "startAt": "2027-01-09T10:00:00+05:30",
+      "endAt": "2027-01-09T16:00:00+05:30",
+      "bookingOpenAt": "2026-11-25T10:00:00+05:30",
+      "bookingCloseAt": "2027-01-09T09:00:00+05:30",
+      "capacity": 60,
+      "maxTicketsPerUser": 5,
+      "refundPolicy": "100% refund up to 24 hours before event start.",
+      "fromPriceInr": 1299,
+      "soldCount": 60,
+      "remainingSeats": 0,
+      "revenueInr": 77940,
+      "checkedInCount": 0,
+      "tiers": [
+        { "id": "tier-design-std", "name": "Workshop Seat", "priceInr": 1299, "capacity": 60, "soldCount": 60, "revenueInr": 77940 }
+      ]
+    },
+    {
+      "id": "evt-run",
+      "organizerId": "org-pulselabs",
+      "title": "Marine Drive Sunrise 10K Run",
+      "category": "Sports",
+      "city": "Mumbai",
+      "venue": "Marine Drive Promenade",
+      "mapUrl": "https://maps.google.com/?q=Marine+Drive+Mumbai",
+      "bannerImage": "/images/events/sunrise-run.jpg",
+      "status": "PUBLISHED",
+      "startAt": "2027-01-17T06:30:00+05:30",
+      "endAt": "2027-01-17T09:30:00+05:30",
+      "bookingOpenAt": "2026-12-01T08:00:00+05:30",
+      "bookingCloseAt": "2027-01-16T22:00:00+05:30",
+      "capacity": 200,
+      "maxTicketsPerUser": 5,
+      "refundPolicy": "Free registration; cancel anytime before event start.",
+      "fromPriceInr": 0,
+      "soldCount": 146,
+      "remainingSeats": 54,
+      "revenueInr": 0,
+      "checkedInCount": 0,
+      "tiers": [
+        { "id": "tier-run-free", "name": "Community Runner Pass", "priceInr": 0, "capacity": 200, "soldCount": 146, "revenueInr": 0 }
+      ]
+    },
+    {
+      "id": "evt-cloud",
+      "organizerId": "org-pulselabs",
+      "title": "Cloud Native Architecture Bootcamp",
+      "category": "Tech",
+      "city": "Hyderabad",
+      "venue": "T-Hub Phase 2, Madhapur",
+      "mapUrl": "https://maps.google.com/?q=T-Hub+Hyderabad",
+      "bannerImage": "/images/events/cloud-bootcamp.jpg",
+      "status": "DRAFT",
+      "startAt": "2027-01-24T10:00:00+05:30",
+      "endAt": "2027-01-24T17:00:00+05:30",
+      "bookingOpenAt": "2026-12-20T09:00:00+05:30",
+      "bookingCloseAt": "2027-01-24T09:00:00+05:30",
+      "capacity": 80,
+      "maxTicketsPerUser": 5,
+      "refundPolicy": "100% refund up to 24 hours before event start.",
+      "fromPriceInr": 999,
+      "soldCount": 0,
+      "remainingSeats": 80,
+      "revenueInr": 0,
+      "checkedInCount": 0,
+      "tiers": [
+        { "id": "tier-cloud-ga", "name": "Standard Pass", "priceInr": 999, "capacity": 80, "soldCount": 0, "revenueInr": 0 }
+      ]
+    },
+    {
+      "id": "evt-acoustic",
+      "organizerId": "org-pulselabs",
+      "title": "Pune Rooftop Acoustic Session",
+      "category": "Music",
+      "city": "Pune",
+      "venue": "Koregaon Park Terrace",
+      "mapUrl": "https://maps.google.com/?q=Koregaon+Park+Pune",
+      "bannerImage": "/images/events/acoustic-session.jpg",
+      "status": "CANCELLED",
+      "startAt": "2027-01-30T19:00:00+05:30",
+      "endAt": "2027-01-30T22:00:00+05:30",
+      "bookingOpenAt": "2026-12-01T10:00:00+05:30",
+      "bookingCloseAt": "2027-01-30T18:00:00+05:30",
+      "capacity": 50,
+      "maxTicketsPerUser": 5,
+      "refundPolicy": "Event cancelled by organizer; all paid bookings auto-refunded.",
+      "fromPriceInr": 599,
+      "soldCount": 0,
+      "remainingSeats": 50,
+      "revenueInr": 0,
+      "checkedInCount": 0,
+      "tiers": [
+        { "id": "tier-acoustic-ga", "name": "Standard Seat", "priceInr": 599, "capacity": 50, "soldCount": 0, "revenueInr": 0 }
+      ]
+    }
+  ],
+  "organizerSummary": {
+    "organizerId": "org-pulselabs",
+    "totalEvents": 6,
+    "publishedEvents": 4,
+    "draftEvents": 1,
+    "cancelledEvents": 1,
+    "ticketsSold": 400,
+    "totalRevenueInr": 258946,
+    "liveEventId": "evt-summit",
+    "liveEventCheckedIn": 42,
+    "liveEventTicketsSold": 76,
+    "liveEventCheckInRatePct": 55.3
+  },
+  "featuredBookings": [
+    {
+      "id": "bk-101",
+      "userId": "usr-aarav",
+      "eventId": "evt-summit",
+      "tierId": "tier-summit-eb",
+      "quantity": 2,
+      "totalAmountInr": 998,
+      "bookingStatus": "CONFIRMED",
+      "paymentStatus": "PAID",
+      "tickets": [
+        { "ticketCode": "EP-SUM-8F3A-01", "status": "CHECKED_IN", "checkedInAt": "2026-12-19T18:14:00+05:30" },
+        { "ticketCode": "EP-SUM-8F3A-02", "status": "READY", "checkedInAt": null }
+      ]
+    },
+    {
+      "id": "bk-102",
+      "userId": "usr-priya",
+      "eventId": "evt-summit",
+      "tierId": "tier-summit-vip",
+      "quantity": 1,
+      "totalAmountInr": 1999,
+      "bookingStatus": "CONFIRMED",
+      "paymentStatus": "PAID",
+      "tickets": [
+        { "ticketCode": "EP-SUM-2C9D-01", "status": "CHECKED_IN", "checkedInAt": "2026-12-19T18:28:00+05:30" }
+      ]
+    },
+    {
+      "id": "bk-103",
+      "userId": "usr-rohan",
+      "eventId": "evt-summit",
+      "tierId": "tier-summit-ga",
+      "quantity": 1,
+      "totalAmountInr": 799,
+      "bookingStatus": "CONFIRMED",
+      "paymentStatus": "PAID",
+      "tickets": [
+        { "ticketCode": "EP-SUM-5E11-01", "status": "CHECKED_IN", "checkedInAt": "2026-12-19T18:42:00+05:30" }
+      ]
+    },
+    {
+      "id": "bk-104",
+      "userId": "usr-ananya",
+      "eventId": "evt-summit",
+      "tierId": "tier-summit-eb",
+      "quantity": 1,
+      "totalAmountInr": 499,
+      "bookingStatus": "CONFIRMED",
+      "paymentStatus": "PAID",
+      "tickets": [
+        { "ticketCode": "EP-SUM-7A40-01", "status": "READY", "checkedInAt": null }
+      ]
+    },
+    {
+      "id": "bk-105",
+      "userId": "usr-aarav",
+      "eventId": "evt-echoes",
+      "tierId": "tier-echoes-ga",
+      "quantity": 1,
+      "totalAmountInr": 799,
+      "bookingStatus": "CONFIRMED",
+      "paymentStatus": "PAID",
+      "tickets": [
+        { "ticketCode": "EP-ECH-4B19-01", "status": "READY", "checkedInAt": null }
+      ]
+    },
+    {
+      "id": "bk-106",
+      "userId": "usr-aarav",
+      "eventId": "evt-run",
+      "tierId": "tier-run-free",
+      "quantity": 2,
+      "totalAmountInr": 0,
+      "bookingStatus": "CONFIRMED",
+      "paymentStatus": "FREE",
+      "tickets": [
+        { "ticketCode": "EP-RUN-9D02-01", "status": "READY", "checkedInAt": null },
+        { "ticketCode": "EP-RUN-9D02-02", "status": "READY", "checkedInAt": null }
+      ]
+    },
+    {
+      "id": "bk-107",
+      "userId": "usr-vikram",
+      "eventId": "evt-summit",
+      "tierId": "tier-summit-vip",
+      "quantity": 1,
+      "totalAmountInr": 1999,
+      "bookingStatus": "CANCELLED",
+      "paymentStatus": "REFUNDED",
+      "tickets": [
+        { "ticketCode": "EP-SUM-1K88-01", "status": "VOID", "checkedInAt": null }
+      ]
+    },
+    {
+      "id": "bk-108",
+      "userId": "usr-meera",
+      "eventId": "evt-acoustic",
+      "tierId": "tier-acoustic-ga",
+      "quantity": 2,
+      "totalAmountInr": 1198,
+      "bookingStatus": "CANCELLED",
+      "paymentStatus": "REFUNDED",
+      "tickets": [
+        { "ticketCode": "EP-ACO-3M12-01", "status": "VOID", "checkedInAt": null },
+        { "ticketCode": "EP-ACO-3M12-02", "status": "VOID", "checkedInAt": null }
+      ]
+    },
+    {
+      "id": "bk-109",
+      "userId": "usr-kabir",
+      "eventId": "evt-echoes",
+      "tierId": "tier-echoes-ga",
+      "quantity": 1,
+      "totalAmountInr": 799,
+      "bookingStatus": "PENDING",
+      "paymentStatus": "PENDING",
+      "tickets": []
+    },
+    {
+      "id": "bk-110",
+      "userId": "usr-sneha",
+      "eventId": "evt-design",
+      "tierId": "tier-design-std",
+      "quantity": 1,
+      "totalAmountInr": 1299,
+      "bookingStatus": "FAILED",
+      "paymentStatus": "FAILED",
+      "tickets": []
+    }
+  ]
+}
