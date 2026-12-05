@@ -34,8 +34,9 @@ This document locks the user roles, business rules, copy standards, and Round 2 
   - `REFUNDED` — full refund processed after valid cancellation or organizer event cancellation
   - `CANCELLED` — cancelled free booking
 
-### 2.3 Ticket Purchase Limits & Multi-Ticket QR Passes
+### 2.3 Ticket Purchase Limits, Booking Windows & Multi-Ticket QR Passes
 - **Limit:** Default maximum of **5 tickets per user per event** (`maxTicketsPerUser`, configurable by the organizer on Create/Edit Event). Enforced server-side across all active bookings by that user for the event.
+- **Booking Window (`bookingOpenAt` / `bookingCloseAt`):** Every event defines explicit `bookingOpenAt` and `bookingCloseAt` timestamps (`bookingCloseAt <= endAt`). Organizers can set `bookingCloseAt` to the event's `endAt` (for example, `10:00 PM` on Dec 19, 2026 for AI Systems Summit 2026) so walk-in ticket sales stay open during the event. Bookings created before `bookingOpenAt` or after `bookingCloseAt` are rejected.
 - **Multi-Ticket QR Decision:** One **Booking** generates **one individual Ticket + signed QR pass per seat** (e.g., `Ticket 1 of 2`, `Ticket 2 of 2`).
   - Each ticket carries the booking holder's name (no extra per-guest form required at checkout to keep booking fast), a unique Ticket ID, and an independent `CHECKED_IN` status so attendees in a group can arrive separately and door check-in counts (`42 / 76`) map 1:1 to sold tickets.
 
