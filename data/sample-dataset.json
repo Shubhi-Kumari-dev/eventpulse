@@ -48,7 +48,7 @@
       "startAt": "2026-12-19T18:00:00+05:30",
       "endAt": "2026-12-19T22:00:00+05:30",
       "bookingOpenAt": "2026-11-15T09:00:00+05:30",
-      "bookingCloseAt": "2026-12-19T17:30:00+05:30",
+      "bookingCloseAt": "2026-12-19T22:00:00+05:30",
       "capacity": 100,
       "maxTicketsPerUser": 5,
       "refundPolicy": "100% refund up to 24 hours before event start.",
@@ -218,6 +218,7 @@
       "totalAmountInr": 998,
       "bookingStatus": "CONFIRMED",
       "paymentStatus": "PAID",
+      "createdAt": "2026-11-28T11:15:00+05:30",
       "tickets": [
         { "ticketCode": "EP-SUM-8F3A-01", "status": "CHECKED_IN", "checkedInAt": "2026-12-19T18:14:00+05:30" },
         { "ticketCode": "EP-SUM-8F3A-02", "status": "READY", "checkedInAt": null }
@@ -232,6 +233,7 @@
       "totalAmountInr": 1999,
       "bookingStatus": "CONFIRMED",
       "paymentStatus": "PAID",
+      "createdAt": "2026-12-03T15:40:00+05:30",
       "tickets": [
         { "ticketCode": "EP-SUM-2C9D-01", "status": "CHECKED_IN", "checkedInAt": "2026-12-19T18:28:00+05:30" }
       ]
@@ -245,6 +247,7 @@
       "totalAmountInr": 799,
       "bookingStatus": "CONFIRMED",
       "paymentStatus": "PAID",
+      "createdAt": "2026-12-10T09:20:00+05:30",
       "tickets": [
         { "ticketCode": "EP-SUM-5E11-01", "status": "CHECKED_IN", "checkedInAt": "2026-12-19T18:42:00+05:30" }
       ]
@@ -258,6 +261,7 @@
       "totalAmountInr": 499,
       "bookingStatus": "CONFIRMED",
       "paymentStatus": "PAID",
+      "createdAt": "2026-12-19T18:35:00+05:30",
       "tickets": [
         { "ticketCode": "EP-SUM-7A40-01", "status": "READY", "checkedInAt": null }
       ]
@@ -271,6 +275,7 @@
       "totalAmountInr": 799,
       "bookingStatus": "CONFIRMED",
       "paymentStatus": "PAID",
+      "createdAt": "2026-12-06T20:10:00+05:30",
       "tickets": [
         { "ticketCode": "EP-ECH-4B19-01", "status": "READY", "checkedInAt": null }
       ]
@@ -284,6 +289,7 @@
       "totalAmountInr": 0,
       "bookingStatus": "CONFIRMED",
       "paymentStatus": "FREE",
+      "createdAt": "2026-12-12T07:45:00+05:30",
       "tickets": [
         { "ticketCode": "EP-RUN-9D02-01", "status": "READY", "checkedInAt": null },
         { "ticketCode": "EP-RUN-9D02-02", "status": "READY", "checkedInAt": null }
@@ -298,6 +304,7 @@
       "totalAmountInr": 1999,
       "bookingStatus": "CANCELLED",
       "paymentStatus": "REFUNDED",
+      "createdAt": "2026-12-02T13:05:00+05:30",
       "tickets": [
         { "ticketCode": "EP-SUM-1K88-01", "status": "VOID", "checkedInAt": null }
       ]
@@ -311,6 +318,7 @@
       "totalAmountInr": 1198,
       "bookingStatus": "CANCELLED",
       "paymentStatus": "REFUNDED",
+      "createdAt": "2026-12-04T16:30:00+05:30",
       "tickets": [
         { "ticketCode": "EP-ACO-3M12-01", "status": "VOID", "checkedInAt": null },
         { "ticketCode": "EP-ACO-3M12-02", "status": "VOID", "checkedInAt": null }
@@ -325,6 +333,7 @@
       "totalAmountInr": 799,
       "bookingStatus": "PENDING",
       "paymentStatus": "PENDING",
+      "createdAt": "2026-12-19T18:45:00+05:30",
       "tickets": []
     },
     {
@@ -336,6 +345,7 @@
       "totalAmountInr": 1299,
       "bookingStatus": "FAILED",
       "paymentStatus": "FAILED",
+      "createdAt": "2026-12-18T11:00:00+05:30",
       "tickets": []
     }
   ]
