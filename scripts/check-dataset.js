@@ -28,13 +28,15 @@ for (const event of data.events) {
   assert(!event.bannerImage.startsWith('http'), `External URL not allowed for bannerImage: ${event.bannerImage}`);
 
   // Date ordering
+  assert(event.bookingOpenAt && event.bookingCloseAt, `${event.id}: missing bookingOpenAt or bookingCloseAt`);
   const start = new Date(event.startAt);
   const end = new Date(event.endAt);
   const open = new Date(event.bookingOpenAt);
   const close = new Date(event.bookingCloseAt);
+  assert(!Number.isNaN(open.getTime()) && !Number.isNaN(close.getTime()), `${event.id}: invalid booking window date`);
   assert(end > start, `${event.id}: endAt must be after startAt`);
   assert(close > open, `${event.id}: bookingCloseAt must be after bookingOpenAt`);
-  assert(close <= start, `${event.id}: bookingCloseAt must not exceed startAt`);
+  assert(close <= end, `${event.id}: bookingCloseAt must not exceed endAt`);
 
   // Tier math
   const tierCapacitySum = event.tiers.reduce((sum, t) => sum + t.capacity, 0);
@@ -92,6 +94,14 @@ for (const bk of data.featuredBookings) {
   const event = eventsById.get(bk.eventId);
   assert(user, `${bk.id}: unknown userId`);
   assert(event, `${bk.id}: unknown eventId`);
+
+  assert(bk.createdAt, `${bk.id}: missing createdAt`);
+  const created = new Date(bk.createdAt);
+  const bookingOpen = new Date(event.bookingOpenAt);
+  const bookingClose = new Date(event.bookingCloseAt);
+  assert(!Number.isNaN(created.getTime()), `${bk.id}: invalid createdAt`);
+  assert(created >= bookingOpen, `${bk.id}: created before bookingOpenAt`);
+  assert(created <= bookingClose, `${bk.id}: created after event bookingCloseAt (${event.bookingCloseAt})`);
 
   const tier = event.tiers.find((t) => t.id === bk.tierId);
   assert(tier, `${bk.id}: unknown tierId`);
