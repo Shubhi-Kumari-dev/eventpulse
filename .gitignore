@@ -21,3 +21,13 @@ dist/
 npm-debug.log*
 .DS_Store
 Thumbs.db
+
+# Deploy & IDE
+.vercel/
+.idea/
+.vscode/
+coverage/
+
+# Local reviews (kept out of public repo)
+docs/reviews/
+
