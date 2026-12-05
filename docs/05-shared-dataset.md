@@ -28,6 +28,16 @@ All Round 2 Stitch screens and UI prototypes must read from this single dataset 
 | **Cloud Native Architecture Bootcamp** | Jan 24, 2027 · 10:00 AM–5:00 PM | Hyderabad | `DRAFT` | 80 | 0 | 80 | ₹999 | ₹0 | Disabled |
 | **Pune Rooftop Acoustic Session** | Jan 30, 2027 · 7:00–10:00 PM | Pune | `CANCELLED` | 50 | 0 | 50 | ₹599 | ₹0 | Disabled |
 
+### Booking Close Dates (`bookingCloseAt`)
+- **AI Systems Summit 2026:** `2026-12-19T22:00:00+05:30` (matches event end time `10:00 PM` so walk-in sales remain open during the event)
+- **Midnight Echoes: Indie Live:** `2026-12-27T19:00:00+05:30`
+- **Design Systems Intensive:** `2027-01-09T09:00:00+05:30`
+- **Marine Drive Sunrise 10K Run:** `2027-01-16T22:00:00+05:30`
+- **Cloud Native Architecture Bootcamp:** `2027-01-24T09:00:00+05:30`
+- **Pune Rooftop Acoustic Session:** `2027-01-30T18:00:00+05:30`
+
+Every booking includes a `createdAt` timestamp validated to fall within `[bookingOpenAt, bookingCloseAt]`.
+
 ### Ticket Tier Breakdown (AI Systems Summit 2026)
 - `Early Bird` — ₹499 × `30 / 30` sold = `₹14,970` (`0` left)
 - `General Admission` — ₹799 × `32 / 50` sold = `₹25,568` (`18` left)
