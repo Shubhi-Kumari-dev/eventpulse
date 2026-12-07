@@ -21,8 +21,7 @@ UI: Round 2 in progress
 | [docs/04-roles-and-decisions.md](docs/04-roles-and-decisions.md) | Role permissions, payment simulation, booking limits/windows, refunds, and copy rules |
 | [docs/05-shared-dataset.md](docs/05-shared-dataset.md) | Single consistent sample dataset specification (`data/sample-dataset.json`) |
 | [docs/06-ui-review-tracker.md](docs/06-ui-review-tracker.md) | Round 1 UI review checklist and status tracker |
-| [docs/daily-reports/TEMPLATE.md](docs/daily-reports/TEMPLATE.md) | Daily progress report template (`Done today` / `Plan for tomorrow` / `Blockers`) |
-| [docs/daily-reports/2026-12-05.md](docs/daily-reports/2026-12-05.md) | Daily progress report for 2026-12-05 |
+| [docs/daily-progress.md](docs/daily-progress.md) | Daily engineering progress log (newest day on top) |
 | [docs/stitch-ui/round-1/eventpulse_design_system.md](docs/stitch-ui/round-1/eventpulse_design_system.md) | EventPulse Stitch design tokens and typography specification |
 | [docs/stitch-ui/round-1/](docs/stitch-ui/round-1/) | Round 1 Stitch UI HTML exports (8 screens) |
 

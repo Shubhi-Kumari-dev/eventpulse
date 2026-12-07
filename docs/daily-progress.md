@@ -1,0 +1,35 @@
+# EventPulse: Daily Progress
+
+Daily progress log with the newest day on top.
+
+## 2026-12-07
+- **Done:**
+  - Added 11 redacted research screenshots under `docs/research-screenshots/` (`d2f675e`).
+  - Rewrote `docs/01-market-research.md` from verified screenshots with personal observations (`d2f675e`).
+  - Cleaned `docs/06-ui-review-tracker.md` tables, `.gitignore`, and the `2026-12-05` daily report (`d2f675e`).
+- **Plan for tomorrow:** Fill research gaps for check-in and payments using official help pages (URL + date), retry Townscript, and start Round 2 Stitch core frames (Discovery, Detail + Booking, My Bookings, Auth).
+- **Blockers:**
+  - Waiting for confirmation on decisions in `docs/04-roles-and-decisions.md` (payments, refund rules).
+  - Townscript was not accessible; check-in and payments columns in `docs/01-market-research.md` remain `to verify`.
+
+## 2026-12-06
+- **Done:** Researched competitor event platforms (BookMyShow, District, Eventbrite, Luma) to compare discovery, booking, and event-creation flows (no repo commits).
+- **Plan for tomorrow:** Capture and redact competitor verification screenshots, update `docs/01-market-research.md`, and clean up `docs/06-ui-review-tracker.md`.
+- **Blockers:** Waiting for confirmation on decisions in `docs/04-roles-and-decisions.md` (payments, refund rules).
+
+## 2026-12-05
+- **Done:**
+  - Updated `.gitignore` (`2dd3e55`), created `docs/research-screenshots/`, and moved Round 1 Stitch UI into `docs/stitch-ui/round-1/` (`741a480`).
+  - Documented user flows in `docs/03-user-flows.md` (`35a6d0a`) and roles, payment simulation, booking windows (`bookingCloseAt`), refund policies, and copy rules in `docs/04-roles-and-decisions.md` (`6fab92a`).
+  - Created shared sample dataset and validator in `docs/05-shared-dataset.md`, `data/sample-dataset.json`, and `scripts/check-dataset.js` (`d827f63`, `ae830eb`, `b567e59`), plus `bookingCloseAt` and `createdAt` window checks.
+  - Added UI review tracker (`docs/06-ui-review-tracker.md`), per-frame Round 2 Stitch prompts (`docs/02-stitch-prompts-v2.md`), daily report template, and updated `README.md` docs index.
+- **Plan for tomorrow:** Browse BookMyShow, District, Eventbrite, Luma, and Townscript, capture screenshots in `docs/research-screenshots/`, update `docs/01-market-research.md`, and generate Round 2 Stitch UI frames (`docs/stitch-ui/round-2/`).
+- **Blockers:** None.
+
+## 2026-12-04
+- **Done:**
+  - Initialized repo with `.gitignore`, `README.md`, and initial `docs/01-market-research.md` (`99737ef`, `beeebda`).
+  - Added Google Stitch UI prompt pack in `docs/02-stitch-prompts.md` (`91bb84a`).
+  - Exported 8 Stitch UI screens and `eventpulse_design_system.md` into `docs/stitch-ui/` (`d8b6da2`).
+- **Plan for tomorrow:** Map user flows, lock role and product decisions, and define a consistent shared sample dataset (`docs/06-ui-review-tracker.md`).
+- **Blockers:** None.
