@@ -5,33 +5,37 @@
     {
       "id": "org-pulselabs",
       "name": "PulseLabs Events",
-      "email": "organizer@pulselabs.in",
+      "email": "organizer@example.com",
       "status": "APPROVED"
     },
     {
       "id": "org-stagecraft",
       "name": "StageCraft Live",
-      "email": "hello@stagecraft.in",
-      "status": "PENDING_APPROVAL"
+      "email": "hello@example.com",
+      "status": "PENDING_APPROVAL",
+      "submittedAt": "2026-12-05",
+      "notes": "Live music & indie venue collective in Pune & Mumbai."
     }
   ],
   "users": [
-    { "id": "usr-admin", "name": "Kavita Nair", "email": "admin@eventpulse.in", "role": "ADMIN" },
-    { "id": "usr-aarav", "name": "Aarav Sharma", "email": "aarav.sharma@eventpulse.in", "role": "ATTENDEE" },
-    { "id": "usr-priya", "name": "Priya Venkatesh", "email": "priya.v@cloudscale.in", "role": "ATTENDEE" },
-    { "id": "usr-rohan", "name": "Rohan Mehta", "email": "rohan.mehta@fintech.co.in", "role": "ATTENDEE" },
-    { "id": "usr-ananya", "name": "Ananya Nair", "email": "ananya.nair@studio.in", "role": "ATTENDEE" },
-    { "id": "usr-vikram", "name": "Vikramaditya Rao", "email": "vikram.rao@devtools.dev", "role": "ATTENDEE" },
-    { "id": "usr-meera", "name": "Meera Kulkarni", "email": "meera.k@design.in", "role": "ATTENDEE" },
-    { "id": "usr-kabir", "name": "Kabir Joshi", "email": "kabir.joshi@webmail.in", "role": "ATTENDEE" },
-    { "id": "usr-sneha", "name": "Sneha Iyer", "email": "sneha.iyer@tech.in", "role": "ATTENDEE" }
+    { "id": "usr-admin", "name": "Kavita Nair", "email": "admin@example.com", "role": "ADMIN" },
+    { "id": "usr-aarav", "name": "Aarav Sharma", "email": "aarav.sharma@example.com", "role": "ATTENDEE" },
+    { "id": "usr-priya", "name": "Priya Venkatesh", "email": "priya.v@example.com", "role": "ATTENDEE" },
+    { "id": "usr-rohan", "name": "Rohan Mehta", "email": "rohan.mehta@example.com", "role": "ATTENDEE" },
+    { "id": "usr-ananya", "name": "Ananya Nair", "email": "ananya.nair@example.com", "role": "ATTENDEE" },
+    { "id": "usr-vikram", "name": "Vikramaditya Rao", "email": "vikram.rao@example.com", "role": "ATTENDEE" },
+    { "id": "usr-meera", "name": "Meera Kulkarni", "email": "meera.k@example.com", "role": "ATTENDEE" },
+    { "id": "usr-kabir", "name": "Kabir Joshi", "email": "kabir.joshi@example.com", "role": "ATTENDEE" },
+    { "id": "usr-sneha", "name": "Sneha Iyer", "email": "sneha.iyer@example.com", "role": "ATTENDEE" }
   ],
   "doorStaff": [
     {
       "id": "staff-summit-gate1",
       "name": "Arjun Verma",
+      "gate": "Gate 1",
       "eventId": "evt-summit",
-      "accessCode": "GATE-SUMMIT-01"
+      "accessCode": "GATE-SUMMIT-01",
+      "demoOnly": true
     }
   ],
   "events": [
@@ -52,7 +56,7 @@
       "capacity": 100,
       "maxTicketsPerUser": 5,
       "refundPolicy": "100% refund up to 24 hours before event start.",
-      "fromPriceInr": 499,
+      "fromPriceInr": 799,
       "soldCount": 76,
       "remainingSeats": 24,
       "revenueInr": 68524,
@@ -178,6 +182,7 @@
       "mapUrl": "https://maps.google.com/?q=Koregaon+Park+Pune",
       "bannerImage": "/images/events/acoustic-session.jpg",
       "status": "CANCELLED",
+      "cancelledAt": "2026-12-14T12:00:00+05:30",
       "startAt": "2027-01-30T19:00:00+05:30",
       "endAt": "2027-01-30T22:00:00+05:30",
       "bookingOpenAt": "2026-12-01T10:00:00+05:30",
@@ -305,6 +310,8 @@
       "bookingStatus": "CANCELLED",
       "paymentStatus": "REFUNDED",
       "createdAt": "2026-12-02T13:05:00+05:30",
+      "cancelledAt": "2026-12-15T10:00:00+05:30",
+      "cancelledBy": "ATTENDEE",
       "tickets": [
         { "ticketCode": "EP-SUM-1K88-01", "status": "VOID", "checkedInAt": null }
       ]
@@ -319,6 +326,8 @@
       "bookingStatus": "CANCELLED",
       "paymentStatus": "REFUNDED",
       "createdAt": "2026-12-04T16:30:00+05:30",
+      "cancelledAt": "2026-12-14T12:00:00+05:30",
+      "cancelledBy": "ORGANIZER",
       "tickets": [
         { "ticketCode": "EP-ACO-3M12-01", "status": "VOID", "checkedInAt": null },
         { "ticketCode": "EP-ACO-3M12-02", "status": "VOID", "checkedInAt": null }
@@ -333,7 +342,7 @@
       "totalAmountInr": 799,
       "bookingStatus": "PENDING",
       "paymentStatus": "PENDING",
-      "createdAt": "2026-12-19T18:45:00+05:30",
+      "createdAt": "2026-12-19T18:55:00+05:30",
       "tickets": []
     },
     {
