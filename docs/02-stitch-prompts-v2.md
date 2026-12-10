@@ -12,16 +12,16 @@
 
 ---
 
-## Screen 1: Event Discovery (4 Frames)
+## Screen 1: Event Discovery (5 Frames)
 
 ### Frame 1A — Event Discovery (Default)
 ```text
 Create a responsive desktop and mobile screen "Event Discovery — Default" for EventPulse using the EventPulse light-mode design system (#F8FAFC surface, #FFFFFF cards, #4F46E5 indigo primary, #0F172A text, #475569 muted labels, no dark mode toggle).
 Role-based top navbar for a Guest/Attendee: EventPulse logo, "Discover Events" (active), "My Bookings", and "Sign In / Register" CTA (do NOT show "Organizer Console"). Include a mobile hamburger drawer button and bottom mobile tab bar (Discover, My Bookings, Account).
 Hero section: "Discover events worth showing up for" with accessible search input ("Search by title or venue..."), Category dropdown ("All Categories"), City dropdown ("Bengaluru", "Mumbai", "Hyderabad", "Pune"), Date Range selector, and Sort dropdown ("Soonest Date").
-Active filter chips bar: "All Cities" · "4 upcoming events" (or if filtered to "Tech · Bengaluru", show ONLY matching Bengaluru Tech/Conference/Workshop cards — do NOT mix Music or Mumbai cards).
+Active filter chips bar: "All Cities" · "4 upcoming events".
 Display a 3-column grid of the 4 PUBLISHED events from our shared dataset using local placeholder images (/images/events/*.jpg), NO wishlist heart buttons, and ₹ prices:
-1) "AI Systems Summit 2026" | Conference | Sat, Dec 19, 2026 · 6:00–10:00 PM | KTPO Convention Center, Bengaluru | From ₹499 | "24 spots left" (emerald)
+1) "AI Systems Summit 2026" | Conference | Sat, Dec 19, 2026 · 6:00–10:00 PM | KTPO Convention Center, Bengaluru | From ₹799 | "24 spots left" (emerald)
 2) "Midnight Echoes: Indie Live" | Music | Sun, Dec 27, 2026 · 8:00–11:00 PM | AntiSocial, Mumbai | From ₹799 | "32 spots left" (emerald)
 3) "Design Systems Intensive" | Workshop | Sat, Jan 9, 2027 · 10:00 AM–4:00 PM | Indiranagar Social Studio, Bengaluru | From ₹1,299 | "Sold Out" (muted grayed card, "Sold Out · Notify Me" disabled/secondary state)
 4) "Marine Drive Sunrise 10K Run" | Sports | Sun, Jan 17, 2027 · 6:30–9:30 AM | Marine Drive Promenade, Mumbai | Free | "54 spots left" (emerald)
@@ -44,6 +44,15 @@ Create a separate frame "Event Discovery — Empty" showing active filter chips 
 Create a separate frame "Event Discovery — Error" showing the navbar and filter bar, plus a centered error banner/card (#FEF2F2 background, #DC2626 icon): "Unable to load events right now", short message "Please check your connection and try again.", and a "Retry" button.
 ```
 
+### Frame 1E — Event Discovery (Filtered: Conference · Bengaluru)
+```text
+Create a separate frame "Event Discovery — Filtered: Conference · Bengaluru" using the same EventPulse Guest/Attendee navbar (no dark mode toggle, no Organizer Console), with Category set to "Conference" and City set to "Bengaluru".
+Active filter chips bar: "Conference ×", "Bengaluru ×", "Clear all filters", and result count "1 matching event".
+Show ONLY the single matching published event card (do NOT show Music or Mumbai cards):
+1) "AI Systems Summit 2026" | Conference | Sat, Dec 19, 2026 · 6:00–10:00 PM | KTPO Convention Center, Bengaluru | From ₹799 | "24 spots left" (emerald)
+Bottom simple pagination bar: "Showing 1–1 of 1 matching event", Previous, 1, Next.
+```
+
 ---
 
 ## Screen 2: Event Detail & Booking (4 Frames)
@@ -53,7 +62,7 @@ Create a separate frame "Event Discovery — Error" showing the navbar and filte
 Create a responsive frame "Event Detail & Booking — Default" for "AI Systems Summit 2026" in EventPulse light theme (no dark mode toggle, Guest/Attendee navbar without Organizer Console).
 Top bar: "← Back to Events" and a Share button. Large 16:9 local placeholder banner (/images/events/ai-summit.jpg).
 Left column (65%): Category pill "Conference" (do NOT show any "Published" badge on this public page), title "AI Systems Summit 2026", Date & Time "Sat, Dec 19, 2026 · 6:00 PM – 10:00 PM", Venue & City "KTPO Convention Center, Whitefield, Bengaluru" with a "View on Map" link, Organizer "PulseLabs Events (Verified Organizer)", "About This Event" section, and a "Cancellation & Refund Policy" box ("100% refund up to 24 hours before event start. Booking open until Dec 19, 10:00 PM.").
-Right column (35%) sticky booking card: Header showing "From ₹499". Ticket Tier radio cards with per-tier remaining allocations:
+Right column (35%) sticky booking card: Header showing "From ₹799" (lowest tier with seats left; Early Bird is sold out). Ticket Tier radio cards with per-tier remaining allocations:
 - "Early Bird — ₹499" | "0 of 30 left · Sold Out" (disabled)
 - "General Admission — ₹799" | "18 of 50 left" (selected)
 - "VIP Pass — ₹1,999" | "6 of 20 left"
@@ -74,7 +83,7 @@ Show individual ticket preview tabs ("Ticket 1 of 2: EP-SUM-8F3A-01" and "Ticket
 
 ### Frame 2D — Event Detail & Booking (Error)
 ```text
-Create a separate frame "Event Detail & Booking — Error" showing the sticky booking card with a crisp inline rose/red error alert (#FEF2F2 / #DC2626): "Only 2 seats remain in VIP Pass" or "Maximum 5 tickets allowed per user for this event", with disabled Confirm button until quantity is adjusted.
+Create a separate frame "Event Detail & Booking — Error" showing the sticky booking card with a crisp inline rose/red error alert (#FEF2F2 / #DC2626): "Only 6 seats remain in VIP Pass" or "Maximum 5 tickets allowed per user for this event", with disabled Confirm button until quantity is adjusted.
 ```
 
 ---
@@ -85,7 +94,7 @@ Create a separate frame "Event Detail & Booking — Error" showing the sticky bo
 ```text
 Create a responsive frame "My Bookings & QR Pass — Default" for signed-in Attendee "Aarav Sharma" (Attendee navbar: Discover Events, My Bookings active, Profile/Aarav Sharma — NO Organizer Console, NO dark mode toggle).
 Tabs: "Upcoming (3)" and "Past (0)". List Aarav's 3 exact bookings from the shared dataset:
-1) "AI Systems Summit 2026" | Sat, Dec 19, 2026 · 6:00–10:00 PM | KTPO Convention Center, Bengaluru | Early Bird · 2 Tickets | ₹998 | green "PAID" badge | "1 of 2 Checked In (6:14 PM)" | Buttons: "Add to Calendar", "Cancel Booking", "View QR Ticket".
+1) "AI Systems Summit 2026" | Sat, Dec 19, 2026 · 6:00–10:00 PM | KTPO Convention Center, Bengaluru | Early Bird · 2 Tickets | ₹998 | green "PAID" badge | "1 of 2 Checked In (6:14 PM)" | Buttons: "Add to Calendar", "Cancel Booking" (disabled, with note "Cancellation closed (event has started)"), "View QR Ticket".
 2) "Midnight Echoes: Indie Live" | Sun, Dec 27, 2026 · 8:00–11:00 PM | AntiSocial, Mumbai | General Entry · 1 Ticket | ₹799 | green "PAID" badge | indigo "Ready for Check-in" badge (NOT Checked In) | Buttons: "Add to Calendar", "Cancel Booking", "View QR Ticket".
 3) "Marine Drive Sunrise 10K Run" | Sun, Jan 17, 2027 · 6:30–9:30 AM | Marine Drive Promenade, Mumbai | Community Runner Pass · 2 Tickets | Free | indigo "FREE" badge (NOT "PAID") | "Ready for Check-in" | Buttons: "Add to Calendar", "Cancel Booking", "View QR Ticket".
 Use local placeholder thumbnails (/images/events/*.jpg).
@@ -139,7 +148,7 @@ Create a separate frame "Sign In — Error" showing a rose/red error alert at th
 
 ### Frame 4D — Organizer Pending Approval State
 ```text
-Create a separate frame "Organizer Account — Pending Approval" shown when an unapproved organizer signs in ("StageCraft Live · hello@stagecraft.in").
+Create a separate frame "Organizer Account — Pending Approval" shown when an unapproved organizer signs in ("StageCraft Live · hello@example.com").
 Centered status card with amber clock icon, badge "PENDING APPROVAL", title "Your organizer account is under review", text "An EventPulse Admin verifies organizer applications before you can publish events. You can still browse or book events as an attendee.", and button "Back to Event Discovery".
 ```
 
@@ -149,14 +158,14 @@ Centered status card with amber clock icon, badge "PENDING APPROVAL", title "You
 
 ### Frame 5A — Organizer Dashboard (Default)
 ```text
-Create a responsive frame "Organizer Dashboard — Default" for approved organizer "PulseLabs Events" (organizer@pulselabs.in). Left sidebar (240px desktop, mobile hamburger drawer): "Dashboard" (active), "My Events", "Create Event", "QR Check-in", "Public Site" — NO dark mode toggle.
+Create a responsive frame "Organizer Dashboard — Default" for approved organizer "PulseLabs Events" (organizer@example.com). Left sidebar (240px desktop, mobile hamburger drawer): "Dashboard" (active), "My Events", "Create Event", "QR Check-in", "Public Site" — NO dark mode toggle.
 Top 4 KPI cards with exact numbers from data/sample-dataset.json:
 1) "Total Events": "6" ("4 Published · 1 Draft · 1 Cancelled")
 2) "Tickets Sold": "400" ("Across all active events")
 3) "Total Revenue": "₹2,58,946" ("Settled bookings")
 4) "Live Event Check-in Rate": "55.3%" ("42 / 76 at AI Systems Summit 2026")
 Below KPIs, show a 2-column analytics section:
-- Left chart: "Per-Event Ticket Sales & Revenue (₹)" horizontal bar chart comparing AI Systems Summit (76 sold · ₹68,524), Midnight Echoes (118 sold · ₹1,12,482), Design Systems Intensive (60 sold · ₹77,940), Marine Drive 10K (146 sold · Free). (Do NOT show "Revenue by Category".)
+- Left chart: "Per-Event Ticket Sales & Revenue (₹)" horizontal bar chart comparing AI Systems Summit (76 sold · ₹68,524), Midnight Echoes (118 sold · ₹1,12,482 — General Entry 92 × ₹799 + Backstage VIP 26 × ₹1,499), Design Systems Intensive (60 sold · ₹77,940), Marine Drive 10K (146 sold · Free). (Do NOT show "Revenue by Category".)
 - Right card: "Upcoming & Active Events" compact table showing Edit, Check-in (disabled with tooltip on Draft/Cancelled events), and "⋯" overflow menu (Publish/Unpublish, Analytics & Attendees, Export CSV, Cancel Event, Safe Delete).
 Bottom table: "Recent Bookings" showing exact shared dataset rows: Aarav Sharma (bk-101, ₹998, PAID, 1/2 Checked In), Priya Venkatesh (bk-102, ₹1,999, PAID, Checked In), Rohan Mehta (bk-103, ₹799, PAID, Checked In 6:42 PM), Ananya Nair (bk-104, ₹499, PAID, Ready), Vikramaditya Rao (bk-107, ₹1,999, REFUNDED, Void).
 ```
@@ -190,7 +199,7 @@ Form fields in a clean 2-column grid with explicit labels:
 - Booking Open Date & Time, Booking Close Date & Time (helper: "Set to event end time to allow walk-in sales")
 - Total Capacity (numeric), Max Tickets per User (default 5), Refund Policy text input
 - Banner Image Upload dropzone (file upload preview using local asset, NOT an external URL text field)
-Below, "Ticket Tiers" builder (Early Bird, General Admission, VIP) with Name, Price (₹), Tier Capacity — do NOT include a separate "Base Price" field, show derived note "Discovery price: From ₹499 (cheapest tier)" and live validation meter "Tier allocations: 100 / 100 capacity".
+Below, "Ticket Tiers" builder (Early Bird, General Admission, VIP) with Name, Price (₹), Tier Capacity — do NOT include a separate "Base Price" field, show derived note "Discovery price: From ₹499 (cheapest tier with remaining seats)" and live validation meter "Tier allocations: 100 / 100 capacity".
 Footer actions: "Save as Draft" secondary button and "Publish Event" primary indigo button.
 ```
 
@@ -231,8 +240,8 @@ Create a separate mobile-first frame "Venue QR Check-in — Enter Ticket ID Tab"
 Show:
 1) Input labeled "Enter Ticket ID" (placeholder e.g. EP-SUM-7A40-01) + primary button "Verify Ticket".
 2) Divider "Or search attendee manually" + search input ("Search by name or email...") showing 2 matching rows from shared dataset:
-- "Ananya Nair · ananya.nair@studio.in · Early Bird (₹499) · Ready" + primary "Check In" button.
-- "Rohan Mehta · rohan.mehta@fintech.co.in · General Admission (₹799) · Checked In 6:42 PM" + disabled "Checked In" pill.
+- "Ananya Nair · ananya.nair@example.com · Early Bird (₹499) · Ready" + primary "Check In" button.
+- "Rohan Mehta · rohan.mehta@example.com · General Admission (₹799) · Checked In 6:42 PM" + disabled "Checked In" pill.
 ```
 
 ### Frame 7C — Scan Result: VALID (Full-Screen Card)
@@ -278,15 +287,15 @@ Top 3 KPI cards matching shared dataset:
 3) "Live Event Check-in Rate": "55.3%" ("42 / 76 checked in")
 Analytics charts row (2 charts):
 1) "Tickets Sold by Tier": Early Bird 30/30 (₹14,970), General Admission 32/50 (₹25,568), VIP Pass 14/20 (₹27,986).
-2) "Event-Day Check-ins Over Time": hourly bar/area chart from 5:30 PM to 7:00 PM totaling 42 check-ins.
+2) "Event-Day Check-ins Over Time": bar/area chart spanning 6:00–7:00 PM in 15-minute buckets (total 42 check-ins).
 Attendee Table with Search input, Tier dropdown, and Status dropdown (All, Checked In, Ready, Refunded, Cancelled) + columns: Attendee Name, Email, Ticket ID, Tier, Payment Status, Check-in Status, Check-in Time, and Actions ("Manual Check In" for Ready rows, "Resend Ticket" for confirmed rows):
-- Aarav Sharma | aarav.sharma@eventpulse.in | EP-SUM-8F3A-01 | Early Bird (₹499) | PAID | Checked In | 6:14 PM | Resend Ticket
-- Aarav Sharma | aarav.sharma@eventpulse.in | EP-SUM-8F3A-02 | Early Bird (₹499) | PAID | Ready | — | Check In · Resend Ticket
-- Priya Venkatesh | priya.v@cloudscale.in | EP-SUM-2C9D-01 | VIP Pass (₹1,999) | PAID | Checked In | 6:28 PM | Resend Ticket
-- Rohan Mehta | rohan.mehta@fintech.co.in | EP-SUM-5E11-01 | General Admission (₹799) | PAID | Checked In | 6:42 PM | Resend Ticket
-- Ananya Nair | ananya.nair@studio.in | EP-SUM-7A40-01 | Early Bird (₹499) | PAID | Ready | — | Check In · Resend Ticket
-- Vikramaditya Rao | vikram.rao@devtools.dev | EP-SUM-1K88-01 | VIP Pass (₹1,999) | REFUNDED | Void | — | —
-Bottom pagination: "Showing 1–10 of 77 attendee records", Previous, 1, 2, ..., 8, Next.
+- Aarav Sharma | aarav.sharma@example.com | EP-SUM-8F3A-01 | Early Bird (₹499) | PAID | Checked In | 6:14 PM | Resend Ticket
+- Aarav Sharma | aarav.sharma@example.com | EP-SUM-8F3A-02 | Early Bird (₹499) | PAID | Ready | — | Check In · Resend Ticket
+- Priya Venkatesh | priya.v@example.com | EP-SUM-2C9D-01 | VIP Pass (₹1,999) | PAID | Checked In | 6:28 PM | Resend Ticket
+- Rohan Mehta | rohan.mehta@example.com | EP-SUM-5E11-01 | General Admission (₹799) | PAID | Checked In | 6:42 PM | Resend Ticket
+- Ananya Nair | ananya.nair@example.com | EP-SUM-7A40-01 | Early Bird (₹499) | PAID | Ready | — | Check In · Resend Ticket
+- Vikramaditya Rao | vikram.rao@example.com | EP-SUM-1K88-01 | VIP Pass (₹1,999) | REFUNDED | Void | — | —
+Table caption: "Showing 1–6 of 6 sample records".
 ```
 
 ### Frame 8B — Event Analytics & Attendee List (Loading)
@@ -301,7 +310,7 @@ Create a separate frame "Event Analytics — Empty" for a newly published or fil
 
 ### Frame 8D — Event Analytics & Attendee List (Action Success / Error Toast)
 ```text
-Create a separate frame "Event Analytics — Action Feedback" showing an emerald toast banner "Ticket EP-SUM-7A40-01 resent to ananya.nair@studio.in" (and reference inline error alert "Unable to export CSV. Please retry.").
+Create a separate frame "Event Analytics — Action Feedback" showing an emerald toast banner "Ticket EP-SUM-7A40-01 resent to ananya.nair@example.com" (and reference inline error alert "Unable to export CSV. Please retry.").
 ```
 
 ---
@@ -316,7 +325,7 @@ Create a responsive frame "My Events — Default" inside the Organizer sidebar w
 Top controls: Search events, Status filter tabs ("All (6)", "Published (4)", "Draft (1)", "Cancelled (1)"), and primary CTA "+ Create Event".
 List all 6 events from shared dataset:
 1) AI Systems Summit 2026 | Dec 19, 2026 | Bengaluru | PUBLISHED | 76/100 | ₹68,524 | Actions: Edit, Check-in, ⋯ (Analytics, Cancel Event)
-2) Midnight Echoes: Indie Live | Dec 27, 2026 | Mumbai | PUBLISHED | 118/150 | ₹1,12,482 | Actions: Edit, Check-in, ⋯
+2) Midnight Echoes: Indie Live | Dec 27, 2026 | Mumbai | PUBLISHED | 118/150 (General Entry 92/110 · 18 left; Backstage VIP 26/40 · 14 left) | ₹1,12,482 | Actions: Edit, Check-in, ⋯
 3) Design Systems Intensive | Jan 9, 2027 | Bengaluru | PUBLISHED (Sold Out) | 60/60 | ₹77,940 | Actions: Edit, Check-in, ⋯
 4) Marine Drive Sunrise 10K Run | Jan 17, 2027 | Mumbai | PUBLISHED (Free) | 146/200 | ₹0 | Actions: Edit, Check-in, ⋯
 5) Cloud Native Architecture Bootcamp | Jan 24, 2027 | Hyderabad | DRAFT | 0/80 | ₹0 | Actions: Edit, Check-in (disabled), ⋯ (Publish, Safe Delete)
@@ -346,7 +355,7 @@ Amber clock status icon, badge "PAYMENT PENDING", title "Waiting for payment con
 #### Frame 10B — Payment Failed
 ```text
 Create a centered frame "Payment Failed" for Attendee "Sneha Iyer" (booking bk-110, Design Systems Intensive, Workshop Seat · 1 Ticket · ₹1,299).
-Crimson error icon, badge "PAYMENT FAILED", title "Payment could not be completed", helper "You were not charged and no seats were held. Please retry payment or pick another event.", primary CTA "Try Payment Again", secondary link "Back to Event Detail".
+Crimson error icon, badge "PAYMENT FAILED", title "Payment could not be completed", helper "You were not charged and no seats were held. We'll re-check seat availability when you retry.", primary CTA "Try Payment Again", secondary link "Back to Event Detail".
 ```
 
 ---
@@ -396,7 +405,7 @@ Create a separate frame "Reset Password — Success" showing emerald check icon,
 
 #### Frame 13A — Profile / Account (Default)
 ```text
-Create a responsive frame "Profile / Account — Default" for signed-in user "Aarav Sharma" (role badge "ATTENDEE", email "aarav.sharma@eventpulse.in", mobile bottom nav "Account" active).
+Create a responsive frame "Profile / Account — Default" for signed-in user "Aarav Sharma" (role badge "ATTENDEE", email "aarav.sharma@example.com", mobile bottom nav "Account" active).
 Sections:
 1) Profile Details form (Full Name, Email read-only, Phone optional, City preference dropdown: Bengaluru / Mumbai / Hyderabad / Pune) + "Save Changes" button.
 2) Security section: "Change Password" (Current Password, New Password with eye toggles) + "Update Password" button.
@@ -419,10 +428,10 @@ Create a separate frame "Profile / Account — Error" showing a rose/red inline 
 
 #### Frame 14A — Organizer Approval Queue (Default)
 ```text
-Create a responsive frame "Admin — Organizer Approvals (Default)" for Admin "Kavita Nair" (admin@eventpulse.in). Role-based Admin navbar showing ONLY "EventPulse Admin" and "Organizer Approvals (active)" + "Sign Out" (NO Organizer Console or Attendee booking clutter).
+Create a responsive frame "Admin — Organizer Approvals (Default)" for Admin "Kavita Nair" (admin@example.com). Role-based Admin navbar showing ONLY "EventPulse Admin" and "Organizer Approvals (active)" + "Sign Out" (NO Organizer Console or Attendee booking clutter).
 Tabs: "Pending (1)", "Approved (1)", "Rejected (0)".
 Pending application card/row from shared dataset:
-- Organization: "StageCraft Live" | Email: "hello@stagecraft.in" | Status pill: "PENDING APPROVAL" (amber) | Submitted: "Dec 5, 2026" | Notes: "Live music & indie venue collective in Pune & Mumbai."
+- Organization: "StageCraft Live" | Email: "hello@example.com" | Status pill: "PENDING APPROVAL" (amber) | Submitted: "Dec 5, 2026" | Notes: "Live music & indie venue collective in Pune & Mumbai."
 Action buttons: "Approve Organizer" (emerald/indigo primary) and "Reject" (red outline, opens optional reason input).
 ```
 
@@ -448,7 +457,7 @@ Create a separate frame "Admin — Organizer Approvals (Success)" showing an eme
 #### Frame 15A — Event Cancelled (Public / Attendee View)
 ```text
 Create a responsive frame "Event Cancelled — Attendee View" for "Pune Rooftop Acoustic Session" (evt-acoustic, Jan 30, 2027 · Koregaon Park Terrace, Pune).
-Display a prominent slate/rose status banner: "Event Cancelled by Organizer". Show event title, original date/venue, organizer "PulseLabs Events", and clear notice: "Ticket sales are closed. All existing paid bookings have been automatically refunded (₹1,198 refunded to affected attendees)." Primary CTA: "Browse Other Events".
+Display a prominent slate/rose status banner: "Event Cancelled by Organizer". Show event title, original date/venue, organizer "PulseLabs Events", and clear notice: "Ticket sales are closed. All existing paid bookings have been automatically refunded." Primary CTA: "Browse Other Events".
 ```
 
 #### Frame 15B — Event Cancelled (Attendee Booking Detail View)
