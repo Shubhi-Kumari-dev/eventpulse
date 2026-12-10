@@ -76,3 +76,17 @@ This document locks the user roles, business rules, copy standards, and Round 2 
 - `Revenue by Category` dashboard chart (replaced with per-event sales)
 - `Saved Events / Wishlist` heart icon (excluded unless a Saved Events page is built)
 - Heavy 200+ event admin pagination UI (keep simple pagination for Round 2)
+
+---
+
+## 5. Open Questions (Awaiting Confirmation)
+
+These items are **not yet decided** and are listed with proposed defaults pending confirmation before backend implementation and final UI updates:
+
+- **(a) Checkout seat hold & pending expiry:** *Proposed default:* 10-minute seat hold during checkout; `PENDING` bookings auto-expire to `FAILED` and release held seats after 10 minutes.
+- **(b) Refund policy editing:** *Proposed default:* Refund policy is shown as read-only platform text (`100% refund up to 24 hours before start` for paid events; `Free` events cancellable anytime before start), not editable per event in v1.
+- **(c) Email delivery in v1:** *Proposed default:* Emails (password reset links, resend ticket, cancellation notices) are simulated in v1 and shown in-app rather than sent via live SMTP.
+- **(d) Google OAuth login in v1:** *Proposed default:* No Google login in v1; email and password authentication only.
+- **(e) Door check-in active window:** *Proposed default:* Check-in is allowed only on event day, from 2 hours before `event.startAt` until `event.endAt`.
+- **(f) Door Staff access mechanism:** *Proposed default:* Event-scoped access code with an expiry timestamp issued by the event's Organizer.
+- **(g) Sold-out event action:** *Proposed default:* Plain `Sold Out` state with no `"Notify Me"` or waitlist signup in v1.
