@@ -2,6 +2,23 @@
 
 Daily progress log with the newest day on top.
 
+## 2026-12-09
+- **Done:**
+  - Committed Eventbrite booking, payments, and check-in screenshots (`7a4e1a9`).
+  - Captured and redacted BookMyShow, Luma, and District checkout/check-in screenshots (`docs/research-screenshots/`), retried Townscript (not accessible), and updated `docs/01-market-research.md` and `docs/06-ui-review-tracker.md`.
+- **Plan for tomorrow:** Generate Round 2 Stitch UI core frames (`Discovery`, `Detail + Booking`, `My Bookings`, `Auth`) from `docs/02-stitch-prompts-v2.md`.
+- **Blockers:**
+  - Waiting for confirmation on decisions in `docs/04-roles-and-decisions.md` (payments, refund rules).
+  - Townscript (`townscript.com`) remained inaccessible on `2026-12-09`; District check-in and organizer tools remain `to verify`.
+
+## 2026-12-08
+- **Done:**
+  - Updated `docs/daily-progress.md` (`f7c30c9`) and captured Eventbrite ticket selector, checkout, payment options, and Help Center check-in screenshots for `docs/01-market-research.md`.
+- **Plan for tomorrow:** Capture remaining BookMyShow, District, and Luma booking/check-in screenshots, retry Townscript, and commit Eventbrite research updates.
+- **Blockers:**
+  - Waiting for confirmation on decisions in `docs/04-roles-and-decisions.md` (payments, refund rules).
+  - Townscript and remaining BookMyShow/District/Luma flows still `to verify`.
+
 ## 2026-12-07
 - **Done:**
   - Added 11 redacted research screenshots under `docs/research-screenshots/` (`d2f675e`).
