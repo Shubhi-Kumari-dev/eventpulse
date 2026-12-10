@@ -45,7 +45,7 @@ Tracks all action items from the Round 1 UI review. Items marked **Done** are ve
 | :--- | :--- | :--- |
 | Move Booking Confirmed into its own success screen/modal frame | Pending | Round 1 rendered booking form and confirmation together |
 | Display remaining seat counts per ticket tier | Pending | Round 1 did not show per-tier remaining allocations |
-| Update ticket price label to `"From ₹499"` | Pending | Round 1 showed `"₹499 / ticket"` |
+| Update ticket price label to `"From ₹799"` (cheapest tier with remaining seats) | Pending | Round 1 showed `"₹499 / ticket"`; Early Bird ₹499 is sold out on Summit |
 | Remove the internal `"Published"` status badge from the public detail view | Pending | Round 1 still displays `Published` on the public event header |
 | Add refund policy summary, per-user ticket limit, venue address with map link, and share button | Pending | Missing in Round 1 |
 
