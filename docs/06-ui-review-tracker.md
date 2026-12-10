@@ -8,7 +8,7 @@ Tracks all action items from the Round 1 UI review. Items marked **Done** are ve
 
 | Item | Status | Notes |
 | :--- | :--- | :--- |
-| Update `docs/01-market-research.md` comparing BookMyShow, District, Eventbrite, Luma, and Townscript (with Payments column and EventPulse takeaways) | In progress | Updated from 11 screenshots in `docs/research-screenshots/`; Townscript and unseen flows remain `to verify` |
+| Update `docs/01-market-research.md` comparing BookMyShow, District, Eventbrite, Luma, and Townscript (with Payments column and EventPulse takeaways) | In progress | BookMyShow, District, Eventbrite, and Luma verified across 23 screenshots in `docs/research-screenshots/`; Townscript not accessible on `2026-12-07` and `2026-12-09` (`to verify`) |
 | Create Attendee and Organizer user flow diagrams | Done | Documented in [docs/03-user-flows.md](03-user-flows.md) |
 | Finalize all four user roles (Attendee, Organizer, Admin, Door Staff) | Done | Documented in [docs/04-roles-and-decisions.md](04-roles-and-decisions.md) |
 | Document product decisions (guest browsing vs login booking, simulated payment provider interface, max 5 tickets/user, booking close date, cancellation/refund rules) | Done | Documented in [docs/04-roles-and-decisions.md](04-roles-and-decisions.md) |
