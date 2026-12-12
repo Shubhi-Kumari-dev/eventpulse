@@ -2,6 +2,16 @@
 
 Daily progress log with the newest day on top.
 
+## 2026-12-10
+- **Done:**
+  - Completed BookMyShow, Luma, Eventbrite, and District research screenshots and verified claims in `docs/01-market-research.md` (`0939dc1`, `277d2a6`, `abd4966`, `081ac86`, `5a20f85`).
+  - Updated `data/sample-dataset.json`, `scripts/check-dataset.js`, and `docs/05-shared-dataset.md` with hold/cancellation timestamps, `@example.com` emails, Midnight Echoes tiers, and available-tier `From` pricing (`8e0c40b`, `e10af6f`).
+  - Aligned `docs/02-stitch-prompts-v2.md` (added Frame `1E`), `docs/06-ui-review-tracker.md`, and open questions in `docs/04-roles-and-decisions.md` (`f14dcfa`, `dfeeef8`, `f03a9d5`).
+- **Plan for tomorrow:** Generate Round 2 Stitch UI core frames (`Discovery`, `Detail + Booking`, `My Bookings`, `Auth`) using `docs/02-stitch-prompts-v2.md`.
+- **Blockers:**
+  - Waiting for confirmation on decisions and open questions in `docs/04-roles-and-decisions.md`.
+  - Townscript (`townscript.com`) inaccessible; District check-in/organizer tools and Luma global Discover feed remain `to verify`.
+
 ## 2026-12-09
 - **Done:**
   - Committed Eventbrite booking, payments, and check-in screenshots (`7a4e1a9`).
