@@ -2,6 +2,14 @@
 
 Daily progress log with the newest day on top.
 
+## 2026-12-12
+- **Done:**
+  - Added the Round 2 Event Discovery guest frame (`docs/stitch-ui/round-2/01-discovery-guest/code.html`), desktop/empty/filtered/mobile preview PNGs, and local SVG placeholders (`f8db200`).
+  - Committed the `2026-12-10` daily progress entry (`bf57528`).
+- **Plan for tomorrow:** Generate frames `2A` and `2E` (Event Detail for Attendee and Guest), then `3A` and `4A`.
+- **Blockers:**
+  - Waiting for confirmation on the open questions in `docs/04-roles-and-decisions.md`.
+
 ## 2026-12-10
 - **Done:**
   - Completed BookMyShow, Luma, Eventbrite, and District research screenshots and verified claims in `docs/01-market-research.md` (`0939dc1`, `277d2a6`, `abd4966`, `081ac86`, `5a20f85`).
