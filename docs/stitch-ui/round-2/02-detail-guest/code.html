@@ -1,0 +1,321 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Systems Summit 2026 — EventPulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'on-surface-muted': '#475569',
+        'surface-subtle': '#EAF1FF',
+        'on-surface-subtle': '#233144',
+        'border': '#E2E8F0',
+        'border-strong': '#8392A8',
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#3323CC',
+        'primary-container': '#E2DFFF',
+        'on-primary-container': '#1D00A5',
+        'primary-tint': '#F2EFFF',
+        'on-primary-tint': '#1D00A5',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Bar (Signed-out Guest) -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-border">
+      <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+        <!-- Left: Logo + Desktop Links -->
+        <div class="flex items-center gap-gutter-2xl">
+          <a href="#discover" class="inline-flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-DEFAULT">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+            </span>
+            <span class="font-headline text-title-lg text-on-surface tracking-tight">EventPulse</span>
+          </a>
+
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+            <a href="#discover" class="font-label text-label-lg text-primary border-b-2 border-primary py-gutter-lg">Discover Events</a>
+          </nav>
+        </div>
+
+        <!-- Right: Sign In / Register (Desktop) & Hamburger (Mobile) -->
+        <div class="flex items-center gap-gutter-md">
+          <a href="#signin" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden md:inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-DEFAULT bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Sign In / Register</span>
+          </a>
+
+          <!-- Mobile Hamburger Button -->
+          <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-surface text-on-surface border border-border hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer Menu (collapsed by default) -->
+      <div id="mobile-drawer" hidden class="md:hidden border-t border-border bg-surface px-page-margin py-gutter-md">
+        <nav aria-label="Mobile navigation" class="flex flex-col gap-gutter-sm">
+          <a href="#discover" class="px-gutter-md py-gutter-sm rounded-DEFAULT bg-primary-tint text-on-primary-tint font-label text-label-lg">Discover Events</a>
+          <a href="#signin" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded-DEFAULT bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change ease-state-change">Sign In / Register</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-6xl mx-auto px-page-margin md:px-gutter-xl pt-gutter-xl pb-section">
+      <div class="flex flex-col gap-gutter-xl">
+
+        <!-- Back Link -->
+        <div>
+          <a href="#events" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-surface-muted hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-sm transition-colors duration-state-change ease-state-change">
+            <span aria-hidden="true">←</span>
+            <span>Back to Events</span>
+          </a>
+        </div>
+
+        <!-- Gradient Banner Placeholder (~320px desktop, ~200px mobile) -->
+        <div class="w-full h-52 md:h-80 rounded-lg border border-border bg-gradient-to-br from-surface-subtle via-primary-tint to-primary-container overflow-hidden flex items-end p-gutter-xl md:p-gutter-2xl" role="img" aria-label="AI Systems Summit 2026 event banner">
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-surface border border-border">
+            <span class="material-symbols-outlined text-label-lg text-primary" aria-hidden="true">hub</span>
+            <span class="font-label text-label-md text-on-surface">Bengaluru · Dec 19, 2026</span>
+          </div>
+        </div>
+
+        <!-- Two-column Desktop Layout (65% / 35%), Stacked on Mobile -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-gutter-2xl items-start">
+
+          <!-- Left Column (~65% -> 8 of 12 cols) -->
+          <section class="lg:col-span-8 flex flex-col gap-gutter-xl" aria-labelledby="event-title">
+
+            <!-- Event Header Card -->
+            <div class="bg-surface border border-border rounded-md p-gutter-xl md:p-gutter-2xl flex flex-col gap-gutter-lg">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+                <!-- Category Pill -->
+                <span data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-primary-tint text-on-primary-tint border border-primary-container font-label text-label-md">
+                  <span data-design-text-token="label-md">Conference</span>
+                </span>
+
+                <!-- Share Button -->
+                <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-DEFAULT bg-surface text-on-surface border border-border font-label text-label-lg hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md text-on-surface-muted" aria-hidden="true">share</span>
+                  <span data-design-text-token="label-lg">Share</span>
+                </button>
+              </div>
+
+              <!-- Title -->
+              <h1 id="event-title" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-on-surface text-balance">AI Systems Summit 2026</h1>
+
+              <!-- Key Event Logistics -->
+              <div class="flex flex-col gap-gutter-md pt-gutter-sm border-t border-border">
+                <!-- Date & Time -->
+                <div class="flex items-start gap-gutter-md">
+                  <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">calendar_today</span>
+                  <span class="font-body text-body-lg text-on-surface tabular-nums">Sat, Dec 19, 2026 · 6:00–10:00 PM</span>
+                </div>
+
+                <!-- Venue + View on Map -->
+                <div class="flex items-start gap-gutter-md">
+                  <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">location_on</span>
+                  <div class="flex flex-wrap items-baseline gap-x-gutter-md gap-y-gutter-xs">
+                    <span class="font-body text-body-lg text-on-surface">KTPO Convention Center, Whitefield, Bengaluru</span>
+                    <a href="#map" class="font-label text-label-lg text-primary hover:text-primary-hover underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-sm">View on Map</a>
+                  </div>
+                </div>
+
+                <!-- Organizer -->
+                <div class="flex items-start gap-gutter-md">
+                  <span class="material-symbols-outlined text-title-lg text-on-surface-muted shrink-0" aria-hidden="true">corporate_fare</span>
+                  <span class="font-body text-body-md text-on-surface-muted">Organized by <strong class="font-label text-label-lg text-on-surface">PulseLabs Events</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- About this event -->
+            <div class="bg-surface border border-border rounded-md p-gutter-xl md:p-gutter-2xl flex flex-col gap-gutter-md">
+              <h2 class="font-headline text-headline-md text-on-surface">About this event</h2>
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted text-pretty max-w-prose">AI Systems Summit 2026 is a one-day conference dedicated to the architecture, reliability, and deployment of modern AI systems. Attendees will explore practical engineering patterns and connect with peers working across applied machine learning and infrastructure.</p>
+            </div>
+
+          </section>
+
+          <!-- Right Column (~35% -> 4 of 12 cols): Sticky Guest Booking Card -->
+          <aside class="lg:col-span-4 lg:sticky lg:top-20" aria-label="Ticket overview">
+            <div data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-border rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+              <!-- Price & Seat Availability -->
+              <header class="flex flex-col gap-gutter-sm">
+                <div class="flex items-baseline justify-between gap-gutter-sm">
+                  <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">From ₹799</h2>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">24 of 100 seats remaining</p>
+                  <div class="w-full h-2 rounded-full bg-surface-subtle overflow-hidden" role="progressbar" aria-valuenow="76" aria-valuemin="0" aria-valuemax="100" aria-label="76% of seats booked">
+                    <div class="h-full rounded-full bg-primary" style="width: 76%"></div>
+                  </div>
+                </div>
+              </header>
+
+              <!-- Read-only Ticket Tiers -->
+              <div class="flex flex-col gap-gutter-sm" aria-label="Available ticket tiers">
+                <!-- Tier 1: Early Bird (Sold out, grayed) -->
+                <div class="w-full p-gutter-md rounded-DEFAULT border border-border bg-background flex items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-title text-title-md text-on-surface-muted">Early Bird</span>
+                    <span class="font-label text-label-sm text-on-surface-muted">Sold out</span>
+                  </div>
+                  <span class="font-label text-label-lg text-on-surface-muted tabular-nums">₹499</span>
+                </div>
+
+                <!-- Tier 2: General Admission (read-only) -->
+                <div class="w-full p-gutter-md rounded-DEFAULT border border-border bg-surface flex items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-title text-title-md text-on-surface">General Admission</span>
+                    <span class="font-label text-label-sm text-on-surface-muted tabular-nums">18 left</span>
+                  </div>
+                  <span class="font-label text-label-lg text-on-surface tabular-nums">₹799</span>
+                </div>
+
+                <!-- Tier 3: VIP Pass (read-only) -->
+                <div class="w-full p-gutter-md rounded-DEFAULT border border-border bg-surface flex items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-title text-title-md text-on-surface">VIP Pass</span>
+                    <span class="font-label text-label-sm text-on-surface-muted tabular-nums">6 left</span>
+                  </div>
+                  <span class="font-label text-label-lg text-on-surface tabular-nums">₹1,999</span>
+                </div>
+              </div>
+
+              <!-- Guest Sign-in Prompt -->
+              <div class="p-gutter-md rounded-DEFAULT bg-background border border-border">
+                <p class="font-body text-body-md text-on-surface-muted text-pretty">
+                  Sign in to choose tickets. You can return to this event after signing in.
+                </p>
+              </div>
+
+              <!-- Primary CTA -->
+              <a href="#signin" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-DEFAULT bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Sign In to Book</span>
+              </a>
+
+              <!-- Policy Lines -->
+              <footer class="pt-gutter-md border-t border-border flex flex-col gap-gutter-xs">
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted text-balance">
+                  100% refund up to 24 hours before the event starts.
+                </p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted">
+                  Max 5 tickets per person.
+                </p>
+              </footer>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      var mobileDrawer = document.getElementById('mobile-drawer');
+
+      if (mobileMenuBtn && mobileDrawer) {
+        mobileMenuBtn.addEventListener('click', function () {
+          var isHidden = mobileDrawer.hasAttribute('hidden');
+          if (isHidden) {
+            mobileDrawer.removeAttribute('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            mobileDrawer.setAttribute('hidden', '');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
