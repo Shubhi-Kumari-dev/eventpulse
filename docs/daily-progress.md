@@ -2,6 +2,14 @@
 
 Daily progress log with the newest day on top.
 
+## 2026-12-13
+- **Done:**
+  - Added the Round 2 Event Detail Attendee frame (`docs/stitch-ui/round-2/02-detail-attendee/code.html`) with desktop and mobile preview PNGs (`b0fe8fc`).
+  - Added the Round 2 Event Detail Guest frame (`docs/stitch-ui/round-2/02-detail-guest/code.html`) with desktop and mobile preview PNGs (`c903f00`).
+- **Plan for tomorrow:** Generate frames `3A` (My Bookings) and `4A` (Auth / Sign In).
+- **Blockers:**
+  - Waiting for confirmation on the open questions in `docs/04-roles-and-decisions.md`.
+
 ## 2026-12-12
 - **Done:**
   - Added the Round 2 Event Discovery guest frame (`docs/stitch-ui/round-2/01-discovery-guest/code.html`), desktop/empty/filtered/mobile preview PNGs, and local SVG placeholders (`f8db200`).
