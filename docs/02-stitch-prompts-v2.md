@@ -94,7 +94,7 @@ Create a separate frame "Event Detail & Booking — Error" showing the sticky bo
 ```text
 Create a responsive frame "My Bookings & QR Pass — Default" for signed-in Attendee "Aarav Sharma" (Attendee navbar: Discover Events, My Bookings active, Profile/Aarav Sharma — NO Organizer Console, NO dark mode toggle).
 Tabs: "Upcoming (3)" and "Past (0)". List Aarav's 3 exact bookings from the shared dataset:
-1) "AI Systems Summit 2026" | Sat, Dec 19, 2026 · 6:00–10:00 PM | KTPO Convention Center, Bengaluru | Early Bird · 2 Tickets | ₹998 | green "PAID" badge | "1 of 2 Checked In (6:14 PM)" | Buttons: "Add to Calendar", "Cancel Booking" (disabled, with note "Cancellation closed (event has started)"), "View QR Ticket".
+1) "AI Systems Summit 2026" | Sat, Dec 19, 2026 · 6:00–10:00 PM | KTPO Convention Center, Bengaluru | Early Bird · 2 Tickets | ₹998 | green "PAID" badge | "1 of 2 Checked In (6:14 PM)" | Buttons: "Cancel Booking" (disabled, with note "Cancellation closed (event has started)"), "View QR Ticket".
 2) "Midnight Echoes: Indie Live" | Sun, Dec 27, 2026 · 8:00–11:00 PM | AntiSocial, Mumbai | General Entry · 1 Ticket | ₹799 | green "PAID" badge | indigo "Ready for Check-in" badge (NOT Checked In) | Buttons: "Add to Calendar", "Cancel Booking", "View QR Ticket".
 3) "Marine Drive Sunrise 10K Run" | Sun, Jan 17, 2027 · 6:30–9:30 AM | Marine Drive Promenade, Mumbai | Community Runner Pass · 2 Tickets | Free | indigo "FREE" badge (NOT "PAID") | "Ready for Check-in" | Buttons: "Add to Calendar", "Cancel Booking", "View QR Ticket".
 Use local placeholder thumbnails (/images/events/*.jpg).
