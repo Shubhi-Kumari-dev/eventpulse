@@ -1,0 +1,476 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bookings — EventPulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-variant': '#F1F5F9',
+        'on-surface-variant': '#475569',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4338CA',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#3730A3',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#B91C1C',
+        'error-border': '#FECACA',
+        'neutral-badge': '#E2E8F0',
+        'on-neutral-badge': '#334155',
+        'disabled': '#F1F5F9',
+        'on-disabled': '#515F74',
+        'grad-summit-from': '#312E81',
+        'grad-summit-to': '#4F46E5',
+        'grad-indie-from': '#881337',
+        'grad-indie-to': '#E11D48',
+        'grad-run-from': '#0C4A6E',
+        'grad-run-to': '#0284C7',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-lg md:px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+      <!-- Left: Brand + Desktop Nav -->
+      <div class="flex items-center gap-gutter-xl">
+        <a href="#discover" class="flex items-center gap-gutter-sm text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <span class="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">confirmation_number</span>
+          </span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">EventPulse</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl h-16">
+          <a href="#discover" class="h-full inline-flex items-center border-b-2 border-transparent text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Discover Events</span>
+          </a>
+          <a href="#my-bookings" aria-current="page" class="h-full inline-flex items-center border-b-2 border-primary text-primary">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">My Bookings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Right: Desktop Account Menu + Mobile Hamburger -->
+      <div class="flex items-center gap-gutter-md">
+        <button type="button" class="hidden md:inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full border border-outline-variant bg-surface hover:bg-surface-variant transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" aria-label="Account menu for Aarav Sharma">
+          <span class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md">AS</span>
+          </span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Aarav Sharma</span>
+          <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">keyboard_arrow_down</span>
+        </button>
+
+        <!-- Mobile Hamburger Button -->
+        <button id="mobile-menu-open" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded bg-surface text-on-surface border border-outline-variant hover:bg-surface-variant transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="fixed inset-0 z-40 md:hidden" hidden aria-hidden="true">
+    <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-on-surface/40"></div>
+    <aside role="dialog" aria-modal="true" aria-label="Mobile navigation" class="fixed top-0 right-0 bottom-0 w-72 max-w-full bg-surface border-l border-outline-variant flex flex-col justify-between p-gutter-xl">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center justify-between pb-gutter-lg border-b border-outline-variant">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">confirmation_number</span>
+            </span>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">EventPulse</span>
+          </div>
+          <button id="mobile-menu-close" type="button" aria-label="Close navigation menu" class="inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-variant hover:bg-surface-variant">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Mobile drawer navigation" class="flex flex-col gap-gutter-sm">
+          <a href="#discover" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded text-on-surface-variant hover:bg-surface-variant hover:text-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">explore</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Discover Events</span>
+          </a>
+          <a href="#my-bookings" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-md rounded bg-primary-container text-on-primary-container">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">confirmation_number</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">My Bookings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-lg border-t border-outline-variant flex items-center gap-gutter-md">
+        <span class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">AS</span>
+        </span>
+        <div class="min-w-0">
+          <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Aarav Sharma</p>
+          <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Attendee Account</p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-gutter-lg md:px-page-margin pt-gutter-xl md:pt-section pb-section flex flex-col gap-gutter-xl">
+
+    <!-- Page Header + Tabs -->
+    <div class="flex flex-col gap-gutter-lg">
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">My Bookings</h1>
+
+      <!-- COMPONENT: tabs-horizontal -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+        <div role="tablist" aria-label="Booking categories" class="flex items-center gap-gutter-xl border-b border-outline-variant">
+          <button role="tab" id="tab-upcoming" type="button" aria-selected="true" aria-controls="panel-upcoming" tabindex="0" class="pb-gutter-md border-b-2 border-primary text-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">Upcoming (3)</span>
+          </button>
+          <button role="tab" id="tab-past" type="button" aria-selected="false" tabindex="-1" class="pb-gutter-md border-b-2 border-transparent text-on-surface-variant hover:text-on-surface transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">Past (0)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bookings List (Single Column, max ~900px) -->
+    <section id="panel-upcoming" role="tabpanel" aria-labelledby="tab-upcoming" class="flex flex-col gap-gutter-lg">
+
+      <!-- Booking Card 1: AI Systems Summit 2026 -->
+      <!-- COMPONENT: card-action -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-md p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row gap-gutter-lg">
+          <!-- Gradient Event Image Placeholder -->
+          <div aria-hidden="true" class="w-full h-36 md:w-40 md:h-auto md:min-h-32 rounded bg-gradient-to-br from-grad-summit-from to-grad-summit-to shrink-0 flex items-center justify-center text-on-primary">
+            <span class="material-symbols-outlined text-display-md" aria-hidden="true">auto_awesome</span>
+          </div>
+
+          <!-- Booking Details -->
+          <div class="flex-1 min-w-0 flex flex-col gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface text-balance">AI Systems Summit 2026</h2>
+              <!-- COMPONENT: badge-success -->
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md">PAID</span>
+              </span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-xs text-on-surface-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">calendar_today</span>
+                <span data-design-text-token="body-md" class="text-body-md tabular-nums">Sat, Dec 19, 2026 · 6:00–10:00 PM</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">location_on</span>
+                <span data-design-text-token="body-md" class="text-body-md">KTPO Convention Center, Bengaluru</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-sm pt-gutter-xs">
+              <div class="flex items-center gap-gutter-sm text-on-surface">
+                <span class="material-symbols-outlined text-title-md text-on-surface-variant shrink-0" aria-hidden="true">confirmation_number</span>
+                <span data-design-text-token="body-md" class="text-body-md">2 tickets (Early Bird)</span>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">₹998 total</span>
+              <!-- Check-in Badge (Green) -->
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">1 of 2 checked in</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Divider + Action Row -->
+        <footer class="pt-gutter-lg border-t border-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_2</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">View QR Tickets</span>
+            </button>
+
+            <!-- COMPONENT: button-primary-disabled -->
+            <button data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" type="button" disabled class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-disabled text-on-disabled border border-outline-variant cursor-not-allowed">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel Booking</span>
+            </button>
+          </div>
+
+          <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Cancellation closed (event has started)</p>
+        </footer>
+      </article>
+
+      <!-- Booking Card 2: Midnight Echoes: Indie Live -->
+      <!-- COMPONENT: card-action -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-md p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row gap-gutter-lg">
+          <!-- Gradient Event Image Placeholder -->
+          <div aria-hidden="true" class="w-full h-36 md:w-40 md:h-auto md:min-h-32 rounded bg-gradient-to-br from-grad-indie-from to-grad-indie-to shrink-0 flex items-center justify-center text-on-primary">
+            <span class="material-symbols-outlined text-display-md" aria-hidden="true">music_note</span>
+          </div>
+
+          <!-- Booking Details -->
+          <div class="flex-1 min-w-0 flex flex-col gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface text-balance">Midnight Echoes: Indie Live</h2>
+              <!-- COMPONENT: badge-success -->
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md">PAID</span>
+              </span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-xs text-on-surface-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">calendar_today</span>
+                <span data-design-text-token="body-md" class="text-body-md tabular-nums">Sun, Dec 27, 2026 · 8:00–11:00 PM</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">location_on</span>
+                <span data-design-text-token="body-md" class="text-body-md">AntiSocial, Mumbai</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-sm pt-gutter-xs">
+              <div class="flex items-center gap-gutter-sm text-on-surface">
+                <span class="material-symbols-outlined text-title-md text-on-surface-variant shrink-0" aria-hidden="true">confirmation_number</span>
+                <span data-design-text-token="body-md" class="text-body-md">1 ticket (General Entry)</span>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">₹799 total</span>
+              <!-- Check-in Badge (Indigo) -->
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">schedule</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Ready for check-in</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Divider + Action Row -->
+        <footer class="pt-gutter-lg border-t border-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_2</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">View QR Ticket</span>
+            </button>
+
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant hover:bg-surface-variant transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">event</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Add to Calendar</span>
+            </button>
+
+            <!-- COMPONENT: button-destructive -->
+            <button data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-surface text-error border border-error-border hover:bg-error-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-error">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel Booking</span>
+            </button>
+          </div>
+
+          <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">100% refund up to 24 hours before the event</p>
+        </footer>
+      </article>
+
+      <!-- Booking Card 3: Marine Drive Sunrise 10K Run -->
+      <!-- COMPONENT: card-action -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-variant rounded-md p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row gap-gutter-lg">
+          <!-- Gradient Event Image Placeholder -->
+          <div aria-hidden="true" class="w-full h-36 md:w-40 md:h-auto md:min-h-32 rounded bg-gradient-to-br from-grad-run-from to-grad-run-to shrink-0 flex items-center justify-center text-on-primary">
+            <span class="material-symbols-outlined text-display-md" aria-hidden="true">directions_run</span>
+          </div>
+
+          <!-- Booking Details -->
+          <div class="flex-1 min-w-0 flex flex-col gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface text-balance">Marine Drive Sunrise 10K Run</h2>
+              <!-- COMPONENT: badge-neutral -->
+              <span data-component-id="badge-neutral" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-neutral-badge text-on-neutral-badge shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md">FREE</span>
+              </span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-xs text-on-surface-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">calendar_today</span>
+                <span data-design-text-token="body-md" class="text-body-md tabular-nums">Sun, Jan 17, 2027 · 6:30–9:30 AM</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">location_on</span>
+                <span data-design-text-token="body-md" class="text-body-md">Marine Drive Promenade, Mumbai</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-sm pt-gutter-xs">
+              <div class="flex items-center gap-gutter-sm text-on-surface">
+                <span class="material-symbols-outlined text-title-md text-on-surface-variant shrink-0" aria-hidden="true">confirmation_number</span>
+                <span data-design-text-token="body-md" class="text-body-md">2 tickets (Community Runner Pass)</span>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">₹0 total</span>
+              <!-- Check-in Badge (Indigo) -->
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">schedule</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Ready for check-in</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Divider + Action Row -->
+        <footer class="pt-gutter-lg border-t border-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_2</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">View QR Tickets</span>
+            </button>
+
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-surface text-on-surface border border-outline-variant hover:bg-surface-variant transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">event</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Add to Calendar</span>
+            </button>
+
+            <!-- COMPONENT: button-destructive -->
+            <button data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-surface text-error border border-error-border hover:bg-error-container transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-error">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel Booking</span>
+            </button>
+          </div>
+
+          <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Free tickets can be cancelled any time before the event starts</p>
+        </footer>
+      </article>
+
+    </section>
+  </main>
+
+  <!-- Mobile Fixed Bottom Tab Bar -->
+  <nav aria-label="Mobile bottom navigation" class="sticky bottom-0 inset-x-0 z-30 md:hidden bg-surface border-t border-outline-variant h-16 grid grid-cols-3">
+    <a href="#discover" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">explore</span>
+      <span data-design-text-token="label-md" class="font-label text-label-md">Discover</span>
+    </a>
+    <a href="#my-bookings" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs text-primary">
+      <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">confirmation_number</span>
+      <span data-design-text-token="label-md" class="font-label text-label-md">My Bookings</span>
+    </a>
+    <a href="#account" class="flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+      <span data-design-text-token="label-md" class="font-label text-label-md">Account</span>
+    </a>
+  </nav>
+
+  <script>
+    (function () {
+      const openBtn = document.getElementById('mobile-menu-open');
+      const closeBtn = document.getElementById('mobile-menu-close');
+      const drawer = document.getElementById('mobile-drawer');
+      const backdrop = document.getElementById('mobile-drawer-backdrop');
+
+      function openDrawer() {
+        if (!drawer) return;
+        drawer.removeAttribute('hidden');
+        drawer.setAttribute('aria-hidden', 'false');
+        if (openBtn) openBtn.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeDrawer() {
+        if (!drawer) return;
+        drawer.setAttribute('hidden', '');
+        drawer.setAttribute('aria-hidden', 'true');
+        if (openBtn) openBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeDrawer);
+    })();
+  </script>
+
+
+</body></html>
