@@ -1,0 +1,444 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Event — Default | EventPulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4338CA',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#3730A3',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'on-surface-muted': '#475569',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'neutral-container': '#F1F5F9',
+        'on-neutral-container': '#475569',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Top Bar (visible below lg) -->
+    <header class="lg:hidden sticky top-0 z-30 flex items-center justify-between px-gutter-md py-3 bg-surface-card border-b border-outline">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded bg-primary flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg class="w-5 h-5 text-on-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="2 12 6 12 9 5 13 19 16 12 22 12"></polyline>
+          </svg>
+        </div>
+        <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">EventPulse</span>
+      </div>
+      <button id="mobile-menu-open" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-controls="sidebar-drawer" aria-expanded="false" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-card text-on-surface border border-outline hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-on-surface/40 lg:hidden hidden" aria-hidden="true"></div>
+
+    <!-- Left Sidebar (240px on desktop; slide-over drawer on mobile) -->
+    <aside id="sidebar-drawer" aria-label="Primary navigation" class="fixed inset-y-0 left-0 z-50 w-60 bg-surface-card border-r border-outline flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-md">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between px-gutter-sm pt-gutter-xs">
+          <a href="#dashboard" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+            <div class="w-8 h-8 rounded bg-primary flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5 text-on-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="2 12 6 12 9 5 13 19 16 12 22 12"></polyline>
+              </svg>
+            </div>
+            <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">EventPulse</span>
+          </a>
+          <button id="mobile-menu-close" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="#dashboard" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="#my-events" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg">My Events</span>
+          </a>
+          <a href="#create-event" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg">Create Event</span>
+          </a>
+          <a href="#qr-check-in" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">qr_code_scanner</span>
+            <span data-design-text-token="label-lg">QR Check-in</span>
+          </a>
+          <a href="#public-site" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">public</span>
+            <span data-design-text-token="label-lg">Public Site</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Account Block -->
+      <div class="p-gutter-md border-t border-outline">
+        <div class="flex items-center gap-gutter-sm px-gutter-xs py-1">
+          <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 font-title text-title-md">
+            <span data-design-text-token="title-md">PL</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">PulseLabs Events</p>
+            <p class="font-body text-body-sm text-on-surface-muted truncate" data-design-text-token="body-sm">organizer@example.com</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 p-gutter-md sm:p-gutter-lg lg:p-gutter-xl">
+      <div class="max-w-5xl mx-auto flex flex-col gap-section">
+
+        <!-- Page Header -->
+        <header>
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Create Event</h1>
+        </header>
+
+        <form class="flex flex-col gap-section" onsubmit="return false;">
+
+          <!-- Event Details Card -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-card text-on-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+            <header class="border-b border-outline pb-gutter-md">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Event Details</h2>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <!-- Event Title -->
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="event-title" class="font-label text-label-md text-on-surface">
+                  <span data-design-text-token="label-md">Event Title</span>
+                </label>
+                <input id="event-title" type="text" value="Cloud Native Architecture Bootcamp" class="w-full rounded border border-outline bg-surface-card px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+
+              <!-- Category -->
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="event-category" class="font-label text-label-md text-on-surface">
+                  <span data-design-text-token="label-md">Category</span>
+                </label>
+                <select id="event-category" class="w-full rounded border border-outline bg-surface-card px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="Conference">Conference</option>
+                  <option value="Workshop">Workshop</option>
+                  <option value="Tech" selected>Tech</option>
+                  <option value="Music">Music</option>
+                  <option value="Sports">Sports</option>
+                </select>
+              </div>
+
+              <!-- Description -->
+              <div class="md:col-span-2 flex flex-col gap-gutter-xs">
+                <label for="event-description" class="font-label text-label-md text-on-surface">
+                  <span data-design-text-token="label-md">Description</span>
+                </label>
+                <textarea id="event-description" rows="3" class="w-full rounded border border-outline bg-surface-card px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">A one-day hands-on bootcamp covering Kubernetes orchestration, service meshes, and resilient cloud-native architecture patterns.</textarea>
+              </div>
+
+              <!-- Venue Name -->
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="venue-name" class="font-label text-label-md text-on-surface">
+                  <span data-design-text-token="label-md">Venue Name</span>
+                </label>
+                <input id="venue-name" type="text" value="T-Hub Phase 2, Madhapur" class="w-full rounded border border-outline bg-surface-card px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+
+              <!-- Venue Map URL -->
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="venue-map-url" class="font-label text-label-md text-on-surface">
+                  <span data-design-text-token="label-md">Venue Map URL</span>
+                </label>
+                <input id="venue-map-url" type="url" value="https://maps.google.com/?q=T-Hub+Hyderabad" class="w-full rounded border border-outline bg-surface-card px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+
+              <!-- City -->
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="event-city" class="font-label text-label-md text-on-surface">
+                  <span data-design-text-token="label-md">City</span>
+                </label>
+                <select id="event-city" class="w-full rounded border border-outline bg-surface-card px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="Bengaluru">Bengaluru</option>
+                  <option value="Mumbai">Mumbai</option>
+                  <option value="Hyderabad" selected>Hyderabad</option>
+                  <option value="Pune">Pune</option>
+                </select>
+              </div>
+
+              <!-- Refund Policy -->
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="refund-policy" class="font-label text-label-md text-on-surface">
+                  <span data-design-text-token="label-md">Refund Policy</span>
+                </label>
+                <input id="refund-policy" type="text" value="100% refund up to 24 hours before event start." class="w-full rounded border border-outline bg-surface-card px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+
+              <!-- Start Date & Time -->
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="start-datetime" class="font-label text-label-md text-on-surface">
+                  <span data-design-text-token="label-md">Start Date &amp; Time</span>
+                </label>
+                <input id="start-datetime" type="text" value="Sun, Jan 24, 2027 · 10:00 AM" class="w-full rounded border border-outline bg-surface-card px-3 py-2 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+
+              <!-- End Date & Time -->
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="end-datetime" class="font-label text-label-md text-on-surface">
+                  <span data-design-text-token="label-md">End Date &amp; Time</span>
+                </label>
+                <input id="end-datetime" type="text" value="Sun, Jan 24, 2027 · 5:00 PM" class="w-full rounded border border-outline bg-surface-card px-3 py-2 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+
+              <!-- Booking Opens -->
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="booking-opens" class="font-label text-label-md text-on-surface">
+                  <span data-design-text-token="label-md">Booking Opens</span>
+                </label>
+                <input id="booking-opens" type="text" value="Dec 20, 2026 · 9:00 AM" class="w-full rounded border border-outline bg-surface-card px-3 py-2 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+
+              <!-- Booking Closes -->
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="booking-closes" class="font-label text-label-md text-on-surface">
+                  <span data-design-text-token="label-md">Booking Closes</span>
+                </label>
+                <input id="booking-closes" type="text" value="Jan 24, 2027 · 9:00 AM" class="w-full rounded border border-outline bg-surface-card px-3 py-2 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+                  Set this to the event end time to allow walk-in sales
+                </p>
+              </div>
+
+              <!-- Total Capacity -->
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="total-capacity" class="font-label text-label-md text-on-surface">
+                  <span data-design-text-token="label-md">Total Capacity</span>
+                </label>
+                <input id="total-capacity" type="number" value="80" class="w-full rounded border border-outline bg-surface-card px-3 py-2 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+
+              <!-- Max Tickets per User -->
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="max-tickets" class="font-label text-label-md text-on-surface">
+                  <span data-design-text-token="label-md">Max Tickets per User</span>
+                </label>
+                <input id="max-tickets" type="number" value="5" class="w-full rounded border border-outline bg-surface-card px-3 py-2 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+
+              <!-- Banner Image Upload Dropzone -->
+              <div class="md:col-span-2 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Banner Image</span>
+                <label for="banner-upload" class="flex flex-col sm:flex-row items-center gap-gutter-md p-gutter-md rounded border border-dashed border-outline-strong bg-surface hover:bg-surface-subtle cursor-pointer transition-colors duration-state-change ease-state-change">
+                  <div class="w-28 h-16 rounded bg-gradient-to-br from-primary via-primary-hover to-on-primary-container shrink-0 flex items-center justify-center" aria-hidden="true">
+                    <span class="material-symbols-outlined text-2xl text-on-primary">image</span>
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs text-center sm:text-left">
+                    <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Drag an image here or browse</span>
+                    <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">PNG, JPG, or WebP recommended (16:9 ratio)</span>
+                  </div>
+                  <input id="banner-upload" type="file" accept="image/*" class="sr-only">
+                </label>
+              </div>
+            </div>
+          </article>
+
+          <!-- Ticket Tiers Card -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-card text-on-surface-card border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline pb-gutter-md">
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Ticket Tiers</h2>
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-3 py-1.5 rounded bg-surface-card text-on-surface border border-outline font-label text-label-md hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">add</span>
+                <span data-design-text-token="label-md">Add another tier</span>
+              </button>
+            </header>
+
+            <!-- Tier Row 1 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md p-gutter-md rounded border border-outline bg-surface">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="tier-name-1" class="font-label text-label-md text-on-surface">
+                  <span data-design-text-token="label-md">Tier Name</span>
+                </label>
+                <input id="tier-name-1" type="text" value="Standard Pass" class="w-full rounded border border-outline bg-surface-card px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="tier-price-1" class="font-label text-label-md text-on-surface">
+                  <span data-design-text-token="label-md">Price</span>
+                </label>
+                <input id="tier-price-1" type="text" value="₹999" class="w-full rounded border border-outline bg-surface-card px-3 py-2 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="tier-capacity-1" class="font-label text-label-md text-on-surface">
+                  <span data-design-text-token="label-md">Tier Capacity</span>
+                </label>
+                <input id="tier-capacity-1" type="number" value="80" class="w-full rounded border border-outline bg-surface-card px-3 py-2 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+            </div>
+
+            <!-- Discovery Price & Live Validation Meter -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-gutter-xs">
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+                Discovery price: From ₹999 (cheapest tier with seats)
+              </p>
+
+              <div class="flex items-center gap-gutter-sm">
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md tabular-nums whitespace-nowrap">
+                  <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+                  <span data-design-text-token="label-md">Tier allocations: 80 / 80 capacity</span>
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Footer Actions -->
+          <footer class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-gutter-xs">
+            <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+              Drafts are hidden from public discovery.
+            </p>
+            <div class="flex items-center justify-end gap-gutter-sm">
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-surface-card text-on-surface border border-outline font-label text-label-lg hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Save as Draft</span>
+              </button>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Publish Event</span>
+              </button>
+            </div>
+          </footer>
+
+        </form>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const openBtn = document.getElementById('mobile-menu-open');
+      const closeBtn = document.getElementById('mobile-menu-close');
+      const drawer = document.getElementById('sidebar-drawer');
+      const backdrop = document.getElementById('sidebar-backdrop');
+
+      function openDrawer() {
+        if (!drawer || !backdrop || !openBtn) return;
+        drawer.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+        openBtn.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeDrawer() {
+        if (!drawer || !backdrop || !openBtn) return;
+        drawer.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+        openBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeDrawer);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeDrawer();
+      });
+    })();
+  </script>
+
+
+</body></html>
