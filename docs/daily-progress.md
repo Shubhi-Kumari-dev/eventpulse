@@ -2,6 +2,14 @@
 
 Daily progress log with the newest day on top.
 
+## 2026-12-15
+- **Done:**
+  - Added Round 2 Sign In (`4A`), Organizer Dashboard (`5A`), Create Event (`6A`), and Event Analytics (`8A`) web frames with desktop/mobile previews (`fce6a85`, `46cc5ae`, `e49ab26`, `894e801`).
+  - Added Door Check-in Camera (`7A`) and Scan Result VALID (`7C`) mobile frames with previews, plus the `2026-12-14` progress entry (`d386c19`, `d8bb8d6`, `b642fd1`).
+- **Plan for tomorrow:** Sync Frame `6A` in `docs/02-stitch-prompts-v2.md`, update `docs/06-ui-review-tracker.md`, and generate the next Round 2 frames (`3B`, `4B`, `6B`, `7B`, `9`–`16`).
+- **Blockers:**
+  - Waiting for confirmation on the open questions in `docs/04-roles-and-decisions.md`.
+
 ## 2026-12-14
 - **Done:**
   - Added the Round 2 My Bookings default frame (`docs/stitch-ui/round-2/03-my-bookings/code.html`) with `Add to Calendar` on upcoming bookings and desktop/mobile previews (`cf64fa0`).
