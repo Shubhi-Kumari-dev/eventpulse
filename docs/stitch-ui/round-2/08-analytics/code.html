@@ -1,0 +1,667 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Analytics &amp; Attendee List — Default | EventPulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4338CA',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#3730A3',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'on-surface-muted': '#475569',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'neutral-container': '#F1F5F9',
+        'on-neutral-container': '#475569',
+        'scan-valid': '#047857',
+        'on-scan-valid': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Top Bar (visible below lg) -->
+    <header class="lg:hidden sticky top-0 z-30 flex items-center justify-between px-gutter-md py-3 bg-surface-card border-b border-outline">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded bg-primary flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg class="w-5 h-5 text-on-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="2 12 6 12 9 5 13 19 16 12 22 12"></polyline>
+          </svg>
+        </div>
+        <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">EventPulse</span>
+      </div>
+      <button id="mobile-menu-open" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-controls="sidebar-drawer" aria-expanded="false" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-card text-on-surface border border-outline hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-xl" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-on-surface/40 lg:hidden hidden" aria-hidden="true"></div>
+
+    <!-- Left Sidebar (240px on desktop; slide-over drawer on mobile) -->
+    <aside id="sidebar-drawer" aria-label="Primary navigation" class="fixed inset-y-0 left-0 z-50 w-60 bg-surface-card border-r border-outline flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static lg:min-h-[1024px] shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-md">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between px-gutter-sm pt-gutter-xs">
+          <a href="#dashboard" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+            <div class="w-8 h-8 rounded bg-primary flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5 text-on-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="2 12 6 12 9 5 13 19 16 12 22 12"></polyline>
+              </svg>
+            </div>
+            <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">EventPulse</span>
+          </a>
+          <button id="mobile-menu-close" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="#dashboard" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="#my-events" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg">My Events</span>
+          </a>
+          <a href="#create-event" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg">Create Event</span>
+          </a>
+          <a href="#qr-check-in" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">qr_code_scanner</span>
+            <span data-design-text-token="label-lg">QR Check-in</span>
+          </a>
+          <a href="#public-site" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">public</span>
+            <span data-design-text-token="label-lg">Public Site</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Account Block -->
+      <div class="p-gutter-md border-t border-outline">
+        <div class="flex items-center gap-gutter-sm px-gutter-xs py-1">
+          <div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 font-title text-title-md">
+            <span data-design-text-token="title-md">PL</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">PulseLabs Events</p>
+            <p class="font-body text-body-sm text-on-surface-muted truncate" data-design-text-token="body-sm">organizer@example.com</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 p-gutter-md sm:p-gutter-lg lg:p-gutter-xl">
+      <div class="max-w-7xl mx-auto flex flex-col gap-section">
+
+        <!-- Page Header -->
+        <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <a href="#dashboard" class="inline-flex items-center gap-1 font-label text-label-md text-primary hover:underline w-fit">
+              <span data-design-text-token="label-md">← Back to Dashboard</span>
+            </a>
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">AI Systems Summit 2026</h1>
+            <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+              Sat, Dec 19, 2026 · 6:00–10:00 PM · KTPO Convention Center, Bengaluru
+            </p>
+          </div>
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-surface-card text-on-surface border border-outline font-label text-label-lg hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-lg" aria-hidden="true">download</span>
+            <span data-design-text-token="label-lg">Export Attendee CSV</span>
+          </button>
+        </header>
+
+        <!-- 3 KPI Cards -->
+        <section aria-label="Event KPIs" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-stretch">
+          <!-- KPI 1: Event Revenue -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-card text-on-surface-card border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header>
+              <h2 class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Event Revenue</h2>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">₹68,524</p>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">From paid bookings</p>
+            </div>
+          </article>
+
+          <!-- KPI 2: Tickets Sold -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-card text-on-surface-card border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header>
+              <h2 class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Tickets Sold</h2>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">76 / 100</p>
+              <p class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">76% capacity</p>
+            </div>
+          </article>
+
+          <!-- KPI 3: Live Event Check-in Rate -->
+          <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="h-full bg-surface-card text-on-surface-card border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header>
+              <h2 class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Live Event Check-in Rate</h2>
+            </header>
+            <div class="flex flex-col gap-gutter-sm">
+              <div>
+                <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">55.3%</p>
+                <p class="font-body text-body-sm text-on-surface-muted tabular-nums mt-1" data-design-text-token="body-sm">42 / 76 checked in</p>
+              </div>
+              <div class="w-full h-2 bg-surface-subtle rounded-full overflow-hidden" role="progressbar" aria-valuenow="55.3" aria-valuemin="0" aria-valuemax="100" aria-label="Live Event Check-in Rate">
+                <div class="h-full bg-primary rounded-full" style="width: 55.3%;"></div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Two Chart Cards Side by Side -->
+        <section aria-label="Event Analytics Charts" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md items-stretch">
+
+          <!-- Chart 1: Tickets Sold by Tier -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-card text-on-surface-card border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <header>
+              <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Tickets Sold by Tier</h2>
+            </header>
+
+            <div class="flex flex-col gap-gutter-md">
+              <!-- Early Bird -->
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Early Bird</span>
+                  <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">30 / 30 · ₹14,970</span>
+                </div>
+                <div class="w-full h-2.5 bg-surface-subtle rounded-full overflow-hidden">
+                  <div class="h-full bg-primary rounded-full" style="width: 100%;"></div>
+                </div>
+              </div>
+
+              <!-- General Admission -->
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">General Admission</span>
+                  <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">32 / 50 · ₹25,568</span>
+                </div>
+                <div class="w-full h-2.5 bg-surface-subtle rounded-full overflow-hidden">
+                  <div class="h-full bg-primary rounded-full" style="width: 64%;"></div>
+                </div>
+              </div>
+
+              <!-- VIP Pass -->
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">VIP Pass</span>
+                  <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">14 / 20 · ₹27,986</span>
+                </div>
+                <div class="w-full h-2.5 bg-surface-subtle rounded-full overflow-hidden">
+                  <div class="h-full bg-primary rounded-full" style="width: 70%;"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Chart 2: Check-ins Over Time (Event Day) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-card text-on-surface-card border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-on-surface text-balance" data-design-text-token="headline-md">Check-ins Over Time (Event Day)</h2>
+              <span class="font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap" data-design-text-token="body-sm">Total: 42</span>
+            </header>
+
+            <!-- Plain HTML/CSS Vertical Bar Chart -->
+            <div class="grid grid-cols-4 gap-gutter-md items-end pt-gutter-sm">
+              <!-- Bucket 1: 6:00–6:15 = 6 -->
+              <div class="flex flex-col items-center gap-gutter-xs">
+                <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">6</span>
+                <div class="w-full h-32 bg-surface-subtle rounded flex items-end overflow-hidden">
+                  <div class="w-full bg-primary rounded-t" style="height: 40%;"></div>
+                </div>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums text-center" data-design-text-token="body-sm">6:00–6:15</span>
+              </div>
+
+              <!-- Bucket 2: 6:15–6:30 = 14 -->
+              <div class="flex flex-col items-center gap-gutter-xs">
+                <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">14</span>
+                <div class="w-full h-32 bg-surface-subtle rounded flex items-end overflow-hidden">
+                  <div class="w-full bg-primary rounded-t" style="height: 93.3%;"></div>
+                </div>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums text-center" data-design-text-token="body-sm">6:15–6:30</span>
+              </div>
+
+              <!-- Bucket 3: 6:30–6:45 = 15 -->
+              <div class="flex flex-col items-center gap-gutter-xs">
+                <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">15</span>
+                <div class="w-full h-32 bg-surface-subtle rounded flex items-end overflow-hidden">
+                  <div class="w-full bg-primary rounded-t" style="height: 100%;"></div>
+                </div>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums text-center" data-design-text-token="body-sm">6:30–6:45</span>
+              </div>
+
+              <!-- Bucket 4: 6:45–7:00 = 7 -->
+              <div class="flex flex-col items-center gap-gutter-xs">
+                <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">7</span>
+                <div class="w-full h-32 bg-surface-subtle rounded flex items-end overflow-hidden">
+                  <div class="w-full bg-primary rounded-t" style="height: 46.7%;"></div>
+                </div>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums text-center" data-design-text-token="body-sm">6:45–7:00</span>
+              </div>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- Attendee Table Card -->
+        <section aria-label="Attendee List" class="flex flex-col gap-gutter-sm">
+          <div class="bg-surface-card border border-outline rounded-md overflow-hidden">
+
+            <!-- Table Toolbar (Search + Tier + Status) -->
+            <div class="px-gutter-lg py-gutter-md border-b border-outline flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+              <div class="relative flex-1 max-w-md">
+                <span class="material-symbols-outlined text-lg text-on-surface-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                <input type="search" aria-label="Search attendees" placeholder="Search name, email, or ticket ID..." class="w-full rounded border border-outline bg-surface-card pl-9 pr-3 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <select aria-label="Filter by Tier" class="rounded border border-outline bg-surface-card px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="all" selected>All Tiers</option>
+                  <option value="Early Bird">Early Bird</option>
+                  <option value="General Admission">General Admission</option>
+                  <option value="VIP Pass">VIP Pass</option>
+                </select>
+
+                <select aria-label="Filter by Status" class="rounded border border-outline bg-surface-card px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="All" selected>All</option>
+                  <option value="Checked In">Checked In</option>
+                  <option value="Ready">Ready</option>
+                  <option value="Refunded">Refunded</option>
+                  <option value="Cancelled">Cancelled</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- COMPONENT: table-standard -->
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface border-b border-outline">
+                  <tr>
+                    <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-muted whitespace-nowrap">
+                      <span data-design-text-token="label-md">Attendee</span>
+                    </th>
+                    <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-muted whitespace-nowrap">
+                      <span data-design-text-token="label-md">Email</span>
+                    </th>
+                    <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-muted whitespace-nowrap">
+                      <span data-design-text-token="label-md">Ticket ID</span>
+                    </th>
+                    <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-muted whitespace-nowrap">
+                      <span data-design-text-token="label-md">Tier</span>
+                    </th>
+                    <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-muted whitespace-nowrap">
+                      <span data-design-text-token="label-md">Payment</span>
+                    </th>
+                    <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-muted whitespace-nowrap">
+                      <span data-design-text-token="label-md">Check-in</span>
+                    </th>
+                    <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-muted whitespace-nowrap">
+                      <span data-design-text-token="label-md">Check-in Time</span>
+                    </th>
+                    <th scope="col" class="px-gutter-lg py-3 font-label text-label-md text-on-surface-muted text-right whitespace-nowrap">
+                      <span data-design-text-token="label-md">Actions</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline">
+                  <!-- Row 1 -->
+                  <tr class="hover:bg-surface transition-colors duration-state-change">
+                    <td class="px-gutter-lg py-3.5 font-title text-title-md text-on-surface whitespace-nowrap">
+                      <span data-design-text-token="title-md">Aarav Sharma</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-on-surface-muted whitespace-nowrap">
+                      <span data-design-text-token="body-md">aarav.sharma@example.com</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-on-surface tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="body-md">EP-SUM-8F3A-01</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-on-surface tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="body-md">Early Bird (₹499)</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 whitespace-nowrap">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md whitespace-nowrap">
+                        <span data-design-text-token="label-md">PAID</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 whitespace-nowrap">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md whitespace-nowrap">
+                        <span data-design-text-token="label-md">Checked In</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-on-surface-muted tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="body-md">6:14 PM</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 text-right whitespace-nowrap">
+                      <button type="button" class="font-label text-label-md text-primary hover:underline">
+                        <span data-design-text-token="label-md">Resend Ticket</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 2 -->
+                  <tr class="hover:bg-surface transition-colors duration-state-change">
+                    <td class="px-gutter-lg py-3.5 font-title text-title-md text-on-surface whitespace-nowrap">
+                      <span data-design-text-token="title-md">Aarav Sharma</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-on-surface-muted whitespace-nowrap">
+                      <span data-design-text-token="body-md">aarav.sharma@example.com</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-on-surface tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="body-md">EP-SUM-8F3A-02</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-on-surface tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="body-md">Early Bird (₹499)</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 whitespace-nowrap">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md whitespace-nowrap">
+                        <span data-design-text-token="label-md">PAID</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 whitespace-nowrap">
+                      <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-neutral-container text-on-neutral-container font-label text-label-md whitespace-nowrap">
+                        <span data-design-text-token="label-md">Ready</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-on-surface-muted whitespace-nowrap">
+                      <span data-design-text-token="body-md">—</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 text-right whitespace-nowrap">
+                      <div class="inline-flex items-center gap-gutter-xs">
+                        <button type="button" class="font-label text-label-md text-primary hover:underline">
+                          <span data-design-text-token="label-md">Manual Check In</span>
+                        </button>
+                        <span class="font-body text-body-sm text-on-surface-muted" aria-hidden="true">·</span>
+                        <button type="button" class="font-label text-label-md text-primary hover:underline">
+                          <span data-design-text-token="label-md">Resend Ticket</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 3 -->
+                  <tr class="hover:bg-surface transition-colors duration-state-change">
+                    <td class="px-gutter-lg py-3.5 font-title text-title-md text-on-surface whitespace-nowrap">
+                      <span data-design-text-token="title-md">Priya Venkatesh</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-on-surface-muted whitespace-nowrap">
+                      <span data-design-text-token="body-md">priya.v@example.com</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-on-surface tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="body-md">EP-SUM-2C9D-01</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-on-surface tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="body-md">VIP Pass (₹1,999)</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 whitespace-nowrap">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md whitespace-nowrap">
+                        <span data-design-text-token="label-md">PAID</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 whitespace-nowrap">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md whitespace-nowrap">
+                        <span data-design-text-token="label-md">Checked In</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-on-surface-muted tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="body-md">6:28 PM</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 text-right whitespace-nowrap">
+                      <button type="button" class="font-label text-label-md text-primary hover:underline">
+                        <span data-design-text-token="label-md">Resend Ticket</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 4 -->
+                  <tr class="hover:bg-surface transition-colors duration-state-change">
+                    <td class="px-gutter-lg py-3.5 font-title text-title-md text-on-surface whitespace-nowrap">
+                      <span data-design-text-token="title-md">Rohan Mehta</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-on-surface-muted whitespace-nowrap">
+                      <span data-design-text-token="body-md">rohan.mehta@example.com</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-on-surface tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="body-md">EP-SUM-5E11-01</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-on-surface tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="body-md">General Admission (₹799)</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 whitespace-nowrap">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md whitespace-nowrap">
+                        <span data-design-text-token="label-md">PAID</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 whitespace-nowrap">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md whitespace-nowrap">
+                        <span data-design-text-token="label-md">Checked In</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-on-surface-muted tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="body-md">6:42 PM</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 text-right whitespace-nowrap">
+                      <button type="button" class="font-label text-label-md text-primary hover:underline">
+                        <span data-design-text-token="label-md">Resend Ticket</span>
+                      </button>
+                    </td>
+                  </tr>
+
+                  <!-- Row 5 -->
+                  <tr class="hover:bg-surface transition-colors duration-state-change">
+                    <td class="px-gutter-lg py-3.5 font-title text-title-md text-on-surface whitespace-nowrap">
+                      <span data-design-text-token="title-md">Ananya Nair</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-on-surface-muted whitespace-nowrap">
+                      <span data-design-text-token="body-md">ananya.nair@example.com</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-on-surface tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="body-md">EP-SUM-7A40-01</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-on-surface tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="body-md">Early Bird (₹499)</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 whitespace-nowrap">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md whitespace-nowrap">
+                        <span data-design-text-token="label-md">PAID</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 whitespace-nowrap">
+                      <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-neutral-container text-on-neutral-container font-label text-label-md whitespace-nowrap">
+                        <span data-design-text-token="label-md">Ready</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-on-surface-muted whitespace-nowrap">
+                      <span data-design-text-token="body-md">—</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 text-right whitespace-nowrap">
+                      <div class="inline-flex items-center gap-gutter-xs">
+                        <button type="button" class="font-label text-label-md text-primary hover:underline">
+                          <span data-design-text-token="label-md">Manual Check In</span>
+                        </button>
+                        <span class="font-body text-body-sm text-on-surface-muted" aria-hidden="true">·</span>
+                        <button type="button" class="font-label text-label-md text-primary hover:underline">
+                          <span data-design-text-token="label-md">Resend Ticket</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 6 (Refunded / Void - no actions) -->
+                  <tr class="hover:bg-surface transition-colors duration-state-change">
+                    <td class="px-gutter-lg py-3.5 font-title text-title-md text-on-surface whitespace-nowrap">
+                      <span data-design-text-token="title-md">Vikramaditya Rao</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-on-surface-muted whitespace-nowrap">
+                      <span data-design-text-token="body-md">vikram.rao@example.com</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-on-surface tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="body-md">EP-SUM-1K88-01</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-on-surface tabular-nums whitespace-nowrap">
+                      <span data-design-text-token="body-md">VIP Pass (₹1,999)</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 whitespace-nowrap">
+                      <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-md whitespace-nowrap">
+                        <span data-design-text-token="label-md">REFUNDED</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 whitespace-nowrap">
+                      <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-neutral-container text-on-neutral-container font-label text-label-md whitespace-nowrap">
+                        <span data-design-text-token="label-md">Void</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 font-body text-body-md text-on-surface-muted whitespace-nowrap">
+                      <span data-design-text-token="body-md">—</span>
+                    </td>
+                    <td class="px-gutter-lg py-3.5 text-right whitespace-nowrap">
+                      <span class="sr-only">No actions</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+            Showing 1–6 of 6 sample records
+          </p>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const openBtn = document.getElementById('mobile-menu-open');
+      const closeBtn = document.getElementById('mobile-menu-close');
+      const drawer = document.getElementById('sidebar-drawer');
+      const backdrop = document.getElementById('sidebar-backdrop');
+
+      function openDrawer() {
+        if (!drawer || !backdrop || !openBtn) return;
+        drawer.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+        openBtn.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeDrawer() {
+        if (!drawer || !backdrop || !openBtn) return;
+        drawer.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+        openBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeDrawer);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeDrawer();
+      });
+    })();
+  </script>
+
+
+</body></html>
