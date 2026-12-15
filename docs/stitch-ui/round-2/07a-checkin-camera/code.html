@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Door Check-in — Camera Tab | EventPulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4338CA',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#3730A3',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-subtle': '#475569',
+        'on-surface-muted': '#475569',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'neutral-container': '#F1F5F9',
+        'on-neutral-container': '#475569',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header -->
+    <header class="bg-surface-card border-b border-outline px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="min-w-0">
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Door Check-in</h1>
+        <p class="font-body text-body-sm text-on-surface-muted mt-0.5" data-design-text-token="body-sm">Arjun Verma · Gate 1</p>
+      </div>
+
+      <!-- Sound & Vibrate Toggle (ON) -->
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Sound &amp; Vibrate</span>
+        <button id="sound-toggle" type="button" role="switch" aria-checked="true" aria-label="Sound and Vibrate" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-primary p-0.5 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span class="inline-block h-5 w-5 rounded-full bg-on-primary transform translate-x-5 transition-transform duration-state-change ease-state-change"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+
+      <!-- Locked Event Selector -->
+      <section aria-label="Assigned Event" class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Assigned Event</span>
+        <div class="flex items-center gap-gutter-sm px-3 py-2.5 rounded bg-surface-subtle border border-outline text-on-surface">
+          <span class="material-symbols-outlined text-lg text-on-surface-muted shrink-0" aria-hidden="true">lock</span>
+          <span class="font-title text-title-md text-on-surface truncate" data-design-text-token="title-md">AI Systems Summit 2026 (Dec 19 · Live)</span>
+        </div>
+      </section>
+
+      <!-- Check-in Progress Card -->
+      <section aria-label="Check-in Progress" data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-card border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <p class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">
+            Checked In: 42 / 76 sold tickets (55.3%)
+          </p>
+        </div>
+        <div class="w-full h-2 bg-surface-subtle rounded-full overflow-hidden" role="progressbar" aria-valuenow="55.3" aria-valuemin="0" aria-valuemax="100" aria-label="Checked in tickets">
+          <div class="h-full bg-primary rounded-full" style="width: 55.3%;"></div>
+        </div>
+      </section>
+
+      <!-- Two-Tab Switcher -->
+      <div role="tablist" aria-label="Check-in method" class="grid grid-cols-2 gap-gutter-xs p-1 rounded bg-surface-subtle border border-outline">
+        <button type="button" role="tab" aria-selected="true" class="px-3 py-2 rounded bg-surface-card text-primary border border-outline font-label text-label-lg text-center transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Camera</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="px-3 py-2 rounded text-on-surface-muted hover:text-on-surface font-label text-label-lg text-center transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Enter Ticket ID</span>
+        </button>
+      </div>
+
+      <!-- Camera Tab Content ONLY -->
+      <section aria-label="QR Camera Scanner" data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface-card border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-md">
+        <!-- Square Camera Viewport (dark neutral placeholder, 4 indigo corner brackets) -->
+        <div class="relative aspect-square w-full rounded-md bg-on-surface overflow-hidden flex flex-col items-center justify-center p-gutter-lg">
+          <!-- Scanning Frame with 4 Indigo Corner Brackets -->
+          <div class="relative w-52 h-52 flex items-center justify-center">
+            <span class="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-primary rounded-tl" aria-hidden="true"></span>
+            <span class="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-primary rounded-tr" aria-hidden="true"></span>
+            <span class="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-primary rounded-bl" aria-hidden="true"></span>
+            <span class="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-primary rounded-br" aria-hidden="true"></span>
+
+            <div class="flex flex-col items-center gap-gutter-sm text-center px-gutter-sm">
+              <span class="material-symbols-outlined text-4xl text-on-primary opacity-80" aria-hidden="true">qr_code_scanner</span>
+              <p class="font-body text-body-sm text-on-primary text-balance" data-design-text-token="body-sm">
+                Align the attendee&#39;s QR pass inside the frame
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stop Camera Button -->
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-surface-card text-on-surface border border-outline font-label text-label-lg hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">videocam_off</span>
+          <span data-design-text-token="label-lg">Stop Camera</span>
+        </button>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('sound-toggle');
+      if (!toggle) return;
+      toggle.addEventListener('click', function () {
+        const checked = toggle.getAttribute('aria-checked') === 'true';
+        const next = !checked;
+        toggle.setAttribute('aria-checked', String(next));
+        const knob = toggle.querySelector('span');
+        if (next) {
+          toggle.classList.remove('bg-outline-strong');
+          toggle.classList.add('bg-primary');
+          if (knob) {
+            knob.classList.remove('translate-x-0');
+            knob.classList.add('translate-x-5');
+          }
+        } else {
+          toggle.classList.remove('bg-primary');
+          toggle.classList.add('bg-outline-strong');
+          if (knob) {
+            knob.classList.remove('translate-x-5');
+            knob.classList.add('translate-x-0');
+          }
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>
