@@ -2,6 +2,14 @@
 
 Daily progress log with the newest day on top.
 
+## 2026-12-14
+- **Done:**
+  - Added the Round 2 My Bookings default frame (`docs/stitch-ui/round-2/03-my-bookings/code.html`) with `Add to Calendar` on upcoming bookings and desktop/mobile previews (`cf64fa0`).
+  - Aligned Frame `3A` in `docs/02-stitch-prompts-v2.md` for started events and committed the `2026-12-13` progress entry (`173b368`, `df6d242`).
+- **Plan for tomorrow:** Generate Frame `4A` (Sign In) and start Organizer Dashboard frames (`5A`, `6A`).
+- **Blockers:**
+  - Waiting for confirmation on the open questions in `docs/04-roles-and-decisions.md`.
+
 ## 2026-12-13
 - **Done:**
   - Added the Round 2 Event Detail Attendee frame (`docs/stitch-ui/round-2/02-detail-attendee/code.html`) with desktop and mobile preview PNGs (`b0fe8fc`).
