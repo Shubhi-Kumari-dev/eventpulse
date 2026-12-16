@@ -1,0 +1,554 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Events — Default | EventPulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#F8FAFC',
+        'surface': '#FFFFFF',
+        'surface-container': '#F1F5F9',
+        'surface-container-low': '#F8FAFC',
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#3730A3',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#E2E8F0',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'neutral-container': '#F1F5F9',
+        'on-neutral-container': '#334155',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Mobile Top Bar -->
+    <header class="lg:hidden flex items-center justify-between bg-surface border-b border-outline-variant px-gutter-md py-gutter-sm sticky top-0 z-30">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary" aria-hidden="true">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="2 12 6 12 9 5 13 19 16 12 22 12"></polyline>
+          </svg>
+        </span>
+        <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">EventPulse</span>
+      </div>
+      <button id="mobile-menu-open" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar-drawer" class="inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 bg-on-surface/30 z-40 lg:hidden" aria-hidden="true"></div>
+
+    <!-- 240px Left Sidebar -->
+    <aside id="sidebar-drawer" aria-label="Organizer workspace navigation" class="fixed inset-y-0 left-0 z-50 w-60 bg-surface border-r border-outline-variant flex flex-col justify-between min-h-[1024px] transform -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-md">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between px-gutter-xs pt-gutter-xs">
+          <a href="#" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="2 12 6 12 9 5 13 19 16 12 22 12"></polyline>
+              </svg>
+            </span>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">EventPulse</span>
+          </a>
+          <button id="mobile-menu-close" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Primary">
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+
+          <a href="#" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">event</span>
+            <span data-design-text-token="label-lg">My Events</span>
+          </a>
+
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg">Create Event</span>
+          </a>
+
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_scanner</span>
+            <span data-design-text-token="label-lg">QR Check-in</span>
+          </a>
+
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">public</span>
+            <span data-design-text-token="label-lg">Public Site</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Organizer Account -->
+      <div class="p-gutter-md border-t border-outline-variant">
+        <div class="flex items-center gap-gutter-sm px-gutter-xs py-gutter-xs">
+          <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md">PL</span>
+          </div>
+          <div class="min-w-0 flex flex-col">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface truncate">PulseLabs Events</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant truncate">organizer@example.com</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 p-gutter-md md:p-gutter-lg lg:p-gutter-xl">
+      <div class="max-w-7xl mx-auto flex flex-col gap-gutter-lg">
+
+        <!-- Page Header -->
+        <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">My Events</h1>
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">Manage published, draft, and cancelled events</p>
+          </div>
+
+          <div class="shrink-0">
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary font-label text-label-lg px-gutter-md py-gutter-sm rounded hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              <span data-design-text-token="label-lg">Create Event</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Toolbar: Search + Status Filter Tabs -->
+        <section aria-label="Filter and search events" class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-md">
+          <!-- COMPONENT: searchbar-standard -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-full lg:max-w-sm" onsubmit="return false;">
+            <span class="material-symbols-outlined text-title-md text-outline absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input id="events-search" type="search" aria-label="Search events by title or city" placeholder="Search events by title or city..." class="w-full bg-surface text-on-surface placeholder:text-outline font-body text-body-md pl-10 pr-gutter-md py-gutter-sm border border-outline-variant rounded focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary transition-colors duration-state-change ease-state-change">
+          </form>
+
+          <!-- COMPONENT: tabs-horizontal -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div role="tablist" aria-label="Event status filters" class="inline-flex flex-wrap items-center gap-gutter-xs bg-surface-container p-gutter-xs rounded border border-outline-variant">
+              <button role="tab" id="tab-all" data-filter="all" aria-selected="true" tabindex="0" type="button" class="filter-tab px-gutter-md py-gutter-xs rounded bg-surface text-primary font-label text-label-lg border border-outline-variant transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">All (6)</span>
+              </button>
+              <button role="tab" id="tab-published" data-filter="published" aria-selected="false" tabindex="-1" type="button" class="filter-tab px-gutter-md py-gutter-xs rounded text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Published (4)</span>
+              </button>
+              <button role="tab" id="tab-draft" data-filter="draft" aria-selected="false" tabindex="-1" type="button" class="filter-tab px-gutter-md py-gutter-xs rounded text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Draft (1)</span>
+              </button>
+              <button role="tab" id="tab-cancelled" data-filter="cancelled" aria-selected="false" tabindex="-1" type="button" class="filter-tab px-gutter-md py-gutter-xs rounded text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Cancelled (1)</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Events Table Card -->
+        <section aria-labelledby="events-table-heading">
+          <!-- COMPONENT: table-standard -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface border border-outline-variant rounded-md overflow-hidden">
+            <div class="px-gutter-lg py-gutter-md border-b border-outline-variant flex items-center justify-between">
+              <h2 id="events-table-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Events</h2>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full min-w-[980px] text-left border-collapse">
+                <thead class="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-md uppercase text-on-surface-variant">
+                      <span data-design-text-token="label-md">Event</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md uppercase text-on-surface-variant">
+                      <span data-design-text-token="label-md">Date &amp; City</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md uppercase text-on-surface-variant">
+                      <span data-design-text-token="label-md">Status</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md uppercase text-on-surface-variant text-right">
+                      <span data-design-text-token="label-md">Sold / Capacity</span>
+                    </th>
+                    <th scope="col" class="px-gutter-md py-gutter-sm font-label text-label-md uppercase text-on-surface-variant text-right">
+                      <span data-design-text-token="label-md">Revenue</span>
+                    </th>
+                    <th scope="col" class="px-gutter-lg py-gutter-sm font-label text-label-md uppercase text-on-surface-variant text-right min-w-[260px]">
+                      <span data-design-text-token="label-md">Actions</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody id="events-table-body" class="divide-y divide-outline-variant">
+
+                  <!-- Row 1 -->
+                  <tr data-status="published" data-search="ai systems summit 2026 bengaluru" class="event-row hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                    <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+                      <span data-design-text-token="body-md">AI Systems Summit 2026</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface-variant">
+                      <span data-design-text-token="body-md">Dec 19, 2026 · Bengaluru</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                        <span data-design-text-token="label-sm">Published</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface text-right tabular-nums">
+                      <span data-design-text-token="body-md">76 / 100</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface text-right tabular-nums">
+                      <span data-design-text-token="body-md">₹68,524</span>
+                    </td>
+                    <td class="px-gutter-lg py-gutter-md text-right">
+                      <div class="inline-flex items-center justify-end gap-gutter-sm">
+                        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-8 bg-surface text-on-surface border border-outline-variant font-label text-label-sm px-gutter-sm rounded hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                          <span data-design-text-token="label-sm">Edit</span>
+                        </button>
+                        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-8 bg-surface text-on-surface border border-outline-variant font-label text-label-sm px-gutter-sm rounded hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                          <span data-design-text-token="label-sm">Check-in</span>
+                        </button>
+                        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="More actions for AI Systems Summit 2026" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_horiz</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 2 -->
+                  <tr data-status="published" data-search="midnight echoes: indie live mumbai" class="event-row hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                    <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+                      <span data-design-text-token="body-md">Midnight Echoes: Indie Live</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface-variant">
+                      <span data-design-text-token="body-md">Dec 27, 2026 · Mumbai</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                        <span data-design-text-token="label-sm">Published</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface text-right tabular-nums">
+                      <span data-design-text-token="body-md">118 / 150</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface text-right tabular-nums">
+                      <span data-design-text-token="body-md">₹1,12,482</span>
+                    </td>
+                    <td class="px-gutter-lg py-gutter-md text-right">
+                      <div class="inline-flex items-center justify-end gap-gutter-sm">
+                        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-8 bg-surface text-on-surface border border-outline-variant font-label text-label-sm px-gutter-sm rounded hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                          <span data-design-text-token="label-sm">Edit</span>
+                        </button>
+                        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-8 bg-surface text-on-surface border border-outline-variant font-label text-label-sm px-gutter-sm rounded hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                          <span data-design-text-token="label-sm">Check-in</span>
+                        </button>
+                        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="More actions for Midnight Echoes: Indie Live" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_horiz</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 3 -->
+                  <tr data-status="published" data-search="design systems intensive bengaluru" class="event-row hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                    <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+                      <span data-design-text-token="body-md">Design Systems Intensive</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface-variant">
+                      <span data-design-text-token="body-md">Jan 9, 2027 · Bengaluru</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <div class="inline-flex flex-wrap items-center gap-gutter-xs">
+                        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                          <span data-design-text-token="label-sm">Published</span>
+                        </span>
+                        <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                          <span data-design-text-token="label-sm">Sold Out</span>
+                        </span>
+                      </div>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface text-right tabular-nums">
+                      <span data-design-text-token="body-md">60 / 60</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface text-right tabular-nums">
+                      <span data-design-text-token="body-md">₹77,940</span>
+                    </td>
+                    <td class="px-gutter-lg py-gutter-md text-right">
+                      <div class="inline-flex items-center justify-end gap-gutter-sm">
+                        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-8 bg-surface text-on-surface border border-outline-variant font-label text-label-sm px-gutter-sm rounded hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                          <span data-design-text-token="label-sm">Edit</span>
+                        </button>
+                        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-8 bg-surface text-on-surface border border-outline-variant font-label text-label-sm px-gutter-sm rounded hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                          <span data-design-text-token="label-sm">Check-in</span>
+                        </button>
+                        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="More actions for Design Systems Intensive" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_horiz</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 4 -->
+                  <tr data-status="published" data-search="marine drive sunrise 10k run mumbai" class="event-row hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                    <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+                      <span data-design-text-token="body-md">Marine Drive Sunrise 10K Run</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface-variant">
+                      <span data-design-text-token="body-md">Jan 17, 2027 · Mumbai</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                        <span data-design-text-token="label-sm">Published</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface text-right tabular-nums">
+                      <span data-design-text-token="body-md">146 / 200</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface text-right tabular-nums">
+                      <span data-design-text-token="body-md">₹0 (Free)</span>
+                    </td>
+                    <td class="px-gutter-lg py-gutter-md text-right">
+                      <div class="inline-flex items-center justify-end gap-gutter-sm">
+                        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-8 bg-surface text-on-surface border border-outline-variant font-label text-label-sm px-gutter-sm rounded hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                          <span data-design-text-token="label-sm">Edit</span>
+                        </button>
+                        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-8 bg-surface text-on-surface border border-outline-variant font-label text-label-sm px-gutter-sm rounded hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                          <span data-design-text-token="label-sm">Check-in</span>
+                        </button>
+                        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="More actions for Marine Drive Sunrise 10K Run" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_horiz</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 5 -->
+                  <tr data-status="draft" data-search="cloud native architecture bootcamp hyderabad" class="event-row hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                    <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+                      <span data-design-text-token="body-md">Cloud Native Architecture Bootcamp</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface-variant">
+                      <span data-design-text-token="body-md">Jan 24, 2027 · Hyderabad</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <span data-component-id="badge-neutral" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-neutral-container text-on-neutral-container font-label text-label-sm">
+                        <span data-design-text-token="label-sm">Draft</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface text-right tabular-nums">
+                      <span data-design-text-token="body-md">0 / 80</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface text-right tabular-nums">
+                      <span data-design-text-token="body-md">₹0</span>
+                    </td>
+                    <td class="px-gutter-lg py-gutter-md text-right">
+                      <div class="inline-flex items-center justify-end gap-gutter-sm">
+                        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-8 bg-surface text-on-surface border border-outline-variant font-label text-label-sm px-gutter-sm rounded hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                          <span data-design-text-token="label-sm">Edit</span>
+                        </button>
+                        <button data-component-id="button-secondary-disabled" data-component-type="button" data-component-variant="secondary" type="button" disabled class="inline-flex items-center justify-center h-8 bg-surface-container text-outline border border-outline-variant font-label text-label-sm px-gutter-sm rounded opacity-60 cursor-not-allowed">
+                          <span data-design-text-token="label-sm">Check-in</span>
+                        </button>
+                        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="More actions for Cloud Native Architecture Bootcamp" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_horiz</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                  <!-- Row 6 -->
+                  <tr data-status="cancelled" data-search="pune rooftop acoustic session pune" class="event-row hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                    <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+                      <span data-design-text-token="body-md">Pune Rooftop Acoustic Session</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface-variant">
+                      <span data-design-text-token="body-md">Jan 30, 2027 · Pune</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md">
+                      <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">
+                        <span data-design-text-token="label-sm">Cancelled</span>
+                      </span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface text-right tabular-nums">
+                      <span data-design-text-token="body-md">0 / 50</span>
+                    </td>
+                    <td class="px-gutter-md py-gutter-md font-body text-body-md text-on-surface text-right tabular-nums">
+                      <span data-design-text-token="body-md">₹0</span>
+                    </td>
+                    <td class="px-gutter-lg py-gutter-md text-right">
+                      <div class="inline-flex items-center justify-end gap-gutter-sm">
+                        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center shrink-0 h-8 bg-surface text-on-surface border border-outline-variant font-label text-label-sm px-gutter-sm rounded hover:bg-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                          <span data-design-text-token="label-sm">View Summary</span>
+                        </button>
+                        <button data-component-id="button-secondary-disabled" data-component-type="button" data-component-variant="secondary" type="button" disabled class="inline-flex items-center justify-center shrink-0 h-8 bg-surface-container text-outline border border-outline-variant font-label text-label-sm px-gutter-sm rounded opacity-60 cursor-not-allowed">
+                          <span data-design-text-token="label-sm">Check-in</span>
+                        </button>
+                        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="More actions for Pune Rooftop Acoustic Session" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+                          <span class="material-symbols-outlined text-title-md" aria-hidden="true">more_horiz</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const drawer = document.getElementById('sidebar-drawer');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openBtn = document.getElementById('mobile-menu-open');
+      const closeBtn = document.getElementById('mobile-menu-close');
+
+      function setDrawer(open) {
+        if (!drawer || !backdrop || !openBtn) return;
+        if (open) {
+          drawer.classList.remove('-translate-x-full');
+          backdrop.hidden = false;
+          openBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          drawer.classList.add('-translate-x-full');
+          backdrop.hidden = true;
+          openBtn.setAttribute('aria-expanded', 'false');
+        }
+      }
+
+      if (openBtn) openBtn.addEventListener('click', function () { setDrawer(true); });
+      if (closeBtn) closeBtn.addEventListener('click', function () { setDrawer(false); });
+      if (backdrop) backdrop.addEventListener('click', function () { setDrawer(false); });
+
+      const searchInput = document.getElementById('events-search');
+      const filterTabs = document.querySelectorAll('.filter-tab');
+      const rows = document.querySelectorAll('.event-row');
+      let activeFilter = 'all';
+
+      function applyFilters() {
+        const query = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        rows.forEach(function (row) {
+          const status = row.getAttribute('data-status') || '';
+          const haystack = row.getAttribute('data-search') || '';
+          const matchesStatus = activeFilter === 'all' || status === activeFilter;
+          const matchesSearch = !query || haystack.indexOf(query) !== -1;
+          row.hidden = !(matchesStatus && matchesSearch);
+        });
+      }
+
+      filterTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeFilter = tab.getAttribute('data-filter') || 'all';
+          filterTabs.forEach(function (t) {
+            const isSelected = t === tab;
+            t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            t.setAttribute('tabindex', isSelected ? '0' : '-1');
+            if (isSelected) {
+              t.classList.add('bg-surface', 'text-primary', 'border', 'border-outline-variant');
+              t.classList.remove('text-on-surface-variant', 'hover:text-on-surface');
+            } else {
+              t.classList.remove('bg-surface', 'text-primary', 'border', 'border-outline-variant');
+              t.classList.add('text-on-surface-variant', 'hover:text-on-surface');
+            }
+          });
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+    })();
+  </script>
+
+
+</body></html>
