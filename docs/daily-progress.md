@@ -2,6 +2,14 @@
 
 Daily progress log with the newest day on top.
 
+## 2026-12-16
+- **Done:**
+  - Added Round 2 My Events (`9A`), Payment Pending/Failed (`10A`, `10B`), and Cancel Booking Confirm/Refunded (`11A`, `11B`) frames with desktop and mobile previews (`72ffefb`, `9b0f9eb`, `e5e9479`, `ade7157`, `1db2d11`).
+  - Added Forgot/Reset Password (`12A`, `12B`) and Profile/Account (`13A`) frames with desktop and mobile previews (`29920fb`, `527dc8a`, `c192252`).
+- **Plan for tomorrow:** Generate Admin Approvals (`14A`), Event Cancelled (`15A`, `15B`), `404` (`16A`), and remaining interactive states (`2C`, `3B`, `4B`, `4D`, `6B`, `7B`, `7D`–`7F`).
+- **Blockers:**
+  - Waiting for confirmation on the open questions in `docs/04-roles-and-decisions.md`.
+
 ## 2026-12-15
 - **Done:**
   - Added Round 2 Sign In (`4A`), Organizer Dashboard (`5A`), Create Event (`6A`), and Event Analytics (`8A`) web frames with desktop/mobile previews (`fce6a85`, `46cc5ae`, `e49ab26`, `894e801`).
