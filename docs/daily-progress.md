@@ -2,6 +2,21 @@
 
 Daily progress log with the newest day on top.
 
+## 2026-12-20
+- **Done:**
+  - Cropped browser chrome, scrollbars, and excess margins and added desktop/mobile preview PNGs for frames `2C`, `3B`, `4B`, and `4D` (`e64035b`).
+- **Plan for tomorrow:** Generate Admin Approvals (`14A`), Event Cancelled (`15A`, `15B`), `404` (`16A`), and remaining interactive/error states (`6B`, `7B`, `7D`–`7F`).
+- **Blockers:**
+  - Waiting for confirmation on the open questions in `docs/04-roles-and-decisions.md`.
+
+## 2026-12-19
+- **Done:**
+  - Unified the `EventPulse` pulse-line SVG logo across 15 Round 2 frames (`869e366`).
+  - Added Round 2 Booking Confirmed (`2C`), QR Pass Modal (`3B` with dataset-synced background cards), Register (`4B`), and Organizer Pending Approval (`4D`) frames (`cb62337`, `646bf89`, `715e0c1`, `95237f3`).
+- **Plan for tomorrow:** Capture and crop desktop/mobile preview screenshots for `2C`, `3B`, `4B`, and `4D`.
+- **Blockers:**
+  - Waiting for confirmation on the open questions in `docs/04-roles-and-decisions.md`.
+
 ## 2026-12-16
 - **Done:**
   - Added Round 2 My Events (`9A`), Payment Pending/Failed (`10A`, `10B`), and Cancel Booking Confirm/Refunded (`11A`, `11B`) frames with desktop and mobile previews (`72ffefb`, `9b0f9eb`, `e5e9479`, `ade7157`, `1db2d11`).
