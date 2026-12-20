@@ -1,0 +1,485 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Event — Default · EventPulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4338CA',
+        'primary-container': '#F2EFFF',
+        'on-primary-container': '#1D00A5',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'border': '#E2E8F0',
+        'border-strong': '#CBD5E1',
+        'success': '#12883E',
+        'success-text': '#005320',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#003914',
+        'success-border': '#86EFAC',
+        'warning': '#B36205',
+        'warning-action': '#B45309',
+        'on-warning-action': '#FFFFFF',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#6E3900',
+        'warning-border': '#FDE68A',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#690005',
+        'error-border': '#FECACA',
+        'disabled-surface': '#F1F5F9',
+        'disabled-text': '#64748B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'sidebar': '240px',
+      },
+      fontFamily: {
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'drawer-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Header (hidden on desktop) -->
+    <header class="lg:hidden sticky top-0 z-30 flex items-center justify-between bg-surface border-b border-border px-lg py-md">
+      <div class="flex items-center gap-md">
+        <button id="mobile-menu-open" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar-drawer" class="inline-flex items-center justify-center p-sm rounded bg-surface text-on-surface border border-border hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+        <div class="flex items-center gap-sm">
+          <div class="w-2xl h-2xl rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+          </div>
+          <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">EventPulse</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Drawer Backdrop -->
+    <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-on-background/40 lg:hidden" hidden></div>
+
+    <!-- Left Sidebar (240px on desktop, slide-over drawer on mobile) -->
+    <aside id="sidebar-drawer" aria-label="Organizer navigation" class="fixed inset-y-0 left-0 z-50 w-sidebar min-h-[1024px] bg-surface border-r border-border flex flex-col justify-between p-lg -translate-x-full lg:translate-x-0 lg:static lg:shrink-0 transition-transform duration-drawer-enter ease-drawer-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-xl">
+        <!-- Brand Logo -->
+        <div class="flex items-center justify-between px-sm pt-xs">
+          <div class="flex items-center gap-sm">
+            <div class="w-2xl h-2xl rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+            </div>
+            <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">EventPulse</span>
+          </div>
+          <button id="mobile-menu-close" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center p-xs rounded text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav aria-label="Primary">
+          <ul class="flex flex-col gap-xs">
+            <li>
+              <a href="#dashboard" class="flex items-center gap-md px-md py-sm rounded text-label-lg font-label text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+                <span data-design-text-token="label-lg">Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="#my-events" aria-current="page" class="flex items-center gap-md px-md py-sm rounded text-label-lg font-label bg-primary-container text-on-primary-container transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">event</span>
+                <span data-design-text-token="label-lg">My Events</span>
+              </a>
+            </li>
+            <li>
+              <a href="#create-event" class="flex items-center gap-md px-md py-sm rounded text-label-lg font-label text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_circle</span>
+                <span data-design-text-token="label-lg">Create Event</span>
+              </a>
+            </li>
+            <li>
+              <a href="#qr-check-in" class="flex items-center gap-md px-md py-sm rounded text-label-lg font-label text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">qr_code_scanner</span>
+                <span data-design-text-token="label-lg">QR Check-in</span>
+              </a>
+            </li>
+            <li>
+              <a href="#public-site" class="flex items-center gap-md px-md py-sm rounded text-label-lg font-label text-on-surface-muted hover:bg-surface-subtle hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">public</span>
+                <span data-design-text-token="label-lg">Public Site</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- Bottom Account Block -->
+      <div class="pt-lg border-t border-border">
+        <div class="flex items-center gap-md px-sm py-xs">
+          <div class="w-2xl h-2xl rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+            <span class="font-headline text-label-md" data-design-text-token="label-md">PL</span>
+          </div>
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">PulseLabs Events</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 px-lg py-xl lg:px-2xl lg:py-2xl">
+      <div class="max-w-4xl mx-auto flex flex-col gap-xl">
+
+        <!-- Page Title -->
+        <header>
+          <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Edit Event</h1>
+        </header>
+
+        <!-- Main Form -->
+        <form action="#" method="post" class="flex flex-col gap-xl" onsubmit="return false;">
+
+          <!-- Event Details Card -->
+          <section data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border rounded-lg p-xl">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+
+              <!-- Event Title -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-sm">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Event Title</span>
+                <input type="text" value="AI Systems Summit 2026" class="w-full rounded border border-border bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+              </label>
+
+              <!-- Category Dropdown -->
+              <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-sm">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Category</span>
+                <select class="w-full rounded border border-border bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+                  <option value="Conference" selected data-design-text-token="body-md">Conference</option>
+                  <option value="Workshop" data-design-text-token="body-md">Workshop</option>
+                  <option value="Tech" data-design-text-token="body-md">Tech</option>
+                  <option value="Music" data-design-text-token="body-md">Music</option>
+                  <option value="Sports" data-design-text-token="body-md">Sports</option>
+                </select>
+              </label>
+
+              <!-- Description -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-sm md:col-span-2">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Description</span>
+                <textarea rows="3" class="w-full rounded border border-border bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">AI Systems Summit 2026 is a one-day conference dedicated to the architecture, reliability, and deployment of modern AI systems.</textarea>
+              </label>
+
+              <!-- Venue Name -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-sm">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Venue Name</span>
+                <input type="text" value="KTPO Convention Center, Whitefield" class="w-full rounded border border-border bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+              </label>
+
+              <!-- City Dropdown -->
+              <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-sm">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">City</span>
+                <select class="w-full rounded border border-border bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+                  <option value="Bengaluru" selected data-design-text-token="body-md">Bengaluru</option>
+                  <option value="Mumbai" data-design-text-token="body-md">Mumbai</option>
+                  <option value="Hyderabad" data-design-text-token="body-md">Hyderabad</option>
+                  <option value="Pune" data-design-text-token="body-md">Pune</option>
+                </select>
+              </label>
+
+              <!-- Venue Map URL -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-sm md:col-span-2">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Venue Map URL</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-title-md text-on-surface-muted absolute left-md pointer-events-none" aria-hidden="true">link</span>
+                  <input type="url" value="https://maps.google.com/?q=KTPO+Convention+Center+Bengaluru" class="w-full rounded border border-border bg-surface pl-2xl pr-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+                </div>
+              </label>
+
+              <!-- Start -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-sm">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Start</span>
+                <input type="text" value="Sat, Dec 19, 2026 · 6:00 PM" class="w-full rounded border border-border bg-surface px-md py-sm text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+              </label>
+
+              <!-- End -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-sm">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">End</span>
+                <input type="text" value="Sat, Dec 19, 2026 · 10:00 PM" class="w-full rounded border border-border bg-surface px-md py-sm text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+              </label>
+
+              <!-- Booking Opens -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-sm">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Booking Opens</span>
+                <input type="text" value="Nov 15, 2026 · 9:00 AM" class="w-full rounded border border-border bg-surface px-md py-sm text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+              </label>
+
+              <!-- Booking Closes -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-sm">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Booking Closes</span>
+                <input type="text" value="Dec 19, 2026 · 10:00 PM" class="w-full rounded border border-border bg-surface px-md py-sm text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+              </label>
+
+              <!-- Total Capacity -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-sm">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Total Capacity</span>
+                <input type="number" value="100" class="w-full rounded border border-border bg-surface px-md py-sm text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+              </label>
+
+              <!-- Max Tickets per User -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-sm">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Max Tickets per User</span>
+                <input type="number" value="5" class="w-full rounded border border-border bg-surface px-md py-sm text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+              </label>
+
+              <!-- Refund Policy -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-sm md:col-span-2">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Refund Policy</span>
+                <input type="text" value="100% refund up to 24 hours before event start." class="w-full rounded border border-border bg-surface px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none transition-colors duration-state-change ease-state-change">
+              </label>
+
+              <!-- Banner Image Upload Dropzone -->
+              <div class="flex flex-col gap-sm md:col-span-2">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Banner Image</span>
+                <label class="flex flex-col sm:flex-row items-center gap-lg rounded border border-dashed border-border-strong bg-background p-lg cursor-pointer hover:border-primary transition-colors duration-state-change ease-state-change">
+                  <div class="w-24 h-16 rounded bg-gradient-to-br from-primary-container via-primary/20 to-surface-subtle border border-border shrink-0" aria-hidden="true"></div>
+                  <div class="flex items-center gap-sm text-on-surface-muted">
+                    <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">upload_file</span>
+                    <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Drag an image here or browse</span>
+                  </div>
+                  <input type="file" accept="image/*" class="sr-only">
+                </label>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- Ticket Tiers Card -->
+          <section data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-border rounded-lg p-xl flex flex-col gap-lg">
+            <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Ticket Tiers</h2>
+
+            <!-- Ticket Tiers Table -->
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded border border-border bg-surface">
+              <table class="w-full border-collapse text-left">
+                <thead class="bg-surface-subtle border-b border-border">
+                  <tr>
+                    <th scope="col" class="px-lg py-md">
+                      <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Name</span>
+                    </th>
+                    <th scope="col" class="px-lg py-md">
+                      <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Price</span>
+                    </th>
+                    <th scope="col" class="px-lg py-md">
+                      <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Capacity</span>
+                    </th>
+                    <th scope="col" class="px-lg py-md">
+                      <span class="font-label text-label-md text-on-surface-muted" data-design-text-token="label-md">Sold</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border">
+                  <tr>
+                    <td class="px-lg py-md">
+                      <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Early Bird</span>
+                    </td>
+                    <td class="px-lg py-md tabular-nums">
+                      <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">₹499</span>
+                    </td>
+                    <td class="px-lg py-md tabular-nums">
+                      <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">30</span>
+                    </td>
+                    <td class="px-lg py-md tabular-nums">
+                      <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">30 sold</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-lg py-md">
+                      <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">General Admission</span>
+                    </td>
+                    <td class="px-lg py-md tabular-nums">
+                      <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">₹799</span>
+                    </td>
+                    <td class="px-lg py-md tabular-nums">
+                      <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">50</span>
+                    </td>
+                    <td class="px-lg py-md tabular-nums">
+                      <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">32 sold</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-lg py-md">
+                      <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">VIP Pass</span>
+                    </td>
+                    <td class="px-lg py-md tabular-nums">
+                      <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">₹1,999</span>
+                    </td>
+                    <td class="px-lg py-md tabular-nums">
+                      <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">20</span>
+                    </td>
+                    <td class="px-lg py-md tabular-nums">
+                      <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">14 sold</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Allocation Meter & Discovery Price Note -->
+            <div class="flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-md">
+                <span class="font-label text-label-md text-success-text tabular-nums" data-design-text-token="label-md">Tier allocations: 100 / 100 capacity</span>
+              </div>
+              <div class="w-full h-sm rounded-full bg-success-container overflow-hidden" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Tier allocations">
+                <div class="h-full w-full bg-success rounded-full"></div>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted tabular-nums text-balance" data-design-text-token="body-sm">Discovery price: From ₹799 (cheapest tier with seats)</p>
+            </div>
+          </section>
+
+          <!-- Form Footer Buttons -->
+          <div class="flex flex-wrap items-center gap-md">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Save Changes</span>
+            </button>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-surface text-on-surface border border-border hover:bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Discard</span>
+            </button>
+          </div>
+
+        </form>
+
+        <!-- Danger Cards Below the Form -->
+        <div class="flex flex-col gap-lg">
+
+          <!-- 1) Amber Card: Cancel Event -->
+          <article data-component-id="card-action-amber" data-component-type="card" data-component-variant="action" class="bg-warning-container border border-warning-border rounded-lg p-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-lg">
+            <div class="flex flex-col gap-xs">
+              <h2 class="font-headline text-title-md text-on-warning-container" data-design-text-token="title-md">Cancel Event</h2>
+              <p class="font-body text-body-md text-on-warning-container" data-design-text-token="body-md">Cancelling notifies all attendees and automatically refunds paid bookings.</p>
+            </div>
+            <footer class="shrink-0">
+              <button data-component-id="button-warning" data-component-type="button" data-component-variant="warning" type="button" class="inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-warning-action text-on-warning-action hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-warning-action focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Cancel Event</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- 2) Red Card: Safe Delete Event -->
+          <article data-component-id="card-action-red" data-component-type="card" data-component-variant="action" class="bg-error-container border border-error-border rounded-lg p-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-lg">
+            <div class="flex flex-col gap-xs">
+              <h2 class="font-headline text-title-md text-on-error-container" data-design-text-token="title-md">Safe Delete Event</h2>
+              <div class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-title-md text-on-error-container shrink-0" aria-hidden="true">lock</span>
+                <p class="font-body text-body-md text-on-error-container" data-design-text-token="body-md">Deletion blocked: 76 tickets have already been booked for this event. Use Cancel Event instead.</p>
+              </div>
+            </div>
+            <footer class="shrink-0">
+              <button data-component-id="button-destructive-disabled" data-component-type="button" data-component-variant="destructive" type="button" disabled class="inline-flex items-center justify-center gap-sm px-lg py-md rounded bg-disabled-surface text-disabled-text border border-border cursor-not-allowed">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Delete Event</span>
+              </button>
+            </footer>
+          </article>
+
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var openBtn = document.getElementById('mobile-menu-open');
+      var closeBtn = document.getElementById('mobile-menu-close');
+      var drawer = document.getElementById('sidebar-drawer');
+      var backdrop = document.getElementById('sidebar-backdrop');
+
+      function openDrawer() {
+        if (!drawer || !backdrop || !openBtn) return;
+        drawer.classList.remove('-translate-x-full');
+        backdrop.hidden = false;
+        openBtn.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeDrawer() {
+        if (!drawer || !backdrop || !openBtn) return;
+        drawer.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+        openBtn.setAttribute('aria-expanded', 'false');
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeDrawer);
+    })();
+  </script>
+
+
+</body></html>
