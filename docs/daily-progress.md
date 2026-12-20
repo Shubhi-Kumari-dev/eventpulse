@@ -4,8 +4,11 @@ Daily progress log with the newest day on top.
 
 ## 2026-12-20
 - **Done:**
-  - Cropped browser chrome, scrollbars, and excess margins and added desktop/mobile preview PNGs for frames `2C`, `3B`, `4B`, and `4D` (`e64035b`).
-- **Plan for tomorrow:** Generate Admin Approvals (`14A`), Event Cancelled (`15A`, `15B`), `404` (`16A`), and remaining interactive/error states (`6B`, `7B`, `7D`–`7F`).
+  - Cropped and added desktop/mobile preview PNGs for frames `2C`, `3B`, `4B`, and `4D` (`e64035b`, `d9e3aa4`).
+  - Added Round 2 Edit Event (`6B`), Door Check-in manual entry (`7B`), and Scan Result `ALREADY USED` (`7D`), `INVALID` (`7E`), and `WRONG EVENT` (`7F`) mobile frames with cropped previews (`d76fc73`, `8e4de5a`, `7444aaf`, `118e813`, `ae0a8c9`).
+  - Added Admin Organizer Approvals (`14A`), Event Cancelled public & booking views (`15A`, `15B`), and `404` Not Found (`16A`) frames with previews (`362c12b`, `f05d51f`, `f13affc`, `c1b6b08`).
+  - Audited all 31 Round 2 folders and 58 preview PNGs for brand logo consistency, dataset alignment, and light-theme hygiene.
+- **Plan for tomorrow:** Generate remaining secondary loading, empty, error, and success states in `docs/02-stitch-prompts-v2.md` and update `docs/06-ui-review-tracker.md`.
 - **Blockers:**
   - Waiting for confirmation on the open questions in `docs/04-roles-and-decisions.md`.
 
