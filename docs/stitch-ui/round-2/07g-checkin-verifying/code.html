@@ -1,0 +1,204 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Door Check-in — Verifying | EventPulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4338CA',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#312E81',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0F172A',
+        'surface-subtle': '#F1F5F9',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'skeleton-base': '#F1F5F9',
+        'skeleton-highlight': '#E2E8F0',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'xs': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'skeleton-pulse': '1600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'skeleton-pulse': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'skeleton-pulse': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-spin {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col bg-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Check-in Header -->
+    <header class="border-b border-outline bg-surface-card px-gutter-md py-3.5">
+      <div class="flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Door Check-in</h1>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Arjun Verma · Gate 1</p>
+        </div>
+
+        <!-- Sound & Vibrate Toggle (On) -->
+        <div class="flex shrink-0 items-center gap-2">
+          <span id="sound-vibrate-label" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sound &amp; Vibrate</span>
+          <button id="sound-vibrate-toggle" type="button" role="switch" aria-checked="true" aria-labelledby="sound-vibrate-label" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full bg-primary p-0.5 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span class="pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-on-primary transition-transform duration-state-change ease-state-change"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex flex-1 flex-col gap-gutter-md px-gutter-md py-gutter-md">
+
+      <!-- Locked Event Field -->
+      <section aria-label="Active event">
+        <div class="flex items-center gap-2.5 rounded-md border border-outline bg-surface-card px-3.5 py-3">
+          <span class="material-symbols-outlined text-[18px] text-on-surface-variant shrink-0" aria-hidden="true">lock</span>
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">AI Systems Summit 2026 (Dec 19 · Live)</span>
+        </div>
+      </section>
+
+      <!-- Progress Card -->
+      <section aria-label="Check-in progress">
+        <div class="flex flex-col gap-2.5 rounded-md border border-outline bg-surface-card p-gutter-md">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-md text-on-surface tabular-nums" data-design-text-token="label-md">Checked In: 42 / 76 sold tickets (55.3%)</span>
+          </div>
+          <div role="progressbar" aria-valuenow="42" aria-valuemin="0" aria-valuemax="76" aria-label="Checked in tickets" class="h-2.5 w-full overflow-hidden rounded-full bg-surface-subtle">
+            <div class="h-full rounded-full bg-primary" style="width: 55.3%;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Two-Tab Switcher: Camera (active) and Enter Ticket ID -->
+      <div role="tablist" aria-label="Check-in mode" class="grid grid-cols-2 gap-1 rounded border border-outline bg-surface-subtle p-1">
+        <button type="button" role="tab" aria-selected="true" class="flex items-center justify-center gap-1.5 rounded-xs bg-surface-card py-2 font-label text-label-lg text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_camera</span>
+          <span data-design-text-token="label-lg">Camera</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="flex items-center justify-center gap-1.5 rounded-xs py-2 font-label text-label-lg text-on-surface-variant transition-colors duration-state-change ease-state-change hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">keyboard</span>
+          <span data-design-text-token="label-lg">Enter Ticket ID</span>
+        </button>
+      </div>
+
+      <!-- Scanner Card (Verifying State) -->
+      <section aria-label="Ticket scanner" aria-live="polite" aria-busy="true">
+        <div class="flex flex-col gap-gutter-md rounded-md border border-outline bg-surface-card p-gutter-md">
+
+          <!-- Square Camera Viewport with 4 Indigo Corner Brackets + Verifying Overlay -->
+          <div class="relative aspect-square w-full overflow-hidden rounded border border-outline bg-on-surface/10">
+            <!-- Simulated QR framing reticle behind overlay -->
+            <div class="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+              <div class="h-44 w-44 rounded border border-outline-strong bg-surface-card/40"></div>
+            </div>
+
+            <!-- Four Indigo Corner Brackets -->
+            <span class="pointer-events-none absolute top-4 left-4 h-8 w-8 rounded-tl border-t-4 border-l-4 border-primary" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute top-4 right-4 h-8 w-8 rounded-tr border-t-4 border-r-4 border-primary" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute bottom-4 left-4 h-8 w-8 rounded-bl border-b-4 border-l-4 border-primary" aria-hidden="true"></span>
+            <span class="pointer-events-none absolute bottom-4 right-4 h-8 w-8 rounded-br border-b-4 border-r-4 border-primary" aria-hidden="true"></span>
+
+            <!-- Translucent White/Slate Verifying Overlay -->
+            <div class="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-surface/90 px-6 text-center">
+              <!-- Crisp Indigo Spinning Loader Ring -->
+              <div aria-hidden="true" class="h-10 w-10 rounded-full border-4 border-primary-container border-t-primary animate-spin"></div>
+              <div class="flex flex-col gap-1">
+                <p class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Verifying ticket...</p>
+                <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Checking EP-SUM-7A40-01</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Disabled Stop Camera Button -->
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="secondary" type="button" disabled class="inline-flex w-full items-center justify-center gap-2 rounded border border-outline bg-surface-subtle px-4 py-2.5 text-on-surface-variant opacity-60 cursor-not-allowed">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">videocam_off</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Stop Camera</span>
+          </button>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+
+</body></html>
