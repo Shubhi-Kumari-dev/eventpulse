@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Error | EventPulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4338CA',
+        'primary-container': '#E2DFFF',
+        'on-primary-container': '#1D00A5',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'on-surface-muted': '#475569',
+        'border': '#E2E8F0',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#0F172A',
+        'error-text': '#B91C1C',
+        'error-border': '#FECACA',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'card': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'section-lg': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Guest Navbar -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-border">
+    <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+      <!-- Brand Logo -->
+      <a href="#discover" class="inline-flex items-center gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+        <span class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+        </span>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">EventPulse</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="#discover" class="inline-flex items-center py-1 text-on-surface-muted hover:text-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Discover Events</span>
+        </a>
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded px-4 py-2 transition-colors duration-state-change ease-state-change whitespace-nowrap">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary">Sign In / Register</span>
+        </button>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <div class="flex md:hidden">
+        <!-- COMPONENT: button-icon -->
+        <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface border border-border text-on-surface hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <nav id="mobile-nav-drawer" aria-label="Mobile Navigation" hidden class="md:hidden border-t border-border bg-surface px-gutter-lg py-gutter-lg flex flex-col gap-gutter-md">
+      <a href="#discover" class="inline-flex items-center py-2 text-on-surface font-label text-label-lg">
+        <span data-design-text-token="label-lg">Discover Events</span>
+      </a>
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded px-4 py-2.5 transition-colors duration-state-change ease-state-change">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary">Sign In / Register</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full px-gutter-lg md:px-gutter-xl py-section md:py-section-lg flex flex-col items-center justify-center gap-gutter-xl">
+
+    <!-- Centered Auth Card (max-width 448px = max-w-md) -->
+    <!-- COMPONENT: card-elevated -->
+    <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full max-w-md bg-surface border border-border rounded-card p-gutter-xl md:p-section flex flex-col gap-gutter-lg">
+      <!-- Tabs -->
+      <div role="tablist" aria-label="Authentication mode" class="grid grid-cols-2 border-b border-border">
+        <button type="button" role="tab" aria-selected="true" class="py-gutter-md border-b-2 border-primary text-primary font-label text-label-lg text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span data-design-text-token="label-lg">Sign In</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="py-gutter-md border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Create Account</span>
+        </button>
+      </div>
+
+      <!-- Heading -->
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+        Sign in to EventPulse
+      </h1>
+
+      <!-- Top Red Error Alert -->
+      <div id="signin-error-alert" role="alert" class="rounded border border-error-border bg-error-container px-gutter-lg py-gutter-md flex items-center gap-gutter-sm text-error-text">
+        <span class="material-symbols-outlined text-[18px] text-error shrink-0" aria-hidden="true">error_outline</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-error-text">Invalid email or password. Please try again.</span>
+      </div>
+
+      <!-- Form -->
+      <form class="flex flex-col gap-gutter-lg" novalidate>
+        <!-- Email Input -->
+        <!-- COMPONENT: input-field-text -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="email" class="flex flex-col gap-gutter-xs w-full">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Email address</span>
+          <input type="email" value="aarav.sharma@example.com" aria-invalid="true" aria-describedby="signin-error-alert" autocomplete="email" class="w-full rounded border-2 border-error bg-surface px-3.5 py-2.5 text-body-md text-on-surface focus:border-error focus:outline-none focus:ring-2 focus:ring-error/20 transition-colors duration-state-change ease-state-change">
+        </label>
+
+        <!-- Password Input -->
+        <div class="flex flex-col gap-gutter-xs w-full">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <label for="signin-password" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Password</label>
+            <a href="#forgot-password" class="font-label text-label-md text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+              <span data-design-text-token="label-md">Forgot password?</span>
+            </a>
+          </div>
+          <div class="relative flex items-center">
+            <input id="signin-password" type="password" value="••••••••••••" aria-invalid="true" aria-describedby="signin-error-alert" autocomplete="current-password" class="w-full rounded border-2 border-error bg-surface pl-3.5 pr-11 py-2.5 text-body-md text-on-surface focus:border-error focus:outline-none focus:ring-2 focus:ring-error/20 transition-colors duration-state-change ease-state-change">
+            <button id="toggle-password-visibility" type="button" aria-label="Show password" aria-pressed="false" class="absolute right-2 w-8 h-8 rounded inline-flex items-center justify-center text-on-surface-muted hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span id="password-eye-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded px-5 py-2.5 transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-primary">Sign In</span>
+        </button>
+      </form>
+
+      <!-- Footer Line -->
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-center">
+        New to EventPulse? <a href="#create-account" class="font-label text-label-md text-primary hover:text-primary-hover underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">Create an account</a>
+      </p>
+    </article>
+
+    <!-- Dashed Demo Box Below Card -->
+    <section aria-label="Demo access" class="w-full max-w-md border border-dashed border-border rounded-card bg-surface p-gutter-lg flex flex-col gap-gutter-md">
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted text-center">
+        Demo only — not available in production
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+        <button type="button" class="inline-flex items-center rounded-full border border-border bg-background hover:border-primary px-3 py-1.5 font-label text-label-sm text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-sm">Demo Attendee</span>
+        </button>
+        <button type="button" class="inline-flex items-center rounded-full border border-border bg-background hover:border-primary px-3 py-1.5 font-label text-label-sm text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-sm">Demo Organizer</span>
+        </button>
+        <button type="button" class="inline-flex items-center rounded-full border border-border bg-background hover:border-primary px-3 py-1.5 font-label text-label-sm text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-sm">Demo Admin</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var isHidden = drawer.hasAttribute('hidden');
+          if (isHidden) {
+            drawer.removeAttribute('hidden');
+            toggle.setAttribute('aria-expanded', 'true');
+          } else {
+            drawer.setAttribute('hidden', '');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      var pwdInput = document.getElementById('signin-password');
+      var pwdToggle = document.getElementById('toggle-password-visibility');
+      var pwdIcon = document.getElementById('password-eye-icon');
+      if (pwdInput && pwdToggle && pwdIcon) {
+        pwdToggle.addEventListener('click', function () {
+          var isPassword = pwdInput.getAttribute('type') === 'password';
+          pwdInput.setAttribute('type', isPassword ? 'text' : 'password');
+          pwdToggle.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+          pwdToggle.setAttribute('aria-pressed', isPassword ? 'true' : 'false');
+          pwdIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

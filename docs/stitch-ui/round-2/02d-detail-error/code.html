@@ -1,0 +1,331 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Detail &amp; Booking — Error | EventPulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4338CA',
+        'primary-container': '#E2DFFF',
+        'on-primary-container': '#1D00A5',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'on-surface-muted': '#475569',
+        'border': '#E2E8F0',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#0F172A',
+        'error-text': '#B91C1C',
+        'error-border': '#FECACA',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#166534',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'card': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'section-lg': '48px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Attendee Navbar -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-border">
+    <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+      <!-- Brand Logo -->
+      <a href="#discover" class="inline-flex items-center gap-gutter-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+        <span class="w-8 h-8 rounded bg-primary text-on-primary inline-flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+        </span>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">EventPulse</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="#discover" class="inline-flex items-center py-1 text-on-surface-muted hover:text-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Discover Events</span>
+        </a>
+        <a href="#my-bookings" class="inline-flex items-center py-1 text-on-surface-muted hover:text-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">My Bookings</span>
+        </a>
+        <div class="inline-flex items-center gap-gutter-sm pl-gutter-sm pr-gutter-md py-1.5 rounded-full bg-surface border border-border">
+          <span class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container inline-flex items-center justify-center font-label text-label-sm">
+            <span data-design-text-token="label-sm">AS</span>
+          </span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface whitespace-nowrap">Aarav Sharma</span>
+        </div>
+      </nav>
+
+      <!-- Mobile Hamburger Button -->
+      <div class="flex md:hidden">
+        <!-- COMPONENT: button-icon -->
+        <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface border border-border text-on-surface hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <nav id="mobile-nav-drawer" aria-label="Mobile Navigation" hidden class="md:hidden border-t border-border bg-surface px-gutter-lg py-gutter-lg flex flex-col gap-gutter-md">
+      <a href="#discover" class="inline-flex items-center py-2 text-on-surface font-label text-label-lg">
+        <span data-design-text-token="label-lg">Discover Events</span>
+      </a>
+      <a href="#my-bookings" class="inline-flex items-center py-2 text-on-surface font-label text-label-lg">
+        <span data-design-text-token="label-lg">My Bookings</span>
+      </a>
+      <div class="inline-flex items-center gap-gutter-sm pt-gutter-sm border-t border-border">
+        <span class="w-7 h-7 rounded-full bg-primary-container text-on-primary-container inline-flex items-center justify-center font-label text-label-sm">
+          <span data-design-text-token="label-sm">AS</span>
+        </span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Aarav Sharma</span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl pt-gutter-xl pb-24 md:pb-section-lg flex flex-col gap-gutter-xl">
+
+    <!-- Back Link & Gradient Banner -->
+    <div class="flex flex-col gap-gutter-lg">
+      <div>
+        <a href="#events" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">← Back to Events</span>
+        </a>
+      </div>
+
+      <div role="img" aria-label="AI Systems Summit 2026 event banner" class="w-full h-48 md:h-80 rounded-card border border-border bg-gradient-to-br from-on-surface via-primary-hover to-primary"></div>
+    </div>
+
+    <!-- Two-Column Layout (65% / 35% on desktop, stacked on mobile) -->
+    <div class="grid grid-cols-1 lg:grid-cols-[65fr_35fr] gap-gutter-xl items-start">
+
+      <!-- Left Column: Event Details -->
+      <div class="flex flex-col gap-gutter-xl">
+        <section class="bg-surface border border-border rounded-card p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="inline-flex items-center rounded-full bg-primary-container text-on-primary-container px-3 py-1 font-label text-label-sm">
+              <span data-design-text-token="label-sm">Conference</span>
+            </span>
+          </div>
+
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">
+            AI Systems Summit 2026
+          </h1>
+
+          <div class="flex flex-col gap-gutter-md text-body-md text-on-surface">
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-[20px] text-on-surface-muted shrink-0 mt-0.5" aria-hidden="true">calendar_today</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Sat, Dec 19, 2026 · 6:00–10:00 PM</span>
+            </div>
+
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-[20px] text-on-surface-muted shrink-0 mt-0.5" aria-hidden="true">location_on</span>
+              <div class="flex flex-wrap items-baseline gap-x-gutter-md gap-y-gutter-xs">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">KTPO Convention Center, Whitefield, Bengaluru</span>
+                <a href="#map" class="font-label text-label-md text-primary hover:text-primary-hover underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+                  <span data-design-text-token="label-md">View on Map</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-gutter-md border-t border-border flex flex-wrap items-center justify-between gap-gutter-md">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Organized by PulseLabs Events</span>
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm bg-surface border border-border text-on-surface hover:bg-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded px-4 py-2 transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">share</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Share</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="bg-surface border border-border rounded-card p-gutter-xl flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">About this event</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty max-w-prose">
+            AI Systems Summit 2026 is a one-day conference on designing, evaluating, and operating production AI systems. Join engineering teams in Bengaluru for technical sessions and architecture walkthroughs.
+          </p>
+        </section>
+      </div>
+
+      <!-- Right Column: Sticky Booking Card -->
+      <aside class="lg:sticky lg:top-24">
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-border rounded-card p-gutter-xl flex flex-col gap-gutter-lg">
+          <!-- Price & Seat Availability -->
+          <header class="flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">From ₹799</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted tabular-nums">24 of 100 seats remaining</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-border overflow-hidden" role="progressbar" aria-valuenow="76" aria-valuemin="0" aria-valuemax="100" aria-label="Seat availability">
+              <div class="h-full rounded-full bg-primary" style="width: 76%"></div>
+            </div>
+          </header>
+
+          <!-- Ticket Tiers -->
+          <div class="flex flex-col gap-gutter-sm" role="radiogroup" aria-label="Ticket tiers">
+            <!-- Early Bird (Disabled / Sold out) -->
+            <button type="button" disabled aria-disabled="true" class="w-full text-left rounded border border-border bg-background px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm opacity-75 cursor-not-allowed">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted tabular-nums">Early Bird — ₹499 — Sold out</span>
+            </button>
+
+            <!-- General Admission -->
+            <button type="button" role="radio" aria-checked="false" class="w-full text-left rounded border border-border bg-surface hover:border-on-surface-muted px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">General Admission — ₹799 — 18 left</span>
+            </button>
+
+            <!-- VIP Pass (Selected) -->
+            <button type="button" role="radio" aria-checked="true" class="w-full text-left rounded border-2 border-primary bg-primary-container/25 px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">VIP Pass — ₹1,999 — 6 left</span>
+            </button>
+          </div>
+
+          <!-- Per-person Ticket Limit Note -->
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">
+            You already have 2 tickets for this event. You can book up to 3 more (max 5 per person).
+          </p>
+
+          <!-- Quantity Stepper in Red Bordered Box + Inline Error Alert -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between rounded border-2 border-error bg-surface px-gutter-md py-gutter-sm">
+              <button type="button" aria-label="Decrease quantity" class="w-8 h-8 rounded border border-border bg-background text-on-surface hover:bg-surface inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+              </button>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums" aria-live="polite">7</span>
+              <button type="button" aria-label="Increase quantity" class="w-8 h-8 rounded border border-border bg-background text-on-surface hover:bg-surface inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              </button>
+            </div>
+
+            <!-- Inline Red Error Alert -->
+            <div role="alert" class="rounded border border-error-border bg-error-container px-gutter-md py-gutter-sm flex items-center gap-gutter-sm text-error-text">
+              <span class="material-symbols-outlined text-[18px] text-error shrink-0" aria-hidden="true">error_outline</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-error-text">Only 6 seats remain in VIP Pass</span>
+            </div>
+          </div>
+
+          <!-- Disabled Submit Button -->
+          <button data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" type="button" disabled class="w-full inline-flex items-center justify-center bg-border text-on-surface-muted rounded px-5 py-3 cursor-not-allowed">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted">Confirm &amp; Get QR Ticket</span>
+          </button>
+
+          <!-- Policy Lines -->
+          <footer class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-border">
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">
+              100% refund up to 24 hours before the event starts.
+            </p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">
+              Booking open until Dec 19, 10:00 PM.
+            </p>
+          </footer>
+        </article>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Mobile Bottom Tab Bar -->
+  <nav aria-label="Bottom Navigation" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-border h-16 grid grid-cols-3">
+    <a href="#discover" class="flex flex-col items-center justify-center gap-0.5 text-primary">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Discover</span>
+    </a>
+    <a href="#my-bookings" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-muted hover:text-on-surface">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">confirmation_number</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">My Bookings</span>
+    </a>
+    <a href="#account" class="flex flex-col items-center justify-center gap-0.5 text-on-surface-muted hover:text-on-surface">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Account</span>
+    </a>
+  </nav>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (!toggle || !drawer) return;
+      toggle.addEventListener('click', function () {
+        var isHidden = drawer.hasAttribute('hidden');
+        if (isHidden) {
+          drawer.removeAttribute('hidden');
+          toggle.setAttribute('aria-expanded', 'true');
+        } else {
+          drawer.setAttribute('hidden', '');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>
