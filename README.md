@@ -2,11 +2,11 @@
 
 > **Beram Pvt Ltd — Full-Stack Development Assignment (Round 2)**
 
-UI: Round 2 in progress
+UI: Round 2 Complete (`55` folders / `57` frames + `82` previews)
 
 ## Build Roadmap
-- [ ] **Step 1:** Research ([docs/01-market-research.md](docs/01-market-research.md)) *(pending 5-platform verification)*
-- [ ] **Step 2:** Stitch UI (Round 2 in progress)
+- [ ] **Step 1:** Research ([docs/01-market-research.md](docs/01-market-research.md)) *(pending Townscript access)*
+- [x] **Step 2:** Stitch UI ([docs/stitch-ui/round-2/](docs/stitch-ui/round-2/) — `55` folders / `57` frames + `82` previews)
 - [ ] **Step 3:** Backend Architecture
 - [ ] **Step 4:** Step-by-Step Build (`Auth → Event CRUD + 200+ Seed → Booking → QR Check-in → Dashboard → Deploy`)
 
@@ -24,5 +24,6 @@ UI: Round 2 in progress
 | [docs/daily-progress.md](docs/daily-progress.md) | Daily engineering progress log (newest day on top) |
 | [docs/stitch-ui/round-1/eventpulse_design_system.md](docs/stitch-ui/round-1/eventpulse_design_system.md) | EventPulse Stitch design tokens and typography specification |
 | [docs/stitch-ui/round-1/](docs/stitch-ui/round-1/) | Round 1 Stitch UI HTML exports (8 screens) |
+| [docs/stitch-ui/round-2/](docs/stitch-ui/round-2/) | Round 2 Stitch UI HTML exports & preview PNGs (`16` screens, `55` folders, `82` previews) |
 
 *(Setup instructions, environment variables, live demo link, demo credentials, and correctness documentation will be added during Step 4.)*

@@ -2,6 +2,14 @@
 
 Daily progress log with the newest day on top.
 
+## 2026-12-22
+- **Done:**
+  - Generated, verified, and committed all 24 remaining Round 2 Stitch UI states across 4 batches: error/validation (`d5e7efa`), success/toast (`7e66b57`), empty (`47ccabd`), and loading skeletons (`eae754d`).
+  - Completed full Round 2 UI audit across all `55` folders (`57` frames) and `82` preview PNGs; updated `docs/06-ui-review-tracker.md` and `README.md` to close out Step 2.
+- **Plan for tomorrow:** Start **Step 3: Backend Architecture** (DB schema, API contract, seat reservation & QR ticket verification design, and architecture diagrams).
+- **Blockers:**
+  - Waiting for confirmation on the open questions in `docs/04-roles-and-decisions.md`.
+
 ## 2026-12-20
 - **Done:**
   - Cropped and added desktop/mobile preview PNGs for frames `2C`, `3B`, `4B`, and `4D` (`e64035b`, `d9e3aa4`).
