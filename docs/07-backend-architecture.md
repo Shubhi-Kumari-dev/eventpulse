@@ -4,14 +4,17 @@ Status: **Draft for review**. Product rules come from `docs/04-roles-and-decisio
 
 ## 1. Stack
 
+
+
+
 | Layer | Choice |
 | :--- | :--- |
 | App | Next.js App Router, TypeScript, Tailwind CSS (one repo; pin latest stable Next.js 15/16 release at scaffold time) |
 | Database | PostgreSQL (Neon or Supabase) |
 | ORM | Prisma (`@prisma/adapter-pg`, matching schema/client version verified at scaffold time) |
 | Validation | Zod on every request body and query |
-| Auth | Email and password, database sessions, `argon2id` |
-| Banner uploads | Object storage (Supabase Storage or Vercel Blob); PNG, JPG, or WebP, size-limited |
+| Auth | Email and password, database sessions, `argon2id` (mark `argon2` in `next.config.ts` `serverExternalPackages` for native `.node` compatibility) |
+| Banner uploads | Object storage (Supabase Storage or Vercel Blob); **PNG, JPG, or WebP only** (reject user-uploaded SVGs to prevent stored XSS; verify magic bytes, max 5 MB) |
 | QR | `qrcode` to render, camera scanner on the client, HMAC-SHA256 on the server |
 
 ## 2. System architecture
@@ -76,8 +79,9 @@ model User {
   phone           String?
   preferredCity   String?
   isDemo          Boolean    @default(false)
-  createdAt       DateTime   @default(now()) @db.Timestamptz(3)
+  createdAt       DateTime        @default(now()) @db.Timestamptz(3)
   sessions        Session[]
+  passwordResets  PasswordReset[]
   events          Event[]
   bookings        Booking[]
 }
@@ -97,6 +101,15 @@ model PasswordReset {
   userId    String
   expiresAt DateTime  @db.Timestamptz(3)
   usedAt    DateTime? @db.Timestamptz(3)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model RateLimit {
+  key     String   @id
+  count   Int
+  resetAt DateTime @db.Timestamptz(3)
 }
 
 model Event {
@@ -120,6 +133,7 @@ model Event {
   organizer         User         @relation(fields: [organizerId], references: [id])
   tiers             TicketTier[]
   bookings          Booking[]
+  tickets           Ticket[]
   doorAccess        DoorAccess[]
 
   @@index([status, startAt])
@@ -154,6 +168,7 @@ model Booking {
   cancelledBy    CancelledBy?
   totalInr       Int
   idempotencyKey String
+  requestHash    String        // SHA-256 of canonical {eventId, tierId, quantity}
   holdExpiresAt  DateTime?     @db.Timestamptz(3)
   createdAt      DateTime      @default(now()) @db.Timestamptz(3)
   event          Event         @relation(fields: [eventId], references: [id], onDelete: Restrict)
@@ -188,8 +203,10 @@ model Ticket {
   checkInMethod CheckInMethod?
   checkedInBy   String?        // user id or door access id
   booking       Booking        @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  event         Event          @relation(fields: [eventId], references: [id], onDelete: Restrict)
 
   @@index([eventId, checkedInAt])
+  @@index([bookingId])
 }
 
 model DoorAccess {
@@ -219,6 +236,8 @@ Add these by hand to the first migration, because the Prisma schema cannot expre
 ALTER TABLE "TicketTier" ADD CONSTRAINT tier_inventory_check
   CHECK ("sold" >= 0 AND "held" >= 0 AND "sold" + "held" <= "capacity");
 ALTER TABLE "Booking" ADD CONSTRAINT booking_qty_check CHECK ("quantity" > 0);
+ALTER TABLE "Session" ADD CONSTRAINT session_principal_check
+  CHECK (("userId" IS NOT NULL AND "doorAccessId" IS NULL) OR ("userId" IS NULL AND "doorAccessId" IS NOT NULL));
 ```
 
 ## 4. Booking and concurrency
@@ -266,7 +285,7 @@ sequenceDiagram
 ### 4.3 Create booking (one transaction)
 
 1. `SELECT pg_advisory_xact_lock(hashtext(userId || ':' || eventId))`. This stops two parallel requests from one user beating `maxTicketsPerUser`.
-2. If `(userId, idempotencyKey)` exists, return that booking.
+2. If `(userId, idempotencyKey)` exists, verify `requestHash` matches (`409` on parameter mismatch) and return that booking.
 3. Lock the event row `FOR SHARE`. Require `PUBLISHED` and `bookingOpenAt <= now <= bookingCloseAt`. Walk-in sales after `startAt` are allowed when the window says so.
 4. Sum the user's `PENDING` and `CONFIRMED` quantities for the event. Reject if the new total exceeds the limit.
 5. Run the atomic hold below on the chosen tier. Zero rows updated means sold out: roll back.
@@ -299,19 +318,21 @@ Call it before event detail reads, booking creation, and dashboard reads. A cron
 
 - Order is always **event, then booking, then tier**.
 - Confirm, cancel, and create lock the event `FOR SHARE`. Organizer cancellation and tier/capacity edits lock it `FOR UPDATE`, so no booking can slip in during a cancellation or capacity change (`SUM(TicketTier.capacity) <= Event.capacity`).
-- Confirm uses `WHERE status = 'PENDING' AND holdExpiresAt > now`, so repeated calls cannot issue duplicate tickets.
+- Confirm uses `WHERE status = 'PENDING' AND holdExpiresAt > now` inside a single transaction using the same captured `now`. If two parallel `/pay` calls race outside the transaction, any request whose atomic update updates `0` rows after `PaymentProvider` returns `SUCCESS` must call `refundPayment(providerRef)` (whether expired or already confirmed) so double charges cannot occur.
 - Retry the transaction up to 3 times on deadlock or serialization errors.
 
 ### 4.6 Cancellation and refunds
 
 | Case | Rule | Result |
 | :--- | :--- | :--- |
-| Attendee, free | `now < startAt` | `CANCELLED`, payment `CANCELLED` |
-| Attendee, paid | `startAt - now >= 24h` | `CANCELLED`, payment `REFUNDED`, 100% |
-| Any attendee cancel | No ticket in the booking is checked in | Tickets `VOID`, `sold` decreases |
-| Organizer cancels event | One transaction | Event and confirmed bookings `CANCELLED`; payment `PAID` to `REFUNDED`, `FREE` to `CANCELLED`; `PENDING` bookings `FAILED`; tickets `VOID`; outbox notices |
+| Attendee, `PENDING` (Screen 10A) | Explicit cancel before payment completes | `PENDING` to `FAILED`, payment `FAILED`, `held` decreases immediately |
+| Attendee, free (`CONFIRMED`) | `event.status = 'PUBLISHED'` and `now < startAt` | `CANCELLED`, payment `CANCELLED` |
+| Attendee, paid (`CONFIRMED`) | `event.status = 'PUBLISHED'` and `startAt - now >= 24h` | `CANCELLED`, payment `REFUNDED`, 100% |
+| Any attendee cancel (`CONFIRMED`) | No ticket in the booking is checked in (`checkedInAt IS NULL` on all tickets) | Tickets `VOID`, `sold` decreases |
+| Organizer cancels event | One transaction (`PUBLISHED` or `DRAFT` -> `CANCELLED`) | Event and confirmed bookings `CANCELLED`; payment `PAID` to `REFUNDED`, `FREE` to `CANCELLED`; `PENDING` bookings `FAILED`; tickets `VOID`; outbox notices |
+| Organizer unpublishes event | `event.status = 'PUBLISHED'` and 0 `PENDING`/`CONFIRMED` bookings | `PUBLISHED` to `DRAFT` (never unpublish `CANCELLED`) |
 
-Void tickets with `WHERE checkedInAt IS NULL` and roll back if the updated count is short. This closes the race between a cancel and a gate scan.
+Void tickets with `WHERE bookingId = $1 AND status = 'VALID' AND checkedInAt IS NULL` and roll back if `updatedCount !== booking.quantity`. This closes the race between a cancel and a gate scan.
 
 ## 5. Payment provider
 
@@ -360,7 +381,7 @@ WHERE "code" = $4 AND "eventId" = $5
   AND "status" = 'VALID' AND "checkedInAt" IS NULL;
 ```
 
-Window: `startAt - 2h <= now <= endAt`, restricted to the event day in `Asia/Kolkata`. Store UTC, display IST.
+Window: `event.status === 'PUBLISHED'` and `startAt - 2h <= now <= endAt`, restricted to the event day in `Asia/Kolkata` (`DRAFT` and `CANCELLED` events reject check-in and door-code login). Store UTC, display IST.
 
 ## 7. API contract
 
@@ -383,14 +404,16 @@ Success: `{ "data": ... }`. Error: `{ "error": { "code": "SOLD_OUT", "message": 
 | `GET`, `PATCH /me`; `POST /me/password` | Signed in | Profile, change password |
 | `POST /organizer/uploads` | Approved organizer | Banner image |
 | `GET /events`, `/events/{id}` | Public | Published only, with search and filters |
-| `POST /bookings` | Attendee | `{eventId, tierId, quantity}` plus `Idempotency-Key` header |
-| `POST /bookings/{id}/pay`, `/cancel` | Owner | Pay or cancel |
+| `POST /bookings` | Attendee or Organizer (not Admin / Door Staff) | `{eventId, tierId, quantity}` plus `Idempotency-Key` header |
+| `POST /bookings/{id}/pay`, `/cancel` | Owner | Pay or cancel (`CONFIRMED` or `PENDING`) |
 | `GET /bookings`, `/bookings/{id}` | Owner | Bookings and QR passes |
+| `GET /organizer/dashboard` | Approved organizer | Summary KPIs, sales breakdown, recent bookings |
 | `GET`, `POST /organizer/events` | Approved organizer | List, create |
 | `GET`, `PATCH`, `DELETE /organizer/events/{id}` | Owning organizer | Delete only with zero bookings |
 | `POST /organizer/events/{id}/publish`, `/unpublish`, `/cancel` | Owning organizer | Status changes |
 | `GET /organizer/events/{id}/analytics`, `/attendees`, `/export.csv` | Owning organizer | Dashboard data |
 | `POST /organizer/events/{id}/door-access` | Owning organizer | Issue code, shown once |
+| `DELETE /organizer/events/{id}/door-access/{accessId}` | Owning organizer | Revoke Door Staff code & active sessions |
 | `POST /organizer/tickets/{id}/resend` | Owning organizer | Outbox entry |
 | `POST /checkin` | Door staff or owning organizer | QR, Ticket ID, or search result |
 | `GET /checkin/search` | Door staff or owning organizer | Name, `Ready` / `Checked In` only |
@@ -399,9 +422,11 @@ Success: `{ "data": ... }`. Error: `{ "error": { "code": "SOLD_OUT", "message": 
 ## 8. Security
 
 - Session cookie: random token, `HttpOnly`, `Secure`, `SameSite=Lax`. Only its hash is stored.
+- Invalidate all `Session` rows for `userId` on `POST /auth/reset` and all other `Session` rows on `POST /me/password`.
+- Always resolve `user.role` and `user.orgStatus` from the current DB row joined via `Session` (approved organizers require `role === 'ORGANIZER' && orgStatus === 'APPROVED'`).
 - Check `Origin` on all state-changing requests.
-- Door sessions re-check expiry and revocation on every request and are locked to one event.
-- Rate limit login, door code, reset, and manual Ticket ID entry. Use a shared store (a database table is enough), not process memory.
+- Door sessions re-check `expiresAt > now`, `revokedAt IS NULL`, and `event.status === 'PUBLISHED'` on every request and are locked to one event.
+- Rate limit login, door code, reset, and manual Ticket ID entry using the shared PostgreSQL `RateLimit` table (atomic `INSERT ... ON CONFLICT DO UPDATE`), not process memory.
 - **Simulated reset links are an account takeover risk** if shown to whoever types an email. Show them only when `DEMO_MODE=true`, only for `isDemo` non-admin accounts.
 - `GATE-SUMMIT-01` is guessable. Seed it only in demo mode.
 - CSV export: prefix cells beginning with `=`, `+`, `-`, or `@` with `'`.
