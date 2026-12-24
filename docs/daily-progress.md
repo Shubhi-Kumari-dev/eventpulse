@@ -4,9 +4,10 @@ Daily progress log with the newest day on top.
 
 ## 2026-12-24
 - **Done:**
-  - Added the remaining Organizer Dashboard Error frame (`5D`: `05d-dashboard-error`, `64ae1dd`) and rendered trimmed `390px` `-mobile.png` previews for all `24` desktop-only Round 2 frames (`107` total previews across all `56` folders / `58` frames).
-  - Locked v1 defaults in `docs/04-roles-and-decisions.md` and synced `docs/02-stitch-prompts-v2.md`, `docs/01-market-research.md`, `docs/06-ui-review-tracker.md`, and `README.md`.
-- **Plan for tomorrow:** Start **Step 3: Backend Architecture** (DB schema, API contract, concurrency-safe seat holds & QR ticket verification, and Mermaid architecture diagrams).
+  - Added the remaining Organizer Dashboard Error frame (`5D`: `05d-dashboard-error`, `64ae1dd`) and `390px` `-mobile.png` previews for all `24` desktop-only Round 2 frames (`eda2a13`; `107` previews across `56` folders / `58` frames).
+  - Locked v1 defaults in `docs/04-roles-and-decisions.md` and synced `docs/02-stitch-prompts-v2.md`, `docs/01-market-research.md`, `docs/06-ui-review-tracker.md`, and `README.md` (`bfb048e`).
+  - Drafted and hardened **Step 3: Backend Architecture** in `docs/07-backend-architecture.md` covering Next.js + PostgreSQL + Prisma schema, atomic seat holds, QR HMAC verification, RBAC, and REST API contract (`f6c7dcf`, `b2293fc`).
+- **Plan for tomorrow:** Start **Step 4: Build** (Next.js scaffold, PostgreSQL/Prisma schema + migrations, and email/password + Door Staff Auth).
 - **Blockers:** None (v1 defaults locked; Townscript external research remains `to verify`).
 
 ## 2026-12-22
