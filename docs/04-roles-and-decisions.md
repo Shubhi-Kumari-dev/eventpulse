@@ -9,7 +9,7 @@ This document locks the user roles, business rules, copy standards, and Round 2 
 | Role | Access Method | Allowed Actions | Restricted Actions |
 | :--- | :--- | :--- | :--- |
 | **Guest** | Unauthenticated | Browse Event Discovery, search/filter/sort published events, view Event Detail | Cannot book tickets, view My Bookings, or access Organizer/Admin consoles |
-| **Attendee** | Email/password or Google login | Book tickets (up to per-event limit), view/download QR passes, cancel bookings per policy, view refunds, edit own profile | Cannot create events, scan tickets, or approve organizers |
+| **Attendee** | Email/password (Google OAuth deferred post-v1 per Section 5d) | Book tickets (up to per-event limit), view/download QR passes, cancel bookings per policy, view refunds, edit own profile | Cannot create events, scan tickets, or approve organizers |
 | **Organizer** | Register as Organizer + **Admin approval** | Create/edit/publish/unpublish own events, configure ticket tiers, cancel own events, safe-delete events with 0 bookings, view dashboard & analytics, export attendee CSV, manual check-in, resend tickets, issue event-scoped Door Staff access | Cannot access other organizers' events or approve organizers; cannot delete events that already have bookings |
 | **Admin** | Pre-seeded / privileged account | View pending organizer applications; **approve or reject organizers only** | Does not create events, book tickets, or scan passes |
 | **Door Staff** | Event-scoped access/code issued by an event's Organizer | Open Venue Check-in for that single assigned event, scan QR, enter Ticket ID, search attendees by name/email, and mark check-in | Cannot edit events, view revenue/analytics, export CSVs, or check in tickets for any other event |
@@ -79,14 +79,14 @@ This document locks the user roles, business rules, copy standards, and Round 2 
 
 ---
 
-## 5. Open Questions (Awaiting Confirmation)
+## 5. v1 Decisions Locked for Architecture & Build
 
-These items are **not yet decided** and are listed with proposed defaults pending confirmation before backend implementation and final UI updates:
+All 7 proposed defaults below are **decided and locked for v1** (aligned with the Round 2 Stitch UI and ready for Step 3 backend architecture):
 
-- **(a) Checkout seat hold & pending expiry:** *Proposed default:* 10-minute seat hold during checkout; `PENDING` bookings auto-expire to `FAILED` and release held seats after 10 minutes.
-- **(b) Refund policy editing:** *Proposed default:* Refund policy is shown as read-only platform text (`100% refund up to 24 hours before start` for paid events; `Free` events cancellable anytime before start), not editable per event in v1.
-- **(c) Email delivery in v1:** *Proposed default:* Emails (password reset links, resend ticket, cancellation notices) are simulated in v1 and shown in-app rather than sent via live SMTP.
-- **(d) Google OAuth login in v1:** *Proposed default:* No Google login in v1; email and password authentication only.
-- **(e) Door check-in active window:** *Proposed default:* Check-in is allowed only on event day, from 2 hours before `event.startAt` until `event.endAt`.
-- **(f) Door Staff access mechanism:** *Proposed default:* Event-scoped access code with an expiry timestamp issued by the event's Organizer.
-- **(g) Sold-out event action:** *Proposed default:* Plain `Sold Out` state with no `"Notify Me"` or waitlist signup in v1.
+- **(a) Checkout seat hold & pending expiry:** **Decided (v1):** 10-minute seat hold during checkout; `PENDING` bookings auto-expire to `FAILED` and release held seats after 10 minutes (`HOLD_MINUTES = 10`).
+- **(b) Refund policy editing:** **Decided (v1):** Refund policy is shown as read-only platform text (`100% refund up to 24 hours before start` for paid events; `Free` events cancellable anytime before start), not editable per event in v1.
+- **(c) Email delivery in v1:** **Decided (v1):** Emails (password reset links, resend ticket, cancellation notices) are simulated in v1 and shown in-app rather than sent via live SMTP.
+- **(d) Google OAuth login in v1:** **Decided (v1):** No Google login in v1; email and password authentication only.
+- **(e) Door check-in active window:** **Decided (v1):** Check-in is allowed only on event day, from 2 hours before `event.startAt` until `event.endAt`.
+- **(f) Door Staff access mechanism:** **Decided (v1):** Event-scoped access code with an expiry timestamp issued by the event's Organizer.
+- **(g) Sold-out event action:** **Decided (v1):** Plain `Sold Out` state with no `"Notify Me"` or waitlist signup in v1.

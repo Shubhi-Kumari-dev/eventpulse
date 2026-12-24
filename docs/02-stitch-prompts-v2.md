@@ -6,7 +6,7 @@
 > - **Single State per Frame:** Draw only ONE UI state per frame (`default`, `loading`, `empty`, `success`, or `error`).
 > - **Role-Based Navigation:** Hide `Organizer Console` from Guests/Attendees; show `Organizer Console` only to approved Organizers; show `Organizer Approvals` only to Admins; Door Staff sees only assigned `Door Check-in`.
 > - **Excluded Controls:** NO dark mode toggle, NO `Corporate Invoice`, NO `Revenue by Category` chart, NO Wishlist heart icon.
-> - **Images:** Use local relative paths (`/images/events/...`), never Stitch-hosted `lh3.googleusercontent.com` URLs.
+> - **Images:** Use local relative paths (`../images/events/*.svg`) or CSS gradients, never Stitch-hosted `lh3.googleusercontent.com` URLs.
 > - **Plain Copy:** Use **`Secure ticket`**, **`Your seats are reserved`**, **`Add to Calendar`**, and **`Enter Ticket ID`**.
 > - **Shared Dataset:** Every number, tier, price, date, and attendee status must match `data/sample-dataset.json` (reference time: `Dec 19, 2026 · 7:00 PM`).
 
@@ -17,13 +17,13 @@
 ### Frame 1A — Event Discovery (Default)
 ```text
 Create a responsive desktop and mobile screen "Event Discovery — Default" for EventPulse using the EventPulse light-mode design system (#F8FAFC surface, #FFFFFF cards, #4F46E5 indigo primary, #0F172A text, #475569 muted labels, no dark mode toggle).
-Role-based top navbar for a Guest/Attendee: EventPulse logo, "Discover Events" (active), "My Bookings", and "Sign In / Register" CTA (do NOT show "Organizer Console"). Include a mobile hamburger drawer button and bottom mobile tab bar (Discover, My Bookings, Account).
+Role-based top navbar for a signed-out Guest: EventPulse logo, "Discover Events" (active), and "Sign In / Register" CTA (do NOT show "My Bookings" or "Organizer Console"). On mobile show only a hamburger drawer button (no bottom tab bar).
 Hero section: "Discover events worth showing up for" with accessible search input ("Search by title or venue..."), Category dropdown ("All Categories"), City dropdown ("Bengaluru", "Mumbai", "Hyderabad", "Pune"), Date Range selector, and Sort dropdown ("Soonest Date").
 Active filter chips bar: "All Cities" · "4 upcoming events".
-Display a 3-column grid of the 4 PUBLISHED events from our shared dataset using local placeholder images (/images/events/*.jpg), NO wishlist heart buttons, and ₹ prices:
+Display a 3-column grid of the 4 PUBLISHED events from our shared dataset using local placeholder SVGs (../images/events/*.svg), NO wishlist heart buttons, and ₹ prices:
 1) "AI Systems Summit 2026" | Conference | Sat, Dec 19, 2026 · 6:00–10:00 PM | KTPO Convention Center, Bengaluru | From ₹799 | "24 spots left" (emerald)
 2) "Midnight Echoes: Indie Live" | Music | Sun, Dec 27, 2026 · 8:00–11:00 PM | AntiSocial, Mumbai | From ₹799 | "32 spots left" (emerald)
-3) "Design Systems Intensive" | Workshop | Sat, Jan 9, 2027 · 10:00 AM–4:00 PM | Indiranagar Social Studio, Bengaluru | From ₹1,299 | "Sold Out" (muted grayed card, "Sold Out · Notify Me" disabled/secondary state)
+3) "Design Systems Intensive" | Workshop | Sat, Jan 9, 2027 · 10:00 AM–4:00 PM | Indiranagar Social Studio, Bengaluru | From ₹1,299 | "Sold Out" (muted grayed card, disabled "Sold Out" button; no "Notify Me")
 4) "Marine Drive Sunrise 10K Run" | Sports | Sun, Jan 17, 2027 · 6:30–9:30 AM | Marine Drive Promenade, Mumbai | Free | "54 spots left" (emerald)
 (Do NOT show Draft "Cloud Native Architecture Bootcamp" or Cancelled "Pune Rooftop Acoustic Session" on public Discovery.)
 Bottom simple pagination bar: "Showing 1–4 of 4 published events", Previous, 1, Next.
@@ -55,7 +55,7 @@ Bottom simple pagination bar: "Showing 1–1 of 1 matching event", Previous, 1, 
 
 ---
 
-## Screen 2: Event Detail & Booking (4 Frames)
+## Screen 2: Event Detail & Booking (5 Frames)
 
 ### Frame 2A — Event Detail & Booking (Default)
 ```text
@@ -84,6 +84,11 @@ Show individual ticket preview tabs ("Ticket 1 of 2: EP-SUM-8F3A-01" and "Ticket
 ### Frame 2D — Event Detail & Booking (Error)
 ```text
 Create a separate frame "Event Detail & Booking — Error" showing the sticky booking card with a crisp inline rose/red error alert (#FEF2F2 / #DC2626): "Only 6 seats remain in VIP Pass" or "Maximum 5 tickets allowed per user for this event", with disabled Confirm button until quantity is adjusted.
+```
+
+### Frame 2E — Event Detail (Guest)
+```text
+Create a separate frame "Event Detail — Guest" for "AI Systems Summit 2026" (KTPO Convention Center, Whitefield, Bengaluru · PulseLabs Events) identical to 2A except: signed-out Guest navbar (EventPulse logo, "Discover Events", "Sign In / Register"; no "My Bookings"; mobile hamburger only), sticky booking card shows "From ₹799", "24 of 100 seats remaining", read-only tiers (Early Bird ₹499 Sold Out, General Admission ₹799 18 left, VIP Pass ₹1,999 6 left), no quantity stepper or payment selector, primary CTA "Sign In to Book", and helper "Sign in to choose tickets. You can return to this event after signing in."
 ```
 
 ---
@@ -126,19 +131,19 @@ Create a separate frame "My Bookings — Empty" with tabs "Upcoming (0)" and "Pa
 Create a centered light-mode screen "Sign In — Default" for EventPulse (no dark mode toggle). Clean white card on #F8FAFC canvas.
 Toggle tabs: "Sign In" (active) and "Create Account".
 Inputs with explicit labels: "Email Address" and "Password" with an eye show/hide password toggle icon. Link below password: "Forgot Password?".
-Primary indigo button: "Sign In". Secondary button: "Continue with Google".
-At the bottom, inside a dashed border box labeled "Demo Only — Disabled in Production", show quick-fill pills: "Demo Attendee", "Demo Organizer (Approved)", "Demo Admin".
+Primary indigo button: "Sign In" (no Google login in v1).
+At the bottom, inside a dashed border box labeled "Demo only — not available in production", show quick-fill pills: "Demo Attendee", "Demo Organizer", "Demo Admin".
 ```
 
 ### Frame 4B — Register (Default with Role Approval Notice)
 ```text
 Create a separate frame "Register — Default" with "Create Account" tab active.
-Inputs with visible labels: "Full Name", "Email Address", "Password" (with eye show/hide toggle).
+Inputs with visible labels: "Full Name", "Email address", "Password" (with eye show/hide toggle).
 Role selector card pair:
 1) "Attendee" — "Discover events, book tickets, and access QR passes immediately."
 2) "Organizer" — "Create events and manage door check-in. Requires Admin approval before publishing."
 Notice banner when Organizer is selected: amber info box "New organizer accounts start in Pending Approval status until verified by an Admin."
-Primary button: "Create Account", plus "Continue with Google".
+Primary button: "Create Account" (no Google login in v1).
 ```
 
 ### Frame 4C — Sign In / Register (Error)
@@ -199,7 +204,7 @@ Form fields in a clean 2-column grid with explicit labels:
 - Booking Open Date & Time, Booking Close Date & Time (helper: "Set to event end time to allow walk-in sales")
 - Total Capacity (numeric), Max Tickets per User (default 5), Refund Policy text input
 - Banner Image Upload dropzone (file upload preview using local asset, NOT an external URL text field)
-Below, "Ticket Tiers" builder (Early Bird, General Admission, VIP) with Name, Price (₹), Tier Capacity — do NOT include a separate "Base Price" field, show derived note "Discovery price: From ₹499 (cheapest tier with remaining seats)" and live validation meter "Tier allocations: 100 / 100 capacity".
+Below, "Ticket Tiers" builder pre-filled with the sample Draft event ("Cloud Native Architecture Bootcamp", T-Hub Phase 2, Madhapur, Hyderabad, Standard Pass ₹999, capacity 80) — do NOT include a separate "Base Price" field, show derived note "Discovery price: From ₹999 (cheapest tier with seats)" and live validation meter "Tier allocations: 80 / 80 capacity".
 Footer actions: "Save as Draft" secondary button and "Publish Event" primary indigo button.
 ```
 

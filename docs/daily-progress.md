@@ -2,6 +2,13 @@
 
 Daily progress log with the newest day on top.
 
+## 2026-12-24
+- **Done:**
+  - Added the remaining Organizer Dashboard Error frame (`5D`: `05d-dashboard-error`, `64ae1dd`) and rendered trimmed `390px` `-mobile.png` previews for all `24` desktop-only Round 2 frames (`107` total previews across all `56` folders / `58` frames).
+  - Locked v1 defaults in `docs/04-roles-and-decisions.md` and synced `docs/02-stitch-prompts-v2.md`, `docs/01-market-research.md`, `docs/06-ui-review-tracker.md`, and `README.md`.
+- **Plan for tomorrow:** Start **Step 3: Backend Architecture** (DB schema, API contract, concurrency-safe seat holds & QR ticket verification, and Mermaid architecture diagrams).
+- **Blockers:** None (v1 defaults locked; Townscript external research remains `to verify`).
+
 ## 2026-12-22
 - **Done:**
   - Generated, verified, and committed all 24 remaining Round 2 Stitch UI states across 4 batches: error/validation (`d5e7efa`), success/toast (`7e66b57`), empty (`47ccabd`), and loading skeletons (`eae754d`).

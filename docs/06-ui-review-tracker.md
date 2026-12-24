@@ -1,6 +1,6 @@
-# EventPulse — Round 1 UI Review Tracker
+# EventPulse — Round 1 → Round 2 UI Review Tracker
 
-Tracks all action items from the Round 1 UI review. All Round 2 Stitch UI frames (`55` folders + `1C`/`1E` = `57` frames, `82` preview PNGs) are now verified on disk under `docs/stitch-ui/round-2/`.
+Tracks all action items from the Round 1 UI review. All Round 2 Stitch UI frames (`56` folders + `1C`/`1E` = `58` frames, `107` preview PNGs covering desktop and mobile) are now verified on disk under `docs/stitch-ui/round-2/`.
 
 ---
 
@@ -20,7 +20,7 @@ Tracks all action items from the Round 1 UI review. All Round 2 Stitch UI frames
 | Item | Status | Notes |
 | :--- | :--- | :--- |
 | Use one consistent shared sample dataset across every screen | Done | Verified across all `55` Round 2 folders in [docs/stitch-ui/round-2/](stitch-ui/round-2/) matching [docs/05-shared-dataset.md](05-shared-dataset.md) and [data/sample-dataset.json](../data/sample-dataset.json) |
-| Separate each UI state into its own frame (`default`, `loading`, `empty`, `success`, `error`) | Done | Dedicated frames created for `default`, `loading` (`1B`, `2B`, `3C`, `5B`, `7G`, `8B`, `9B`, `14B`), `empty` (`1C`, `3D`, `5C`, `8C`, `9C`, `14C`), `success`/`toast` (`2C`, `6D`, `8D`, `11B`, `12C`, `13B`, `14D`), and `error`/`blocked` (`1D`, `2D`, `4C`, `6C`, `7D`–`7F`, `10B`, `11C`, `13C`) |
+| Separate each UI state into its own frame (`default`, `loading`, `empty`, `success`, `error`) | Done | Dedicated frames created for `default`, `loading` (`1B`, `2B`, `3C`, `5B`, `7G`, `8B`, `9B`, `14B`), `empty` (`1C`, `3D`, `5C`, `8C`, `9C`, `14C`), `success`/`toast` (`2C`, `6D`, `8D`, `11B`, `12C`, `13B`, `14D`), and `error`/`blocked` (`1D`, `2D`, `4C`, `5D`, `6C`, `7D`–`7F`, `10B`, `11C`, `13C`) |
 | Replace technical jargon with plain user-facing copy (`Secure ticket`, `Your seats are reserved`, `Add to Calendar`, `Enter Ticket ID`) | Done | Plain copy applied across Round 2; zero `HMAC`, `Concurrency`, `Payload`, `Tamper`, or `Corporate Invoice` occurrences |
 | Remove the dark mode toggle from all navigation bars | Done | Light mode only (`#F8FAFC` / `#FFFFFF` / `#4F46E5`); zero `dark_mode` toggles in Round 2 |
 | Make navigation role-based (hide organizer links from guests and attendees) | Done | Separate Guest, Attendee, Organizer, Admin, and Door Staff navigation bars verified across all Round 2 screens |
@@ -43,7 +43,7 @@ Tracks all action items from the Round 1 UI review. All Round 2 Stitch UI frames
 
 | Item | Status | Notes |
 | :--- | :--- | :--- |
-| Move Booking Confirmed into its own success screen/modal frame | Done | Separated into `2C` ([02c-booking-confirmed](stitch-ui/round-2/02c-booking-confirmed/code.html)); `2A`/`2E`/`2B`/`2D` handle detail, guest, loading, and error states |
+| Move Booking Confirmed into its own success screen/modal frame | Done | Separated into `2C` ([02c-booking-confirmed](stitch-ui/round-2/02c-booking-confirmed/code.html)); `2A`, `2E` (`02-detail-guest`), `2B`, and `2D` handle detail, guest, loading, and error states |
 | Display remaining seat counts per ticket tier | Done | Shows Early Bird `Sold out`, General Admission `18 left`, VIP Pass `6 left` (`02-detail-attendee`, `02-detail-guest`, `02d-detail-error`) |
 | Update ticket price label to `"From ₹799"` (cheapest tier with remaining seats) | Done | Updated across `01-discovery-guest`, `02-detail-attendee`, `02-detail-guest`, and `02d-detail-error` |
 | Remove the internal `"Published"` status badge from the public detail view | Done | Verified absent across all public detail frames |
@@ -71,7 +71,7 @@ Tracks all action items from the Round 1 UI review. All Round 2 Stitch UI frames
 | Item | Status | Notes |
 | :--- | :--- | :--- |
 | Disable the Check-in action for `Draft` and `Cancelled` events | Done | Disabled with tooltip in `05-dashboard` and `09-my-events` (`Draft` Bootcamp and `Cancelled` Acoustic Session) |
-| Replace `"Revenue by Category"` chart with a per-event sales breakdown | Done | `05-dashboard` shows `"Per-Event Ticket Sales & Revenue"` across the 4 published events (`05b`/`05c` handle loading/empty) |
+| Replace `"Revenue by Category"` chart with a per-event sales breakdown | Done | `05-dashboard` shows `"Per-Event Ticket Sales & Revenue"` across the 4 published events (`05b`/`05c`/`05d` handle loading/empty/error) |
 | Update dashboard KPIs and tables to match shared dataset (`6` events, `400` tickets, `₹2,58,946`, `55.3%` live event rate) | Done | Verified in `05-dashboard` matching `organizerSummary` |
 
 ### 6. Create / Edit Event
@@ -104,7 +104,7 @@ Tracks all action items from the Round 1 UI review. All Round 2 Stitch UI frames
 | Add per-tier ticket sales breakdown and event-day check-ins over time chart | Done | Included in `08-analytics` and `08d-analytics-toast` (`6:00–7:00 PM` in 15-min buckets, total `42`) |
 | Add per-row actions for manual check-in and resend ticket | Done | `Manual Check In` and `Resend Ticket` per row in `08-analytics` and `08d-analytics-toast` |
 | Support `Refunded` and `Cancelled` payment statuses in table and filters | Done | Includes `REFUNDED` (`Vikramaditya Rao`, `Void`) and Status filter dropdown (`All`, `Checked In`, `Ready`, `Refunded`, `Cancelled`) |
-| Add pagination controls for attendee lists | Done | `08-analytics` and `08d-analytics-toast` show `"Showing 1–6 of 6 sample records"` matching the 6 shared-dataset records (with `08b` loading and `08c` empty states) |
+| Add pagination controls for attendee lists | Done | `08-analytics` and `08d-analytics-toast` show `"Showing 1–6 of 6 sample records"` for the 6 shared-dataset records (with `08b` loading and `08c` empty states); multi-page pagination activates with the 200+ backend seed |
 
 ---
 

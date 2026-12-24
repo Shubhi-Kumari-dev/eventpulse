@@ -37,7 +37,7 @@ Count of the 5 comparison columns (`Discovery`, `Booking flow`, `Payments`, `Che
 - **BookMyShow:** **0** columns completely `to verify`, **2** partial (`Check-in` QR/mobile details, `Organizer tools` verification process).
 - **District:** **2** columns `to verify` (`Check-in`, `Organizer tools`), plus **1** partial (`Payments` methods behind `Pay now`, and `Payment summary` screenshot was from movie flow).
 - **Eventbrite:** **0** columns `to verify` (Discovery verified `2026-12-07`; Booking flow, Payments, Check-in, and Organizer tools verified via product screens and Help Center on `2026-12-08`).
-- **Luma:** **0** columns completely `to verify`, **1** partial (`Discovery` global Discover feed; `luma-calendar-discover.jpg` covers a single host's calendar page).
+- **Luma:** **0** columns completely `to verify`, **2** partial (`Discovery` global Discover feed — `luma-calendar-discover.jpg` covers a single host's calendar page; `What EventPulse borrows` — what `Require Approval` approves is not shown in `luma-create.png`).
 - **Townscript:** **5 of 5** columns `to verify` (site not accessible on `2026-12-07` and `2026-12-09`).
 
 ---
