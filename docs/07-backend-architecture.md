@@ -1,6 +1,6 @@
 # EventPulse: Backend Architecture (Step 3)
 
-Status: **Draft for review**. Product rules come from `docs/04-roles-and-decisions.md`. Data comes from `data/sample-dataset.json`.
+Status: **Complete (Locked)**. Product rules come from `docs/04-roles-and-decisions.md`. Data comes from `data/sample-dataset.json`.
 
 ## 1. Stack
 
@@ -604,11 +604,11 @@ Only `.env.example` (containing placeholder keys) is committed to Git; live secr
 - [ ] **Step 7: Deploy + README setup, demo credentials and a correctness note** — Vercel + PostgreSQL deployment, `.env.example`, and `README.md` with local setup, demo credentials, and a concise concurrency/correctness summary.
   *Done when:* The live URL runs on seeded data and a reviewer can reproduce the full setup locally from `README.md`.
 
-## 12. Assumptions to confirm
+## 12. Locked v1 assumptions
 
-1. Unpublish is allowed only when the event has no pending or confirmed bookings.
-2. Cancelled attendee seats return to sale.
-3. Safe delete is blocked by any booking record, including failed ones.
-4. Tier capacity cannot be edited below `sold + held`.
-5. Refund policy text is generated from the locked platform rule, not stored per event.
-6. "200+ seed" means 200 or more events.
+1. **Locked:** Unpublish is allowed only when the event has no pending or confirmed bookings.
+2. **Locked:** Cancelled attendee seats return to sale.
+3. **Locked:** Safe delete is blocked by any booking record, including failed ones (`onDelete: Restrict`). For events blocked only by failed/historical bookings, UI error copy should say `"has booking records"` rather than `"tickets booked"`.
+4. **Locked:** Tier capacity cannot be edited below `sold + held`.
+5. **Locked:** Refund policy text is generated from the locked platform rule, not stored per event (seed ignores the per-event `refundPolicy` string in the sample dataset).
+6. **Locked:** `"200+ seed"` means 200 or more events.

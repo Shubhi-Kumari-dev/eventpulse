@@ -7,7 +7,7 @@ UI: Round 2 Complete (`58` folders / `60` frames + `110` previews)
 ## Build Roadmap
 - [ ] **Step 1:** Research ([docs/01-market-research.md](docs/01-market-research.md)) *(pending Townscript access)*
 - [x] **Step 2:** Stitch UI ([docs/stitch-ui/round-2/](docs/stitch-ui/round-2/) — `58` folders / `60` frames + `110` previews)
-- [ ] **Step 3:** Backend Architecture ([docs/07-backend-architecture.md](docs/07-backend-architecture.md)) *(Draft for review)*
+- [x] **Step 3:** Backend Architecture ([docs/07-backend-architecture.md](docs/07-backend-architecture.md))
 - [ ] **Step 4:** Step-by-Step Build (`Auth → Event CRUD + 200+ Seed → Booking → QR Check-in → Dashboard → Deploy`)
 
 ## Documentation Index
