@@ -62,6 +62,7 @@ enum OrgStatus     { PENDING_APPROVAL APPROVED REJECTED }
 enum EventStatus   { DRAFT PUBLISHED CANCELLED }
 enum BookingStatus { PENDING CONFIRMED FAILED CANCELLED }
 enum PaymentStatus { FREE PENDING PAID FAILED REFUNDED CANCELLED }
+enum PaymentOutcome { SUCCESS PENDING FAILED REFUNDED }
 enum CancelledBy   { ATTENDEE ORGANIZER }
 enum TicketStatus  { VALID VOID }
 enum CheckInMethod { QR TICKET_ID SEARCH }
@@ -151,6 +152,7 @@ model TicketTier {
   held     Int       @default(0) // PENDING seats
   event    Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
   bookings Booking[]
+  tickets  Ticket[]
 
   @@unique([eventId, name])
 }
@@ -183,13 +185,13 @@ model Booking {
 }
 
 model Payment {
-  id          String   @id @default(cuid())
+  id          String         @id @default(cuid())
   bookingId   String
-  providerRef String   @unique
+  providerRef String         @unique
   amountInr   Int
-  outcome     String   // SUCCESS | PENDING | FAILED | REFUNDED
-  createdAt   DateTime @default(now()) @db.Timestamptz(3)
-  booking     Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  outcome     PaymentOutcome
+  createdAt   DateTime       @default(now()) @db.Timestamptz(3)
+  booking     Booking        @relation(fields: [bookingId], references: [id], onDelete: Cascade)
 }
 
 model Ticket {
@@ -204,6 +206,7 @@ model Ticket {
   checkedInBy   String?        // user id or door access id
   booking       Booking        @relation(fields: [bookingId], references: [id], onDelete: Cascade)
   event         Event          @relation(fields: [eventId], references: [id], onDelete: Restrict)
+  tier          TicketTier     @relation(fields: [tierId], references: [id], onDelete: Restrict)
 
   @@index([eventId, checkedInAt])
   @@index([bookingId])
@@ -238,6 +241,106 @@ ALTER TABLE "TicketTier" ADD CONSTRAINT tier_inventory_check
 ALTER TABLE "Booking" ADD CONSTRAINT booking_qty_check CHECK ("quantity" > 0);
 ALTER TABLE "Session" ADD CONSTRAINT session_principal_check
   CHECK (("userId" IS NOT NULL AND "doorAccessId" IS NULL) OR ("userId" IS NULL AND "doorAccessId" IS NOT NULL));
+```
+
+**`DoorAccess` usage notes:**
+- Created only by the owning organizer (`POST /api/organizer/events/{id}/door-access`). The plaintext access code is shown **once** on creation; only `codeHash` is persisted.
+- Locked to a single `eventId`. `expiresAt` must be strictly after `event.endAt`, and `revokedAt` invalidates the code and any linked `Session` rows immediately.
+- Seeded demo code `GATE-SUMMIT-01` (`expiresAt: 2026-12-19T23:59:00+05:30`) is created only when `DEMO_MODE=true`.
+
+### 3.1 Entity-relationship diagram
+
+```mermaid
+erDiagram
+  User ||--o{ Session : has
+  User ||--o{ PasswordReset : requests
+  User ||--o{ Event : organizes
+  User ||--o{ Booking : makes
+  Event ||--o{ TicketTier : defines
+  Event ||--o{ Booking : receives
+  Event ||--o{ Ticket : issues
+  Event ||--o{ DoorAccess : grants
+  DoorAccess ||--o{ Session : authenticates
+  TicketTier ||--o{ Booking : selected_for
+  TicketTier ||--o{ Ticket : issued_as
+  Booking ||--o{ Payment : tracks
+  Booking ||--o{ Ticket : generates
+
+  User {
+    string id PK
+    string email UK
+    Role role
+    OrgStatus orgStatus
+  }
+  Session {
+    string id PK
+    string tokenHash UK
+    string userId FK
+    string doorAccessId FK
+    datetime expiresAt
+  }
+  PasswordReset {
+    string tokenHash PK
+    string userId FK
+    datetime expiresAt
+  }
+  RateLimit {
+    string key PK
+    int count
+    datetime resetAt
+  }
+  Event {
+    string id PK
+    string organizerId FK
+    EventStatus status
+    int capacity
+    datetime startAt
+    datetime endAt
+  }
+  TicketTier {
+    string id PK
+    string eventId FK
+    int priceInr
+    int capacity
+    int sold
+    int held
+  }
+  Booking {
+    string id PK
+    string eventId FK
+    string userId FK
+    string tierId FK
+    BookingStatus status
+    PaymentStatus paymentStatus
+    int quantity
+  }
+  Payment {
+    string id PK
+    string bookingId FK
+    string providerRef UK
+    PaymentOutcome outcome
+  }
+  Ticket {
+    string id PK
+    string code UK
+    string bookingId FK
+    string eventId FK
+    string tierId FK
+    TicketStatus status
+  }
+  DoorAccess {
+    string id PK
+    string eventId FK
+    string codeHash UK
+    datetime expiresAt
+    datetime revokedAt
+  }
+  OutboxMessage {
+    string id PK
+    string toEmail
+    string type
+    datetime createdAt
+  }
 ```
 
 ## 4. Booking and concurrency
@@ -403,21 +506,31 @@ Success: `{ "data": ... }`. Error: `{ "error": { "code": "SOLD_OUT", "message": 
 | `POST /auth/door` | Public | Exchange door code for event session |
 | `GET`, `PATCH /me`; `POST /me/password` | Signed in | Profile, change password |
 | `POST /organizer/uploads` | Approved organizer | Banner image |
-| `GET /events`, `/events/{id}` | Public | Published only, with search and filters |
+| `GET /events` | Public | List `PUBLISHED` events only, with search, category/city/date filters, sort, and pagination |
+| `GET /events/{id}` | Public (optional session) | Returns `PUBLISHED` and `CANCELLED` events (`DRAFT` returns `404` for everyone except the owning organizer); includes per-tier `remaining` seats and, when signed in, `myActiveTicketCount` |
 | `POST /bookings` | Attendee or Organizer (not Admin / Door Staff) | `{eventId, tierId, quantity}` plus `Idempotency-Key` header |
 | `POST /bookings/{id}/pay`, `/cancel` | Owner | Pay or cancel (`CONFIRMED` or `PENDING`) |
 | `GET /bookings`, `/bookings/{id}` | Owner | Bookings and QR passes |
+| `GET /bookings/{id}/calendar.ics` | Owner | Download `.ics` calendar invite (`Add to Calendar`) |
 | `GET /organizer/dashboard` | Approved organizer | Summary KPIs, sales breakdown, recent bookings |
 | `GET`, `POST /organizer/events` | Approved organizer | List, create |
 | `GET`, `PATCH`, `DELETE /organizer/events/{id}` | Owning organizer | Delete only with zero bookings |
 | `POST /organizer/events/{id}/publish`, `/unpublish`, `/cancel` | Owning organizer | Status changes |
 | `GET /organizer/events/{id}/analytics`, `/attendees`, `/export.csv` | Owning organizer | Dashboard data |
+| `GET /organizer/events/{id}/door-access` | Owning organizer | List Door Staff access codes (`staffName`, `gate`, `expiresAt`, `revokedAt`), never returning the code itself |
 | `POST /organizer/events/{id}/door-access` | Owning organizer | Issue code, shown once |
 | `DELETE /organizer/events/{id}/door-access/{accessId}` | Owning organizer | Revoke Door Staff code & active sessions |
 | `POST /organizer/tickets/{id}/resend` | Owning organizer | Outbox entry |
+| `GET /checkin/summary?eventId=` | Door staff or owning organizer | Live check-in counter (`checkedIn`, `ticketsSold`, `ratePct`) |
 | `POST /checkin` | Door staff or owning organizer | QR, Ticket ID, or search result |
 | `GET /checkin/search` | Door staff or owning organizer | Name, `Ready` / `Checked In` only |
-| `GET /admin/organizers`, `POST /admin/organizers/{id}/decision` | Admin | Approve or reject |
+| `GET /admin/organizers` | Admin | Filterable list via `?status=PENDING_APPROVAL\|APPROVED\|REJECTED` |
+| `POST /admin/organizers/{id}/decision` | Admin | Approve or reject |
+
+## Display rules
+
+- **Venue formatting:** event cards display the substring before the first comma of `venue` plus `city` (e.g., `KTPO Convention Center, Bengaluru`), while event detail pages display the full `venue` plus `city` (e.g., `KTPO Convention Center, Whitefield, Bengaluru`).
+- **Check-in availability:** the UI enables the `Check-in` button only while `now` is inside the event-day check-in window (`PUBLISHED`, `startAt - 2h <= now <= endAt`, same day in `Asia/Kolkata`). Requests outside this window are rejected with `422 OUTSIDE_CHECKIN_WINDOW`.
 
 ## 8. Security
 
@@ -453,9 +566,43 @@ Success: `{ "data": ... }`. Error: `{ "error": { "code": "SOLD_OUT", "message": 
 
 Run these against real PostgreSQL, not a mock.
 
+## Environment variables
+
+Only `.env.example` (containing placeholder keys) is committed to Git; live secrets stay in `.env.local` and deployment settings.
+
+| Variable | Purpose |
+| :--- | :--- |
+| `DATABASE_URL` | Pooled PostgreSQL connection string used by Prisma Client at runtime |
+| `DIRECT_URL` | Direct non-pooled PostgreSQL connection string used by `prisma migrate` |
+| `TICKET_SECRET` | Minimum 32-byte random secret for HMAC-SHA256 signing and verification of QR ticket tokens |
+| `DEMO_MODE` | Enables demo quick-login pills, `GATE-SUMMIT-01` seed, and simulated password-reset links for non-admin `isDemo` users (`"true"` / `"false"`) |
+| `CLOCK_OFFSET_MS` | Optional millisecond offset read by `src/server/clock.ts` in demo mode so Dec 2026 seed holds and live check-ins stay active |
+| `STORAGE_PROVIDER` | Selects the banner upload backend (`"vercel-blob"` or `"supabase"`) |
+| `BLOB_READ_WRITE_TOKEN` | Read/write token when storing uploaded event banners in Vercel Blob |
+| `SUPABASE_URL` | Project API URL when storing uploaded event banners in Supabase Storage |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-only service role key used to write validated PNG/JPG/WebP banners to Supabase Storage |
+| `SESSION_COOKIE_NAME` | HTTP-only cookie key carrying the random session token (default `ep_session`) |
+| `SESSION_TTL_HOURS` | Default authenticated user session lifetime in hours (Door Staff sessions additionally cap at `DoorAccess.expiresAt`) |
+| `SEED_ADMIN_PASSWORD` | Initial password hashed with `argon2id` for the seeded Admin account |
+| `SEED_DEMO_PASSWORD` | Initial password hashed with `argon2id` for seeded demo Attendee and Organizer accounts |
+| `CRON_SECRET` | Optional bearer token authenticating scheduled calls that trigger `releaseExpiredHolds` housekeeping |
+
 ## 11. Build order
 
-Schema and migrations, auth, event CRUD, seed, booking, QR check-in, dashboard, deploy.
+- [ ] **Step 1: Scaffold + schema + migration + auth + role guards** — Next.js App Router scaffold, `prisma/schema.prisma`, first SQL migration with manual `CHECK` constraints, `argon2id` auth (`/signup`, `/login`, `/logout`, `/forgot`, `/reset`, `/auth/door`), DB `Session`, and `guards.ts`.
+  *Done when:* Migrations apply on PostgreSQL, users can sign up/sign in/reset passwords, pending vs approved organizer & role guards block unauthorized access, and Door Staff sessions are restricted to one published event.
+- [ ] **Step 2: Event CRUD + tiers + publish/cancel + discovery + detail** — Organizer event create/edit/publish/unpublish/cancel/safe-delete, banner upload validation, public `GET /events` (`PUBLISHED` only) and `GET /events/{id}` (`PUBLISHED`/`CANCELLED`, per-tier `remaining`, `myActiveTicketCount`).
+  *Done when:* Organizers can manage events and tiers end-to-end, and guests/attendees can search, filter, and inspect accurate tier seat availability.
+- [ ] **Step 3: Booking + payment simulation + tickets + My Bookings + QR** — `pg_advisory_xact_lock`, idempotency key, 10-minute seat holds, atomic `TicketTier` `UPDATE`, `releaseExpiredHolds`, simulated `PaymentProvider`, HMAC-signed `Ticket` generation, My Bookings, QR modal, `.ics` export, and attendee cancellation rules.
+  *Done when:* Attendees can complete or cancel `PENDING`/`PAID`/`FREE` bookings, view per-seat QR passes, download `.ics` invites, and receive automatic refunds when eligible.
+- [ ] **Step 4: Check-in + door access + organizer dashboard** — `POST /checkin`, `GET /checkin/search`, `GET /checkin/summary`, organizer door-access issue/list/revoke, dashboard KPIs and per-event breakdown, analytics & attendee list, CSV export, and ticket resend outbox.
+  *Done when:* Door Staff and organizers can check in tickets within `-2h..endAt`, manage revocable door codes, and read live dashboard/analytics numbers.
+- [ ] **Step 5: Seed + admin approvals + profile + reset** — Deterministic `prisma/seed.ts` matching `data/sample-dataset.json` (`400` sold, `INR 2,58,946` revenue across PulseLabs Events, plus `200+` events under a separate demo organizer), Admin approvals queue (`PENDING_APPROVAL`/`APPROVED`/`REJECTED`), Profile/Change Password, and reset/outbox flows.
+  *Done when:* Seed assertions pass on a clean database, Admins can approve/reject organizers, and password changes invalidate stale sessions.
+- [ ] **Step 6: Concurrency and boundary tests on real PostgreSQL** — Integration tests covering 50 parallel last-seat requests, parallel per-user limits, expiry vs `/pay` races, duplicate parallel QR scans, 24h refund and `-2h` check-in boundaries, and cross-organizer/cross-event isolation.
+  *Done when:* All concurrency and boundary tests pass deterministically against real PostgreSQL with zero skipped checks.
+- [ ] **Step 7: Deploy + README setup, demo credentials and a correctness note** — Vercel + PostgreSQL deployment, `.env.example`, and `README.md` with local setup, demo credentials, and a concise concurrency/correctness summary.
+  *Done when:* The live URL runs on seeded data and a reviewer can reproduce the full setup locally from `README.md`.
 
 ## 12. Assumptions to confirm
 

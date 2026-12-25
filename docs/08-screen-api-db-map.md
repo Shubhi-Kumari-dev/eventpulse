@@ -1,0 +1,72 @@
+# EventPulse — Screen to API to Database Map
+
+Maps every Round 2 UI frame in [docs/stitch-ui/round-2/](stitch-ui/round-2/) (`56` folders plus preview-only `1C` and `1E` = `58` rows) to the endpoints and Prisma tables defined in [docs/07-backend-architecture.md](07-backend-architecture.md).
+
+All API paths below are prefixed with `/api`. Role-aware navbar user details (`name`, `role`, `orgStatus`) come from `GET /api/me` or the Server Component reading `Session` + `User` (sign-out uses `POST /api/auth/logout`).
+
+| Frame id | Folder | API calls used | Tables read | Tables written | Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `1A` | `01-discovery-guest` | `GET /api/events` | `Event`, `TicketTier` | `—` | Lists `PUBLISHED` events with search, category/city/date filters, sort, and pagination |
+| `1B` | `01b-discovery-loading` | `GET /api/events` *(pending)* | `—` | `—` | Skeleton loading state while `GET /api/events` is in flight |
+| `1C` | `previews/01c-discovery-empty.png` *(preview-only)* | `GET /api/events` | `Event`, `TicketTier` | `—` | Empty filter/search result (`0` matching published events) |
+| `1D` | `01d-discovery-error` | `GET /api/events` *(failed)* | `—` | `—` | Error banner with `Retry` re-calling `GET /api/events` |
+| `1E` | `previews/01e-discovery-filtered.png` *(preview-only)* | `GET /api/events?category=Conference&city=Bengaluru` | `Event`, `TicketTier` | `—` | Filtered discovery view showing matching `PUBLISHED` events |
+| `2A` | `02-detail-attendee` | `GET /api/events/{id}`, `GET /api/me`, `POST /api/bookings`, `POST /api/bookings/{id}/pay` | `Event`, `TicketTier`, `User`, `Session`, `Booking` | `Booking`, `TicketTier`, `Payment`, `Ticket` | `GET /events/{id}` returns per-tier `remaining` & `myActiveTicketCount` after releasing expired holds; checkout sends `Idempotency-Key` |
+| `2B` | `02b-detail-loading` | `GET /api/events/{id}` *(pending)* | `—` | `—` | Skeleton loading state for event detail and tier card |
+| `2C` | `02c-booking-confirmed` | `GET /api/bookings/{id}`, `GET /api/bookings/{id}/calendar.ics`, `GET /api/me` | `Booking`, `Event`, `TicketTier`, `Ticket`, `Payment`, `User`, `Session` | `—` | Shows confirmed booking summary, per-seat QR passes, and `.ics` download |
+| `2D` | `02d-detail-error` | `GET /api/events/{id}`, `POST /api/bookings` *(409)* | `Event`, `TicketTier`, `Booking`, `User`, `Session` | `—` | Displays inline `409 SOLD_OUT` / `LIMIT_EXCEEDED` validation error |
+| `2E` | `02-detail-guest` | `GET /api/events/{id}` | `Event`, `TicketTier`, `User`, `Booking` | `—` | Public read-only detail (`PUBLISHED`/`CANCELLED`); CTA redirects to Sign In (`4A`) |
+| `3A` | `03-my-bookings` | `GET /api/bookings`, `GET /api/bookings/{id}/calendar.ics`, `GET /api/me` | `Booking`, `Event`, `TicketTier`, `Ticket`, `Payment`, `User`, `Session` | `—` | `Upcoming` / `Past` bookings list; `Cancel Booking` routes to `11A`; `View QR` opens `3B` |
+| `3B` | `03b-qr-pass-modal` | `GET /api/bookings`, `GET /api/bookings/{id}` | `Booking`, `Event`, `TicketTier`, `Ticket`, `User`, `Session` | `—` | Renders per-ticket QR codes via HMAC token; `Download QR Pass (PNG)` is generated client-side |
+| `3C` | `03c-my-bookings-loading` | `GET /api/bookings` *(pending)* | `—` | `—` | Skeleton loading state for bookings list |
+| `3D` | `03d-my-bookings-empty` | `GET /api/bookings` | `Booking`, `User`, `Session` | `—` | Empty state when attendee has zero bookings |
+| `4A` | `04-sign-in` | `POST /api/auth/login` | `User`, `RateLimit` | `Session`, `RateLimit` | Sets `HttpOnly` session cookie; demo login pills use seeded demo credentials when `DEMO_MODE=true` |
+| `4B` | `04b-register` | `POST /api/auth/signup` | `User` | `User`, `Session` | Creates Attendee (`ATTENDEE`) or pending Organizer (`ORGANIZER` + `PENDING_APPROVAL`) |
+| `4C` | `04c-sign-in-error` | `POST /api/auth/login` *(401/429)* | `User`, `RateLimit` | `RateLimit` | Inline invalid credentials or `RATE_LIMITED` error alert |
+| `4D` | `04d-pending-approval` | `GET /api/me`, `POST /api/auth/logout` | `User`, `Session` | `Session` *(on sign-out)* | Shown when `role = ORGANIZER` and `orgStatus = PENDING_APPROVAL` |
+| `5A` | `05-dashboard` | `GET /api/organizer/dashboard`, `POST /api/organizer/events/{id}/publish`, `/unpublish`, `/cancel`, `DELETE /api/organizer/events/{id}`, `GET /api/organizer/events/{id}/export.csv`, `GET /api/me` | `Event`, `TicketTier`, `Booking`, `Ticket`, `Payment`, `User`, `Session` | `Event`, `Booking`, `Ticket`, `TicketTier`, `Payment`, `OutboxMessage` | Releases expired holds first; `Check-in` is enabled only during the live event-day window (`-2h..endAt`) |
+| `5B` | `05b-dashboard-loading` | `GET /api/organizer/dashboard` *(pending)* | `—` | `—` | Skeleton loading state for KPIs, per-event bars, and tables |
+| `5C` | `05c-dashboard-empty` | `GET /api/organizer/dashboard` | `Event`, `User`, `Session` | `—` | Zeroed dashboard for newly approved organizer with `0` events |
+| `5D` | `05d-dashboard-error` | `GET /api/organizer/dashboard` *(failed)* | `User`, `Session` | `—` | Error banner with `Retry` re-calling `GET /api/organizer/dashboard` |
+| `6A` | `06-create-event` | `POST /api/organizer/uploads`, `POST /api/organizer/events`, `POST /api/organizer/events/{id}/publish`, `GET /api/me` | `User`, `Session` | `Event`, `TicketTier` | Banner stored in object storage; Refund Policy is a read-only platform rule; `Publish Event` creates then publishes |
+| `6B` | `06b-edit-event` | `GET /api/organizer/events/{id}`, `PATCH /api/organizer/events/{id}`, `POST /api/organizer/uploads`, `POST /api/organizer/events/{id}/cancel`, `DELETE /api/organizer/events/{id}`, `GET /api/me` | `Event`, `TicketTier`, `Booking`, `User`, `Session` | `Event`, `TicketTier`, `Booking`, `Ticket`, `Payment`, `OutboxMessage` | Locks event `FOR UPDATE` on capacity/cancel edits; Safe Delete disabled when bookings count `> 0` |
+| `6C` | `06c-edit-event-error` | `PATCH /api/organizer/events/{id}` *(400)* | `Event`, `TicketTier`, `Booking`, `User`, `Session` | `—` | Inline validation alert for tier capacity overflow or `endAt <= startAt` |
+| `6D` | `06d-edit-event-saved` | `GET /api/organizer/events/{id}`, `PATCH /api/organizer/events/{id}` | `Event`, `TicketTier`, `User`, `Session` | `Event`, `TicketTier` | Confirmation banner after saving/publishing updates |
+| `7A` | `07a-checkin-camera` | `GET /api/checkin/summary?eventId=`, `POST /api/checkin` | `DoorAccess`, `Session`, `Event`, `TicketTier`, `Ticket` | `Ticket` | Door Staff locked to `DoorAccess.eventId` (or owning organizer); camera scan submits QR token to `POST /api/checkin` |
+| `7B` | `07b-checkin-manual` | `GET /api/checkin/summary?eventId=`, `GET /api/checkin/search`, `POST /api/checkin` | `DoorAccess`, `Session`, `Event`, `Ticket`, `Booking`, `User`, `TicketTier`, `RateLimit` | `Ticket`, `RateLimit` | Manual Ticket ID entry and attendee search (`Ready` / `Checked In` only) |
+| `7C` | `07c-scan-valid` | `POST /api/checkin`, `GET /api/checkin/summary?eventId=` | `Ticket`, `TicketTier`, `Booking`, `User`, `Event`, `DoorAccess`, `Session` | `Ticket` | Full-screen emerald confirmation with updated checked-in count |
+| `7D` | `07d-scan-already-used` | `POST /api/checkin` *(409)* | `Ticket`, `TicketTier`, `Booking`, `User`, `Event`, `DoorAccess`, `Session` | `—` | Full-screen amber alert (`ALREADY_USED`) showing prior check-in time |
+| `7E` | `07e-scan-invalid` | `POST /api/checkin` *(404/400)* | `Ticket`, `RateLimit`, `Event`, `DoorAccess`, `Session` | `RateLimit` | Full-screen crimson alert (`NOT_FOUND` / invalid HMAC or voided/cancelled ticket) |
+| `7F` | `07f-scan-wrong-event` | `POST /api/checkin` *(409/403)* | `Ticket`, `Event`, `DoorAccess`, `Session` | `—` | Full-screen slate alert (`Wrong Event`) showing ticket's actual event name |
+| `7G` | `07g-checkin-verifying` | `POST /api/checkin` *(pending)* | `DoorAccess`, `Session`, `Event`, `Ticket` | `—` | Spinner overlay while `POST /api/checkin` request is in flight |
+| `8A` | `08-analytics` | `GET /api/organizer/events/{id}/analytics`, `GET /api/organizer/events/{id}/attendees`, `GET /api/organizer/events/{id}/export.csv`, `POST /api/checkin`, `POST /api/organizer/tickets/{id}/resend`, `GET /api/me` | `Event`, `TicketTier`, `Booking`, `Ticket`, `Payment`, `User`, `Session` | `Ticket`, `OutboxMessage` | Tier sales + 15-min check-in buckets + attendee table with search/filters/pagination |
+| `8B` | `08b-analytics-loading` | `GET /api/organizer/events/{id}/analytics`, `GET /api/organizer/events/{id}/attendees` *(pending)* | `—` | `—` | Skeleton placeholders for KPIs, charts, and attendee rows |
+| `8C` | `08c-analytics-empty` | `GET /api/organizer/events/{id}/analytics`, `GET /api/organizer/events/{id}/attendees` | `Event`, `TicketTier`, `Booking`, `Ticket`, `User`, `Session` | `—` | Empty state for an event with `0` bookings (`No attendees yet`) |
+| `8D` | `08d-analytics-toast` | `POST /api/organizer/tickets/{id}/resend`, `POST /api/checkin` | `Event`, `TicketTier`, `Booking`, `Ticket`, `User`, `Session` | `Ticket`, `OutboxMessage` | Confirmation toast after resending pass (`OutboxMessage`) or manual check-in |
+| `9A` | `09-my-events` | `GET /api/organizer/events`, `POST /api/organizer/events/{id}/publish`, `/unpublish`, `/cancel`, `DELETE /api/organizer/events/{id}`, `GET /api/me` | `Event`, `TicketTier`, `Booking`, `Ticket`, `Payment`, `User`, `Session` | `Event`, `Booking`, `Ticket`, `TicketTier`, `Payment`, `OutboxMessage` | Search + status filter tabs; `Check-in` enabled only on live event inside window |
+| `9B` | `09b-my-events-loading` | `GET /api/organizer/events` *(pending)* | `—` | `—` | Skeleton rows while organizer event inventory loads |
+| `9C` | `09c-my-events-empty` | `GET /api/organizer/events` | `Event`, `User`, `Session` | `—` | Empty list / empty filter result (`No events found in Drafts`) |
+| `10A` | `10a-payment-pending` | `GET /api/bookings/{id}`, `POST /api/bookings/{id}/pay`, `POST /api/bookings/{id}/cancel`, `GET /api/me` | `Booking`, `Event`, `TicketTier`, `Payment`, `User`, `Session` | `Booking`, `TicketTier`, `Payment`, `Ticket` | 10-minute seat hold; `Check Payment Status` polls/retries within hold, `Cancel & Return` releases `held` immediately |
+| `10B` | `10b-payment-failed` | `GET /api/bookings/{id}`, `GET /api/me` | `Booking`, `Event`, `TicketTier`, `Payment`, `User`, `Session` | `—` | Explains seats were released; `Try Payment Again` routes back to Event Detail (`2A`) for a fresh booking |
+| `11A` | `11a-cancel-confirm` | `GET /api/bookings/{id}`, `POST /api/bookings/{id}/cancel`, `GET /api/me` | `Booking`, `Event`, `TicketTier`, `Ticket`, `User`, `Session` | `Booking`, `Ticket`, `TicketTier`, `Payment` | Confirms self-cancellation (`>= 24h` paid or `< startAt` free), voids tickets, refunds/returns seats |
+| `11B` | `11b-cancel-refunded` | `GET /api/bookings/{id}`, `GET /api/me` | `Booking`, `Event`, `TicketTier`, `Ticket`, `Payment`, `User`, `Session` | `—` | Displays `CANCELLED` + `REFUNDED` status after `POST /api/bookings/{id}/cancel` |
+| `11C` | `11c-cancel-blocked` | `GET /api/bookings/{id}`, `POST /api/bookings/{id}/cancel` *(409)* | `Booking`, `Event`, `Ticket`, `User`, `Session` | `—` | Displays `409 NOT_CANCELLABLE` message when paid event is within 24 hours of start |
+| `12A` | `12a-forgot-password` | `POST /api/auth/forgot` | `User`, `RateLimit` | `PasswordReset`, `OutboxMessage`, `RateLimit` | Creates reset token; simulated reset link shown only when `DEMO_MODE=true` for non-admin `isDemo` users |
+| `12B` | `12b-reset-password` | `POST /api/auth/reset` | `PasswordReset`, `User`, `RateLimit` | `User`, `PasswordReset`, `Session`, `RateLimit` | Sets new `argon2id` password, marks token `usedAt`, invalidates all `Session` rows for `userId` |
+| `12C` | `12c-reset-success` | `POST /api/auth/reset` *(completed or 400 expired)* | `PasswordReset` | `—` | Confirmation state (`Sign In Now`) plus reference state for expired/invalid reset token |
+| `13A` | `13-profile` | `GET /api/me`, `PATCH /api/me`, `POST /api/me/password`, `POST /api/auth/logout` | `User`, `Session` | `User`, `Session` | Updates name/phone/preferred city; password update invalidates all other sessions |
+| `13B` | `13b-profile-saved` | `GET /api/me`, `PATCH /api/me` | `User`, `Session` | `User` | Confirmation banner `"Profile details updated."` |
+| `13C` | `13c-profile-error` | `GET /api/me`, `POST /api/me/password` *(400/401)* | `User`, `Session` | `—` | Inline error `"Current password is incorrect"` |
+| `14A` | `14-admin-approvals` | `GET /api/admin/organizers?status=PENDING_APPROVAL\|APPROVED\|REJECTED`, `POST /api/admin/organizers/{id}/decision`, `POST /api/auth/logout`, `GET /api/me` | `User`, `Session` | `User`, `OutboxMessage` | Admin-only approval queue with status tabs and approve/reject actions |
+| `14B` | `14b-admin-loading` | `GET /api/admin/organizers` *(pending)* | `User`, `Session` | `—` | Skeleton placeholders for approval tabs and organizer cards |
+| `14C` | `14c-admin-empty` | `GET /api/admin/organizers?status=PENDING_APPROVAL` | `User`, `Session` | `—` | Empty queue when `Pending (0)` |
+| `14D` | `14d-admin-approved` | `GET /api/admin/organizers`, `POST /api/admin/organizers/{id}/decision` | `User`, `Session` | `User`, `OutboxMessage` | Approval confirmation banner for `StageCraft Live` |
+| `15A` | `15a-event-cancelled` | `GET /api/events/{id}` | `Event`, `User` | `—` | `GET /events/{id}` returns `CANCELLED` events so public notice renders (`status = CANCELLED`, `cancelledAt`) |
+| `15B` | `15b-event-cancelled-booking` | `GET /api/bookings`, `GET /api/bookings/{id}`, `GET /api/me` | `Booking`, `Event`, `TicketTier`, `Ticket`, `Payment`, `User`, `Session` | `—` | Shows attendee's `CANCELLED` / `REFUNDED` booking and `VOID` ticket codes |
+| `16A` | `16-not-found` | `GET /api/events/{id}` *(404)*, `GET /api/me` *(optional)* | `Event`, `User`, `Session` | `—` | Rendered on unknown IDs or unauthorized `DRAFT` access (`404 NOT_FOUND`) |
+
+## NO ENDPOINT Rows
+
+None — every built Round 2 frame (`1A`–`16A`) maps cleanly to endpoints defined in [docs/07-backend-architecture.md](07-backend-architecture.md).
+
+*(Client-only UI interactions such as `Download QR Pass (PNG)` in `03b-qr-pass-modal`, Share link copy in `02-detail-attendee` / `02-detail-guest`, `Sound & Vibrate` toggle in `07a` / `07b`, and password show/hide toggles execute in the browser and do not require backend endpoints.)*
