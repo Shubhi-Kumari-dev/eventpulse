@@ -25,6 +25,7 @@ Tracks all action items from the Round 1 UI review. All Round 2 Stitch UI frames
 | Remove the dark mode toggle from all navigation bars | Done | Light mode only (`#F8FAFC` / `#FFFFFF` / `#4F46E5`); zero `dark_mode` toggles in Round 2 |
 | Make navigation role-based (hide organizer links from guests and attendees) | Done | Separate Guest, Attendee, Organizer, Admin, and Door Staff navigation bars verified across all Round 2 screens |
 | Replace temporary Stitch-hosted image URLs with local placeholder image paths | Done | Replaced with local SVGs in `docs/stitch-ui/round-2/images/events/` and CSS gradients; zero external image URLs |
+| Sync frames with locked v1 decisions (refund text, check-in window, hold time) | Done | `06-create-event` and `06b-edit-event` use read-only Refund Policy boxes; `05-dashboard` and `09-my-events` enable Check-in only on live event; `10a-payment-pending` states `10 minutes` |
 
 ---
 
@@ -104,7 +105,7 @@ Tracks all action items from the Round 1 UI review. All Round 2 Stitch UI frames
 | Add per-tier ticket sales breakdown and event-day check-ins over time chart | Done | Included in `08-analytics` and `08d-analytics-toast` (`6:00–7:00 PM` in 15-min buckets, total `42`) |
 | Add per-row actions for manual check-in and resend ticket | Done | `Manual Check In` and `Resend Ticket` per row in `08-analytics` and `08d-analytics-toast` |
 | Support `Refunded` and `Cancelled` payment statuses in table and filters | Done | Includes `REFUNDED` (`Vikramaditya Rao`, `Void`) and Status filter dropdown (`All`, `Checked In`, `Ready`, `Refunded`, `Cancelled`) |
-| Add pagination controls for attendee lists | Done | `08-analytics` and `08d-analytics-toast` show `"Showing 1–6 of 6 sample records"` for the 6 shared-dataset records (with `08b` loading and `08c` empty states); multi-page pagination activates with the 200+ backend seed |
+| Add pagination controls for attendee lists | Done | `08-analytics` shows `"Showing 1–6 of 6 sample records"` with disabled `Previous`, current `1`, and disabled `Next` pagination controls (`08d` keeps the toast state; `08b`/`08c` cover loading/empty); multi-page pagination activates with the 200+ backend seed |
 
 ---
 

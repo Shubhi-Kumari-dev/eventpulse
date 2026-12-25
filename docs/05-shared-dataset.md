@@ -76,7 +76,7 @@ Derived directly from `users`, `organizers`, `doorStaff`, and `events[].venue` i
 - **Admin:** Kavita Nair (`admin@example.com`)
 - **Approved Organizer:** PulseLabs Events (`organizer@example.com`)
 - **Pending Organizer:** StageCraft Live (`hello@example.com`, submitted `2026-12-05`)
-- **Door Staff:** Arjun Verma (`Gate 1`, assigned to `evt-summit` / AI Systems Summit 2026, `demoOnly: true`)
+- **Door Staff:** Arjun Verma (`Gate 1`, assigned to `evt-summit` / AI Systems Summit 2026, `expiresAt`: `2026-12-19T23:59:00+05:30`, `demoOnly: true`)
 - **Attendees:** Aarav Sharma (`aarav.sharma@example.com`), Priya Venkatesh (`priya.v@example.com`), Rohan Mehta (`rohan.mehta@example.com`), Ananya Nair (`ananya.nair@example.com`), Vikramaditya Rao (`vikram.rao@example.com`), Meera Kulkarni (`meera.k@example.com`), Kabir Joshi (`kabir.joshi@example.com`), Sneha Iyer (`sneha.iyer@example.com`)
 
 ### Event Venues

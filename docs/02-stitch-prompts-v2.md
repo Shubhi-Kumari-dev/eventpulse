@@ -171,7 +171,7 @@ Top 4 KPI cards with exact numbers from data/sample-dataset.json:
 4) "Live Event Check-in Rate": "55.3%" ("42 / 76 at AI Systems Summit 2026")
 Below KPIs, show a 2-column analytics section:
 - Left chart: "Per-Event Ticket Sales & Revenue (₹)" horizontal bar chart comparing AI Systems Summit (76 sold · ₹68,524), Midnight Echoes (118 sold · ₹1,12,482 — General Entry 92 × ₹799 + Backstage VIP 26 × ₹1,499), Design Systems Intensive (60 sold · ₹77,940), Marine Drive 10K (146 sold · Free). (Do NOT show "Revenue by Category".)
-- Right card: "Upcoming & Active Events" compact table showing Edit, Check-in (disabled with tooltip on Draft/Cancelled events), and "⋯" overflow menu (Publish/Unpublish, Analytics & Attendees, Export CSV, Cancel Event, Safe Delete).
+- Right card: "Upcoming & Active Events" compact table showing Edit, Check-in (enabled only on AI Systems Summit 2026; disabled on other Published events with tooltip "Check-in opens on the event day (2 hours before start)", and disabled on Draft/Cancelled events with existing tooltips), and "⋯" overflow menu (Publish/Unpublish, Analytics & Attendees, Export CSV, Cancel Event, Safe Delete).
 Bottom table: "Recent Bookings" showing exact shared dataset rows: Aarav Sharma (bk-101, ₹998, PAID, 1/2 Checked In), Priya Venkatesh (bk-102, ₹1,999, PAID, Checked In), Rohan Mehta (bk-103, ₹799, PAID, Checked In 6:42 PM), Ananya Nair (bk-104, ₹499, PAID, Ready), Vikramaditya Rao (bk-107, ₹1,999, REFUNDED, Void).
 ```
 
@@ -200,9 +200,10 @@ Create a responsive frame "Create Event — Default" inside the Organizer worksp
 Form fields in a clean 2-column grid with explicit labels:
 - Event Title, Category dropdown (Conference, Workshop, Tech, Music, Sports), Description textarea
 - Venue Name, Venue Map URL, City dropdown (matching Discovery: Bengaluru, Mumbai, Hyderabad, Pune)
+  Display rule: cards show the text before the first comma of the venue plus the city; detail pages show the full venue plus the city.
 - Start Date & Time picker, End Date & Time picker (e.g., 6:00 PM – 10:00 PM)
 - Booking Open Date & Time, Booking Close Date & Time (helper: "Set to event end time to allow walk-in sales")
-- Total Capacity (numeric), Max Tickets per User (default 5), Refund Policy text input
+- Total Capacity (numeric), Max Tickets per User (default 5), Refund Policy read-only box with lock icon ("100% refund up to 24 hours before event start." and helper "Platform rule. Applies to every event.")
 - Banner Image Upload dropzone (file upload preview using local asset, NOT an external URL text field)
 Below, "Ticket Tiers" builder pre-filled with the sample Draft event ("Cloud Native Architecture Bootcamp", T-Hub Phase 2, Madhapur, Hyderabad, Standard Pass ₹999, capacity 80) — do NOT include a separate "Base Price" field, show derived note "Discovery price: From ₹999 (cheapest tier with seats)" and live validation meter "Tier allocations: 80 / 80 capacity".
 Footer actions: "Save as Draft" secondary button and "Publish Event" primary indigo button.
@@ -210,7 +211,7 @@ Footer actions: "Save as Draft" secondary button and "Publish Event" primary ind
 
 ### Frame 6B — Edit Event (Default with Safe Delete & Cancel Event)
 ```text
-Create a separate frame "Edit Event — Default" for "AI Systems Summit 2026" (title strictly "Edit Event"). Pre-fill exact dataset values: Bengaluru, KTPO Convention Center, Dec 19, 2026 · 6:00 PM to 10:00 PM, Booking Close Dec 19, 10:00 PM, Capacity 100, Max 5/user, Tiers Early Bird ₹499 (30), General Admission ₹799 (50), VIP Pass ₹1,999 (20).
+Create a separate frame "Edit Event — Default" for "AI Systems Summit 2026" (title strictly "Edit Event"). Pre-fill exact dataset values: Bengaluru, KTPO Convention Center, Dec 19, 2026 · 6:00 PM to 10:00 PM, Booking Close Dec 19, 10:00 PM, Capacity 100, Max 5/user, read-only Refund Policy box with lock icon ("100% refund up to 24 hours before event start." and helper "Platform rule. Applies to every event."), Tiers Early Bird ₹499 (30), General Admission ₹799 (50), VIP Pass ₹1,999 (20).
 At the bottom, show TWO distinct danger-zone cards:
 1) Amber "Cancel Event": "Cancelling notifies all attendees and automatically refunds paid bookings." Button: "Cancel Event".
 2) Red "Safe Delete Event": Disabled delete button with lock notice "Deletion blocked: 76 tickets have already been booked for this event. Use Cancel Event instead."
@@ -329,10 +330,10 @@ Create a separate frame "Event Analytics — Action Feedback" showing an emerald
 Create a responsive frame "My Events — Default" inside the Organizer sidebar workspace (linked from "My Events" nav item, active).
 Top controls: Search events, Status filter tabs ("All (6)", "Published (4)", "Draft (1)", "Cancelled (1)"), and primary CTA "+ Create Event".
 List all 6 events from shared dataset:
-1) AI Systems Summit 2026 | Dec 19, 2026 | Bengaluru | PUBLISHED | 76/100 | ₹68,524 | Actions: Edit, Check-in, ⋯ (Analytics, Cancel Event)
-2) Midnight Echoes: Indie Live | Dec 27, 2026 | Mumbai | PUBLISHED | 118/150 (General Entry 92/110 · 18 left; Backstage VIP 26/40 · 14 left) | ₹1,12,482 | Actions: Edit, Check-in, ⋯
-3) Design Systems Intensive | Jan 9, 2027 | Bengaluru | PUBLISHED (Sold Out) | 60/60 | ₹77,940 | Actions: Edit, Check-in, ⋯
-4) Marine Drive Sunrise 10K Run | Jan 17, 2027 | Mumbai | PUBLISHED (Free) | 146/200 | ₹0 | Actions: Edit, Check-in, ⋯
+1) AI Systems Summit 2026 | Dec 19, 2026 | Bengaluru | PUBLISHED | 76/100 | ₹68,524 | Actions: Edit, Check-in (enabled), ⋯ (Analytics, Cancel Event)
+2) Midnight Echoes: Indie Live | Dec 27, 2026 | Mumbai | PUBLISHED | 118/150 (General Entry 92/110 · 18 left; Backstage VIP 26/40 · 14 left) | ₹1,12,482 | Actions: Edit, Check-in (disabled; tooltip "Check-in opens on the event day (2 hours before start)"), ⋯
+3) Design Systems Intensive | Jan 9, 2027 | Bengaluru | PUBLISHED (Sold Out) | 60/60 | ₹77,940 | Actions: Edit, Check-in (disabled; tooltip "Check-in opens on the event day (2 hours before start)"), ⋯
+4) Marine Drive Sunrise 10K Run | Jan 17, 2027 | Mumbai | PUBLISHED (Free) | 146/200 | ₹0 | Actions: Edit, Check-in (disabled; tooltip "Check-in opens on the event day (2 hours before start)"), ⋯
 5) Cloud Native Architecture Bootcamp | Jan 24, 2027 | Hyderabad | DRAFT | 0/80 | ₹0 | Actions: Edit, Check-in (disabled), ⋯ (Publish, Safe Delete)
 6) Pune Rooftop Acoustic Session | Jan 30, 2027 | Pune | CANCELLED | 0/50 | ₹0 | Actions: View Summary, Check-in (disabled)
 ```
@@ -354,7 +355,7 @@ Create a separate frame "My Events — Empty" showing empty state for a filter o
 #### Frame 10A — Payment Pending
 ```text
 Create a centered frame "Payment Pending" for Attendee "Kabir Joshi" (booking bk-109, Midnight Echoes: Indie Live, General Entry · 1 Ticket · ₹799).
-Amber clock status icon, badge "PAYMENT PENDING", title "Waiting for payment confirmation", helper "Your seats are reserved for a short window while payment completes. No ticket QR is issued until payment succeeds.", button "Check Payment Status" (primary) and "Cancel & Return to Event" (secondary).
+Amber clock status icon, badge "PAYMENT PENDING", title "Waiting for payment confirmation", helper "Your seats are reserved for 10 minutes while payment completes. No ticket QR is issued until payment succeeds.", button "Check Payment Status" (primary) and "Cancel & Return to Event" (secondary).
 ```
 
 #### Frame 10B — Payment Failed

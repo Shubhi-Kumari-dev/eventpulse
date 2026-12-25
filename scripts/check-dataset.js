@@ -24,7 +24,13 @@ for (const o of data.organizers) {
   assert(o.email.endsWith('@example.com'), `${o.id}: email must use @example.com (${o.email})`);
 }
 for (const d of data.doorStaff) {
-  assert(eventsById.has(d.eventId), `${d.id}: unknown doorStaff eventId ${d.eventId}`);
+  const evt = eventsById.get(d.eventId);
+  assert(evt, `${d.id}: unknown doorStaff eventId ${d.eventId}`);
+  assert(d.expiresAt, `${d.id}: doorStaff entry must define expiresAt`);
+  const expiresMs = Date.parse(d.expiresAt);
+  const endMs = Date.parse(evt.endAt);
+  assert(!Number.isNaN(expiresMs) && !Number.isNaN(endMs), `${d.id}: invalid expiresAt or event endAt`);
+  assert(expiresMs > endMs, `${d.id}: doorStaff expiresAt (${d.expiresAt}) must be after event endAt (${evt.endAt})`);
   if (d.accessCode) {
     assert.strictEqual(d.demoOnly, true, `${d.id}: doorStaff with accessCode must have demoOnly: true`);
   }
