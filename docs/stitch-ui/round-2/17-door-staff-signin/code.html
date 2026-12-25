@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Door Staff Sign In — Default</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#F8FAFC',
+            primary: '#4F46E5',
+            ink: '#0F172A',
+            muted: '#475569',
+            borderline: '#E2E8F0',
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html, body {
+      background-color: #F8FAFC;
+      color: #0F172A;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+  </style>
+</head>
+<body class="min-h-[884px] bg-[#F8FAFC] text-[#0F172A] flex flex-col items-center justify-center px-5 py-10" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <main class="w-full max-w-[350px] flex flex-col items-center">
+    <!-- Centered Logo -->
+    <div class="flex items-center justify-center gap-2.5 mb-7">
+      <div class="w-8 h-8 rounded-lg bg-[#4F46E5] text-white flex items-center justify-center shrink-0">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+        </svg>
+      </div>
+      <span class="font-display text-[20px] font-bold tracking-[-0.02em] text-[#0F172A]">EventPulse</span>
+    </div>
+
+    <!-- White Sign-In Card -->
+    <section class="w-full bg-white border border-[#E2E8F0] rounded-[12px] p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+      <h1 class="font-display text-[21px] leading-[1.25] font-bold tracking-[-0.015em] text-[#0F172A]">
+        Door staff sign in
+      </h1>
+      <p class="mt-2 text-[14px] leading-[1.5] text-[#475569]">
+        Enter the access code from the event organizer.
+      </p>
+
+      <form class="mt-5" onsubmit="event.preventDefault();">
+        <div>
+          <label for="access-code" class="block text-[13px] font-medium text-[#0F172A] mb-1.5">
+            Access code
+          </label>
+          <input id="access-code" name="access-code" type="text" autocomplete="off" spellcheck="false" placeholder="GATE-XXXX-00" class="w-full h-11 px-3.5 rounded-[8px] bg-white border border-[#E2E8F0] text-[15px] text-[#0F172A] placeholder:text-[#94A3B8] tracking-[0.02em] focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-[#4F46E5]/15 transition-colors">
+        </div>
+
+        <button type="submit" class="mt-4 w-full h-11 rounded-[8px] bg-[#4F46E5] hover:bg-[#4338CA] active:bg-[#3730A3] text-white font-display text-[15px] font-semibold transition-colors cursor-pointer">
+          Start Check-in
+        </button>
+      </form>
+
+      <p class="mt-4 text-[12px] leading-[1.45] text-[#475569] text-center">
+        Access is limited to one event and expires automatically.
+      </p>
+    </section>
+
+    <!-- Demo Box -->
+    <section class="w-full mt-4 border border-dashed border-[#CBD5E1] rounded-[12px] p-4 flex flex-col items-center gap-2.5">
+      <p class="text-[12px] font-medium text-[#475569] text-center">
+        Demo only — not available in production
+      </p>
+      <button id="demo-door-staff-btn" type="button" class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-full bg-white border border-[#E2E8F0] hover:border-[#4F46E5] hover:text-[#4F46E5] text-[13px] font-medium text-[#0F172A] transition-colors cursor-pointer">
+        Demo Door Staff
+      </button>
+    </section>
+  </main>
+
+  <script>
+    const demoBtn = document.getElementById('demo-door-staff-btn');
+    const codeInput = document.getElementById('access-code');
+    if (demoBtn && codeInput) {
+      demoBtn.addEventListener('click', () => {
+        codeInput.value = 'GATE-SUMMIT-01';
+        codeInput.focus();
+      });
+    }
+  </script>
+
+
+</body></html>

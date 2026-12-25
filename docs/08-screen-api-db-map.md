@@ -1,6 +1,6 @@
 # EventPulse — Screen to API to Database Map
 
-Maps every Round 2 UI frame in [docs/stitch-ui/round-2/](stitch-ui/round-2/) (`56` folders plus preview-only `1C` and `1E` = `58` rows) to the endpoints and Prisma tables defined in [docs/07-backend-architecture.md](07-backend-architecture.md).
+Maps every Round 2 UI frame in [docs/stitch-ui/round-2/](stitch-ui/round-2/) (`58` folders plus preview-only `1C` and `1E` = `60` rows) to the endpoints and Prisma tables defined in [docs/07-backend-architecture.md](07-backend-architecture.md).
 
 All API paths below are prefixed with `/api`. Role-aware navbar user details (`name`, `role`, `orgStatus`) come from `GET /api/me` or the Server Component reading `Session` + `User` (sign-out uses `POST /api/auth/logout`).
 
@@ -64,9 +64,11 @@ All API paths below are prefixed with `/api`. Role-aware navbar user details (`n
 | `15A` | `15a-event-cancelled` | `GET /api/events/{id}` | `Event`, `User` | `—` | `GET /events/{id}` returns `CANCELLED` events so public notice renders (`status = CANCELLED`, `cancelledAt`) |
 | `15B` | `15b-event-cancelled-booking` | `GET /api/bookings`, `GET /api/bookings/{id}`, `GET /api/me` | `Booking`, `Event`, `TicketTier`, `Ticket`, `Payment`, `User`, `Session` | `—` | Shows attendee's `CANCELLED` / `REFUNDED` booking and `VOID` ticket codes |
 | `16A` | `16-not-found` | `GET /api/events/{id}` *(404)*, `GET /api/me` *(optional)* | `Event`, `User`, `Session` | `—` | Rendered on unknown IDs or unauthorized `DRAFT` access (`404 NOT_FOUND`) |
+| `17A` | `17-door-staff-signin` | `POST /api/auth/door` | `DoorAccess`, `Event`, `RateLimit` | `Session`, `RateLimit` | Mobile Door Staff login; exchanges event-scoped code (`GATE-SUMMIT-01` demo pill when `DEMO_MODE=true`) for Door Staff `Session` |
+| `18A` | `18-door-staff-access` | `GET /api/organizer/events/{id}`, `GET /api/organizer/events/{id}/door-access`, `POST /api/organizer/events/{id}/door-access`, `DELETE /api/organizer/events/{id}/door-access/{accessId}`, `GET /api/me` | `Event`, `DoorAccess`, `User`, `Session` | `DoorAccess`, `Session` | Organizer Door Staff access management: lists non-secret code metadata, generates single-reveal code, revokes codes and linked sessions |
 
 ## NO ENDPOINT Rows
 
-None — every built Round 2 frame (`1A`–`16A`) maps cleanly to endpoints defined in [docs/07-backend-architecture.md](07-backend-architecture.md).
+None — every built Round 2 frame (`1A`–`18A`) maps cleanly to endpoints defined in [docs/07-backend-architecture.md](07-backend-architecture.md).
 
 *(Client-only UI interactions such as `Download QR Pass (PNG)` in `03b-qr-pass-modal`, Share link copy in `02-detail-attendee` / `02-detail-guest`, `Sound & Vibrate` toggle in `07a` / `07b`, and password show/hide toggles execute in the browser and do not require backend endpoints.)*

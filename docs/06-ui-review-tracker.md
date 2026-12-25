@@ -1,6 +1,6 @@
 # EventPulse — Round 1 → Round 2 UI Review Tracker
 
-Tracks all action items from the Round 1 UI review. All Round 2 Stitch UI frames (`56` folders + `1C`/`1E` = `58` frames, `107` preview PNGs covering desktop and mobile) are now verified on disk under `docs/stitch-ui/round-2/`.
+Tracks all action items from the Round 1 UI review. All Round 2 Stitch UI frames (`58` folders + `1C`/`1E` = `60` frames) are now verified on disk under `docs/stitch-ui/round-2/`.
 
 ---
 
@@ -121,6 +121,7 @@ Tracks all action items from the Round 1 UI review. All Round 2 Stitch UI frames
 | Admin `Organizer Approval` queue screen | Done | `14A` (`14-admin-approvals`), `14B` (`14b-admin-loading`), `14C` (`14c-admin-empty`), `14D` (`14d-admin-approved`) |
 | Attendee `Event Cancelled` notice screen | Done | `15A` (`15a-event-cancelled`) and `15B` (`15b-event-cancelled-booking`) |
 | `404 / Not Found` screen | Done | `16A` ([16-not-found](stitch-ui/round-2/16-not-found/code.html)) |
+| Door Staff Sign In & Organizer Door Staff Access screens | Done | `17A` ([17-door-staff-signin](stitch-ui/round-2/17-door-staff-signin/code.html)) and `18A` ([18-door-staff-access](stitch-ui/round-2/18-door-staff-access/code.html)) |
 
 ---
 

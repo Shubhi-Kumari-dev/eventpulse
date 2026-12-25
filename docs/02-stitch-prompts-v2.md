@@ -480,3 +480,26 @@ Create a separate frame "Event Cancelled — My Booking Refund Notice" for Meera
 Create a clean centered frame "404 — Page or Event Not Found" in EventPulse light theme (role-aware navbar, no dark mode toggle).
 Display clean "404" badge, headline "We couldn't find that event or page", helper text "The event link may be incorrect, expired, or removed.", primary indigo button "Discover Events", and secondary link "Go to My Bookings".
 ```
+
+---
+
+### Screen 17: Door Staff Sign In — Mobile (1 Frame)
+
+#### Frame 17A — Door Staff Sign In (Default)
+```text
+Create a MOBILE screen (390px wide) "Door Staff Sign In — Default" in EventPulse light theme (no navigation bar, no bottom tab bar, no dark mode toggle). Centered EventPulse pulse-line logo at the top.
+White card with title "Door staff sign in", subtitle "Enter the access code from the event organizer.", labeled input "Access code" (placeholder "GATE-XXXX-00"), primary full-width button "Start Check-in", and note "Access is limited to one event and expires automatically."
+Below the card: dashed box "Demo only — not available in production" with one pill "Demo Door Staff" filling the field with GATE-SUMMIT-01.
+```
+
+---
+
+### Screen 18: Door Staff Access — Organizer (1 Frame)
+
+#### Frame 18A — Door Staff Access (Default)
+```text
+Create a responsive web screen "Door Staff Access — Default" in the Organizer sidebar workspace (Dashboard, My Events [active], Create Event, QR Check-in, Public Site, account block PL / PulseLabs Events; mobile hamburger drawer).
+Header: "← Back to Event", title "Door Staff Access", subtitle "AI Systems Summit 2026 · Sat, Dec 19, 2026".
+Card "Issue a new access code": fields "Staff name" (placeholder "e.g. Arjun Verma"), "Gate (optional)" (placeholder "e.g. Gate 1"), "Expires" (value "Dec 19, 2026 · 11:59 PM"), primary button "Generate Code", and helper "The code is shown only once. It works for this event only.".
+Card "Active access codes": table with columns Staff, Gate, Expires, Status, Action and row "Arjun Verma | Gate 1 | Dec 19, 2026 · 11:59 PM | Active | Revoke", plus note "Codes are hidden after creation.".
+```
