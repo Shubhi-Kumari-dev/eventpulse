@@ -264,12 +264,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </select>
               </div>
 
-              <!-- Refund Policy -->
+              <!-- Refund Policy (Read-only Platform Rule) -->
               <div class="flex flex-col gap-gutter-xs">
-                <label for="refund-policy" class="font-label text-label-md text-on-surface">
-                  <span data-design-text-token="label-md">Refund Policy</span>
-                </label>
-                <input id="refund-policy" type="text" value="100% refund up to 24 hours before event start." class="w-full rounded border border-outline bg-surface-card px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Refund Policy</span>
+                <div class="flex items-center gap-2 w-full rounded border border-outline bg-surface-subtle px-3 py-2 font-body text-body-md text-on-surface-muted" aria-readonly="true">
+                  <svg class="w-4 h-4 shrink-0 text-on-surface-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                  <span data-design-text-token="body-md">100% refund up to 24 hours before event start.</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Platform rule. Applies to every event.</p>
               </div>
 
               <!-- Start Date & Time -->
