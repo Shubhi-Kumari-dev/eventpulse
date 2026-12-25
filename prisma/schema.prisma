@@ -1,0 +1,230 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ATTENDEE
+  ORGANIZER
+  ADMIN
+}
+
+enum OrgStatus {
+  PENDING_APPROVAL
+  APPROVED
+  REJECTED
+}
+
+enum EventStatus {
+  DRAFT
+  PUBLISHED
+  CANCELLED
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  FAILED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  FREE
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+  CANCELLED
+}
+
+enum PaymentOutcome {
+  SUCCESS
+  PENDING
+  FAILED
+  REFUNDED
+}
+
+enum CancelledBy {
+  ATTENDEE
+  ORGANIZER
+}
+
+enum TicketStatus {
+  VALID
+  VOID
+}
+
+enum CheckInMethod {
+  QR
+  TICKET_ID
+  SEARCH
+}
+
+model User {
+  id              String          @id @default(cuid())
+  name            String
+  email           String          @unique // stored lowercase
+  passwordHash    String
+  role            Role            @default(ATTENDEE)
+  orgName         String?
+  orgStatus       OrgStatus?      // organizers only
+  orgNotes        String?
+  rejectionReason String?
+  phone           String?
+  preferredCity   String?
+  isDemo          Boolean         @default(false)
+  createdAt       DateTime        @default(now()) @db.Timestamptz(3)
+  sessions        Session[]
+  passwordResets  PasswordReset[]
+  events          Event[]
+  bookings        Booking[]
+}
+
+model Session {
+  id           String      @id @default(cuid())
+  tokenHash    String      @unique
+  userId       String?
+  doorAccessId String?
+  expiresAt    DateTime    @db.Timestamptz(3)
+  user         User?       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  doorAccess   DoorAccess? @relation(fields: [doorAccessId], references: [id], onDelete: Cascade)
+}
+
+model PasswordReset {
+  tokenHash String    @id
+  userId    String
+  expiresAt DateTime  @db.Timestamptz(3)
+  usedAt    DateTime? @db.Timestamptz(3)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model RateLimit {
+  key     String   @id
+  count   Int
+  resetAt DateTime @db.Timestamptz(3)
+}
+
+model Event {
+  id                String       @id @default(cuid())
+  organizerId       String
+  title             String
+  description       String
+  category          String
+  city              String
+  venue             String
+  mapUrl            String?
+  imagePath         String?
+  capacity          Int          // sum of tier capacities must not exceed this
+  bookingOpenAt     DateTime     @db.Timestamptz(3)
+  bookingCloseAt    DateTime     @db.Timestamptz(3) // <= endAt
+  startAt           DateTime     @db.Timestamptz(3)
+  endAt             DateTime     @db.Timestamptz(3)
+  status            EventStatus  @default(DRAFT)
+  maxTicketsPerUser Int          @default(5)
+  cancelledAt       DateTime?    @db.Timestamptz(3)
+  organizer         User         @relation(fields: [organizerId], references: [id])
+  tiers             TicketTier[]
+  bookings          Booking[]
+  tickets           Ticket[]
+  doorAccess        DoorAccess[]
+
+  @@index([status, startAt])
+  @@index([city, category])
+  @@index([organizerId])
+}
+
+model TicketTier {
+  id       String    @id @default(cuid())
+  eventId  String
+  name     String
+  priceInr Int       // whole rupees; 0 = free
+  capacity Int
+  sold     Int       @default(0) // PAID + FREE seats
+  held     Int       @default(0) // PENDING seats
+  event    Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  bookings Booking[]
+  tickets  Ticket[]
+
+  @@unique([eventId, name])
+}
+
+model Booking {
+  id             String        @id @default(cuid())
+  eventId        String
+  userId         String
+  tierId         String
+  quantity       Int
+  unitPriceInr   Int           // price at time of booking
+  status         BookingStatus
+  paymentStatus  PaymentStatus
+  cancelledAt    DateTime?     @db.Timestamptz(3)
+  cancelledBy    CancelledBy?
+  totalInr       Int
+  idempotencyKey String
+  requestHash    String        // SHA-256 of canonical {eventId, tierId, quantity}
+  holdExpiresAt  DateTime?     @db.Timestamptz(3)
+  createdAt      DateTime      @default(now()) @db.Timestamptz(3)
+  event          Event         @relation(fields: [eventId], references: [id], onDelete: Restrict)
+  user           User          @relation(fields: [userId], references: [id])
+  tier           TicketTier    @relation(fields: [tierId], references: [id], onDelete: Restrict)
+  tickets        Ticket[]
+  payments       Payment[]
+
+  @@unique([userId, idempotencyKey])
+  @@index([status, holdExpiresAt])
+  @@index([eventId, status])
+}
+
+model Payment {
+  id          String         @id @default(cuid())
+  bookingId   String
+  providerRef String         @unique
+  amountInr   Int
+  outcome     PaymentOutcome
+  createdAt   DateTime       @default(now()) @db.Timestamptz(3)
+  booking     Booking        @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+}
+
+model Ticket {
+  id            String         @id @default(cuid())
+  code          String         @unique // shown as "Ticket ID"
+  bookingId     String
+  eventId       String
+  tierId        String
+  status        TicketStatus   @default(VALID)
+  checkedInAt   DateTime?      @db.Timestamptz(3)
+  checkInMethod CheckInMethod?
+  checkedInBy   String?        // user id or door access id
+  booking       Booking        @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  event         Event          @relation(fields: [eventId], references: [id], onDelete: Restrict)
+  tier          TicketTier     @relation(fields: [tierId], references: [id], onDelete: Restrict)
+
+  @@index([eventId, checkedInAt])
+  @@index([bookingId])
+}
+
+model DoorAccess {
+  id        String    @id @default(cuid())
+  eventId   String
+  staffName String
+  gate      String?
+  codeHash  String    @unique
+  expiresAt DateTime  @db.Timestamptz(3)
+  revokedAt DateTime? @db.Timestamptz(3)
+  event     Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  sessions  Session[]
+}
+
+model OutboxMessage {
+  id        String   @id @default(cuid())
+  toEmail   String
+  type      String
+  body      String
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+}
